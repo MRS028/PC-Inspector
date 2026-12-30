@@ -50,6 +50,9 @@ pub fn run() {
             commands::inspections::current_document,
             commands::inspections::save_inspection,
             commands::inspections::upgrade_advice,
+            commands::inspections::export_report,
+            commands::inspections::preview_report,
+            commands::inspections::import_report,
         ])
         .run(tauri::generate_context!());
     if let Err(error) = result {

@@ -47,7 +47,12 @@ fn unit(seed: u64) -> u64 {
 }
 
 /// `threads` is `None` for every logical processor.
-pub fn run(cx: &Context, step: BenchmarkStep, threads: Option<usize>, length: Duration) -> Result<(String, Vec<Metric>)> {
+pub fn run(
+    cx: &Context,
+    step: BenchmarkStep,
+    threads: Option<usize>,
+    length: Duration,
+) -> Result<(String, Vec<Metric>)> {
     let amount = match threads {
         Some(n) => format!("{n} thread(s)"),
         // Without the number, so that computers with different processors can be compared.

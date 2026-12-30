@@ -8,11 +8,15 @@ license.workspace = true
 
 [dependencies]
 chrono.workspace = true
+comemo = "0.5"
 rusqlite = { version = "0.44", features = ["bundled", "backup"] }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
+typst = "0.15"
+typst-layout = "0.15"
+typst-pdf = "0.15"
 uuid = { version = "1", features = ["v4"] }
 
 [dev-dependencies]

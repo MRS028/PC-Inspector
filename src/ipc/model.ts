@@ -201,6 +201,8 @@ export type ProblemDevice = { name: string, code: number, meaning: string, };
  */
 export type Reading<T> = { "state": "available", value: T, source: string, } | { "state": "unavailable", reason: string, } | { "state": "not_supported", reason: string, } | { "state": "needs_admin", reason: string, };
 
+export type ReportFormat = "pdf" | "html" | "json";
+
 export type ReportPreferences = { business_name: string, inspector_name: string, include_benchmarks: boolean, include_smart_attributes: boolean, };
 
 export type Risk = { status: Status, title: string, text: string, };

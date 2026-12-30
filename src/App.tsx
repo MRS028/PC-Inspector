@@ -5,7 +5,6 @@ import { ErrorState } from "@/components/common";
 import { Shell } from "@/components/shell";
 import { loadDraft } from "@/lib/draft";
 import { NAV } from "@/pages/routes";
-import { Pending } from "@/pages/pending";
 import { BenchmarksPage } from "@/pages/benchmarks";
 import { BuyingPage } from "@/pages/buying";
 import { ComparePage } from "@/pages/compare";
@@ -13,6 +12,7 @@ import { DiagnosticsPage } from "@/pages/diagnostics";
 import { OverviewPage } from "@/pages/overview";
 import { HardwarePage } from "@/pages/hardware";
 import { PhysicalPage } from "@/pages/physical";
+import { ReportsPage } from "@/pages/reports";
 import { UpgradesPage } from "@/pages/upgrades";
 import { SettingsPage } from "@/pages/settings";
 
@@ -32,6 +32,7 @@ const pages: Record<string, React.ReactNode> = {
   "/buying": <BuyingPage />,
   "/upgrades": <UpgradesPage />,
   "/compare": <ComparePage />,
+  "/reports": <ReportsPage />,
   "/physical": <PhysicalPage />,
   "/settings": <SettingsPage />,
 };
@@ -42,7 +43,7 @@ const router = createHashRouter([
     children: NAV.flatMap(({ routes }) =>
       routes.map((r) => ({
         path: r.path,
-        element: pages[r.path] ?? <Pending title={r.title} />,
+        element: pages[r.path],
         errorElement: <ErrorState error={new Error("This page failed to render. Restart PC Inspect.")} />,
       })),
     ),

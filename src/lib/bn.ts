@@ -40,8 +40,6 @@ export const bn = {
   "Not tested": "পরীক্ষা হয়নি",
   Unsupported: "সাপোর্ট নেই",
   Unknown: "অজানা",
-  "Not built yet": "এখনো তৈরি হয়নি",
-  "This part of PC Inspect is still in development.": "PC Inspect-এর এই অংশের কাজ চলছে।",
   "Loading settings": "সেটিংস লোড হচ্ছে",
   General: "সাধারণ",
   "Privacy and reports": "গোপনীয়তা ও রিপোর্ট",
@@ -510,4 +508,33 @@ export const bn = {
     'প্রতিটি কথার পাশে প্রমাণ দেওয়া আছে। প্রমাণ যথেষ্ট না হলে উত্তর "জানা নেই"।',
   Evidence: "প্রমাণ",
   "Check before you buy the part": "পার্টস কেনার আগে যাচাই করুন",
+  "For printing and sending": "প্রিন্ট ও পাঠানোর জন্য",
+  "Opens in any browser, one file": "যেকোনো ব্রাউজারে খোলে, একটিই ফাইল",
+  "For importing into PC Inspect on another computer": "অন্য কম্পিউটারের PC Inspect-এ ইমপোর্ট করতে",
+  "Computer name and drive labels": "কম্পিউটারের নাম ও ড্রাইভের লেবেল",
+  "Inspection saved": "ইন্সপেকশন সেভ হয়েছে",
+  "Report imported": "রিপোর্ট ইমপোর্ট হয়েছে",
+  "Save the state of this computer, then export it as a file. Everything stays on this computer until you share a file yourself.":
+    "এই কম্পিউটারের অবস্থা সেভ করুন, তারপর ফাইল হিসেবে এক্সপোর্ট করুন। আপনি নিজে ফাইল শেয়ার না করা পর্যন্ত সব এই কম্পিউটারেই থাকে।",
+  "Import a report": "রিপোর্ট ইমপোর্ট করুন",
+  Saving: "সেভ হচ্ছে",
+  "Save inspection": "ইন্সপেকশন সেভ করুন",
+  "Contains the hardware, {n} diagnostic results, {p} physical checks and {b} benchmarks.":
+    "এতে থাকবে হার্ডওয়্যারের তথ্য, {n}টি ডায়াগনস্টিক ফলাফল, {p}টি ফিজিক্যাল চেক ও {b}টি বেঞ্চমার্ক।",
+  "No saved inspections": "কোনো সেভ করা ইন্সপেকশন নেই",
+  "Save this computer above, or import a JSON report that was made on another one.":
+    "উপরে এই কম্পিউটার সেভ করুন, অথবা অন্য কম্পিউটারে তৈরি JSON রিপোর্ট ইমপোর্ট করুন।",
+  Imported: "ইমপোর্ট করা",
+  View: "দেখুন",
+  Export: "এক্সপোর্ট",
+  Delete: "মুছুন",
+  "Delete this inspection?": "এই ইন্সপেকশন মুছবেন?",
+  "It is removed from this computer. Exported files stay where they are.":
+    "এটি এই কম্পিউটার থেকে মুছে যাবে। এক্সপোর্ট করা ফাইল যেখানে আছে সেখানেই থাকবে।",
+  Report: "রিপোর্ট",
+  "Report saved": "রিপোর্ট সেভ হয়েছে",
+  "Export report": "রিপোর্ট এক্সপোর্ট",
+  "Include in the file": "ফাইলে যা থাকবে",
+  "These details can identify the computer or its owner. They are left out unless you switch them on.":
+    "এসব তথ্য থেকে কম্পিউটার বা মালিককে চেনা যেতে পারে। আপনি চালু না করলে বাদ থাকে।",
 } as const;

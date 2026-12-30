@@ -136,7 +136,7 @@ function Privacy({ settings, update }: { settings: Settings; update: Update }) {
             onChange={(include_ip) => privacy({ include_ip })}
           />
           <SwitchRow
-            label={t("Computer name")}
+            label={t("Computer name and drive labels")}
             checked={settings.privacy.include_hostname}
             onChange={(include_hostname) => privacy({ include_hostname })}
           />

@@ -7,7 +7,7 @@
 - [x] 5 Diagnostics
 - [x] 6 Benchmarks
 - [x] 7 Buying assistant, comparison, upgrade advisor
-- [ ] 8 Reports
+- [x] 8 Reports
 - [ ] 9 Testing and optimisation
 - [ ] 10 Release preparation
 

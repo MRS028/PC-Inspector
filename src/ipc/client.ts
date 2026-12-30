@@ -10,6 +10,8 @@ import type {
   InspectionSummary,
   Inventory,
   LiveSample,
+  PrivacyOptions,
+  ReportFormat,
   Settings,
   UpgradeAdvice,
 } from "./model";
@@ -71,5 +73,9 @@ export const api = {
   currentDocument: (input: InspectionInput) => call<InspectionDocument>("current_document", { input }),
   saveInspection: (input: InspectionInput) => call<string>("save_inspection", { input }),
   upgradeAdvice: () => call<UpgradeAdvice[]>("upgrade_advice"),
+  exportReport: (id: string, format: ReportFormat, privacy: PrivacyOptions, path: string) =>
+    call<null>("export_report", { id, format, privacy, path }),
+  previewReport: (id: string) => call<string>("preview_report", { id }),
+  importReport: (path: string) => call<string>("import_report", { path }),
   deleteInspection: (id: string) => call<null>("delete_inspection", { id }),
 };
