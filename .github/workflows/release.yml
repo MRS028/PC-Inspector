@@ -4,6 +4,8 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # Starts the build again from the Actions page. Choose the tag there, not a branch: the version check refuses a branch.
+  workflow_dispatch:
 
 permissions:
   contents: write

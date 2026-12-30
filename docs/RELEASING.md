@@ -16,6 +16,9 @@
 7. The Release workflow builds a **draft** with the installer, the portable zip, `SHA256SUMS.txt` and the notes. GitHub
    adds the source code. Install it once, then publish the draft.
 
+If the build did not start or stopped for a reason outside the code, start it again under **Actions > Release > Run
+workflow** and choose the tag. This works for tags made after this option was added.
+
 ## Signing
 
 Releases are unsigned. If a certificate becomes available, set `bundle.windows.signCommand` in `tauri.conf.json`, and
