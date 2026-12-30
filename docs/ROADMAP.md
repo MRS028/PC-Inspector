@@ -9,7 +9,7 @@
 - [x] 7 Buying assistant, comparison, upgrade advisor
 - [x] 8 Reports
 - [x] 9 Testing and optimisation
-- [ ] 10 Release preparation
+- [x] 10 Release preparation
 
 **First functional milestone:** the application starts, collects real CPU, memory, motherboard and operating system
 data through typed IPC, and shows it on the dashboard, with every missing value explained.
