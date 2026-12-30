@@ -1,0 +1,869 @@
+{
+ "collected_at": "2026-01-10T10:00:00+06:00",
+ "elevated": false,
+ "system": {
+  "state": "available",
+  "value": {
+   "manufacturer": {
+    "state": "available",
+    "value": "LENOVO",
+    "source": "Test fixture"
+   },
+   "model": {
+    "state": "available",
+    "value": "ThinkPad T14 Gen 2",
+    "source": "Test fixture"
+   },
+   "family": {
+    "state": "available",
+    "value": "ThinkPad T14 Gen 2",
+    "source": "Test fixture"
+   },
+   "form_factor": {
+    "state": "available",
+    "value": "laptop",
+    "source": "Test fixture"
+   },
+   "serial": {
+    "state": "available",
+    "value": "SYSSERIAL01",
+    "source": "Test fixture"
+   },
+   "hostname": {
+    "state": "available",
+    "value": "TEST-LAPTOP",
+    "source": "Test fixture"
+   }
+  },
+  "source": "Test fixture"
+ },
+ "os": {
+  "state": "available",
+  "value": {
+   "edition": {
+    "state": "available",
+    "value": "Windows 11 Pro",
+    "source": "Test fixture"
+   },
+   "version": {
+    "state": "available",
+    "value": "24H2",
+    "source": "Test fixture"
+   },
+   "build": {
+    "state": "available",
+    "value": "26100.2605",
+    "source": "Test fixture"
+   },
+   "architecture": {
+    "state": "available",
+    "value": "64-bit (x64)",
+    "source": "Test fixture"
+   },
+   "installed_at": {
+    "state": "available",
+    "value": "2025-03-02T09:00:00+06:00",
+    "source": "Test fixture"
+   },
+   "booted_at": {
+    "state": "available",
+    "value": "2026-01-10T07:30:00+06:00",
+    "source": "Test fixture"
+   }
+  },
+  "source": "Test fixture"
+ },
+ "cpu": {
+  "state": "available",
+  "value": {
+   "vendor": {
+    "state": "available",
+    "value": "Intel",
+    "source": "Test fixture"
+   },
+   "model": {
+    "state": "available",
+    "value": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "source": "Test fixture"
+   },
+   "family": {
+    "state": "available",
+    "value": "Core i5",
+    "source": "Test fixture"
+   },
+   "generation": {
+    "state": "available",
+    "value": "11th generation",
+    "source": "Test fixture"
+   },
+   "architecture": {
+    "state": "available",
+    "value": "x64",
+    "source": "Test fixture"
+   },
+   "signature": {
+    "state": "available",
+    "value": "Family 6, model 140, stepping 1",
+    "source": "Test fixture"
+   },
+   "socket": {
+    "state": "available",
+    "value": "U3E1",
+    "source": "Test fixture"
+   },
+   "physical_cores": {
+    "state": "available",
+    "value": 4,
+    "source": "Test fixture"
+   },
+   "logical_processors": {
+    "state": "available",
+    "value": 8,
+    "source": "Test fixture"
+   },
+   "base_mhz": {
+    "state": "available",
+    "value": 2400,
+    "source": "Test fixture"
+   },
+   "max_mhz": {
+    "state": "available",
+    "value": 4200,
+    "source": "Test fixture"
+   },
+   "l1_data_kb": {
+    "state": "available",
+    "value": 192,
+    "source": "Test fixture"
+   },
+   "l1_instruction_kb": {
+    "state": "available",
+    "value": 128,
+    "source": "Test fixture"
+   },
+   "l2_kb": {
+    "state": "available",
+    "value": 5120,
+    "source": "Test fixture"
+   },
+   "l3_kb": {
+    "state": "available",
+    "value": 8192,
+    "source": "Test fixture"
+   },
+   "tdp_watts": {
+    "state": "not_supported",
+    "reason": "Windows and the processor do not expose the rated power."
+   },
+   "virtualization_supported": {
+    "state": "available",
+    "value": true,
+    "source": "Test fixture"
+   },
+   "virtualization_enabled": {
+    "state": "available",
+    "value": true,
+    "source": "Test fixture"
+   },
+   "instruction_sets": {
+    "state": "available",
+    "value": [
+     "SSE4.2",
+     "AVX",
+     "AVX2",
+     "AVX-512F",
+     "AES"
+    ],
+    "source": "Test fixture"
+   }
+  },
+  "source": "Test fixture"
+ },
+ "gpus": {
+  "state": "available",
+  "value": [
+   {
+    "id": "0:1",
+    "model": "Intel(R) Iris(R) Xe Graphics",
+    "vendor": {
+     "state": "available",
+     "value": "Intel",
+     "source": "Test fixture"
+    },
+    "kind": {
+     "state": "available",
+     "value": "integrated",
+     "source": "Test fixture"
+    },
+    "dedicated_bytes": {
+     "state": "available",
+     "value": 134217728,
+     "source": "Test fixture"
+    },
+    "shared_bytes": {
+     "state": "available",
+     "value": 8589934592,
+     "source": "Test fixture"
+    },
+    "driver_version": {
+     "state": "available",
+     "value": "32.0.101.5768",
+     "source": "Test fixture"
+    },
+    "driver_date": {
+     "state": "available",
+     "value": "2024-06-20",
+     "source": "Test fixture"
+    }
+   }
+  ],
+  "source": "Test fixture"
+ },
+ "memory": {
+  "state": "available",
+  "value": {
+   "usable_bytes": {
+    "state": "available",
+    "value": 16857746636,
+    "source": "Test fixture"
+   },
+   "installed_bytes": {
+    "state": "available",
+    "value": 17179869184,
+    "source": "Test fixture"
+   },
+   "slots_total": {
+    "state": "available",
+    "value": 2,
+    "source": "Test fixture"
+   },
+   "slots_populated": {
+    "state": "available",
+    "value": 2,
+    "source": "Test fixture"
+   },
+   "max_capacity_bytes": {
+    "state": "available",
+    "value": 51539607552,
+    "source": "Test fixture"
+   },
+   "modules": {
+    "state": "available",
+    "value": [
+     {
+      "slot": "Controller0-ChannelA",
+      "capacity_bytes": {
+       "state": "available",
+       "value": 8589934592,
+       "source": "Test fixture"
+      },
+      "manufacturer": {
+       "state": "available",
+       "value": "Samsung",
+       "source": "Test fixture"
+      },
+      "part_number": {
+       "state": "available",
+       "value": "M471A1G44AB0-CWE",
+       "source": "Test fixture"
+      },
+      "serial": {
+       "state": "available",
+       "value": "MODSERIAL01",
+       "source": "Test fixture"
+      },
+      "memory_type": {
+       "state": "available",
+       "value": "DDR4",
+       "source": "Test fixture"
+      },
+      "form_factor": {
+       "state": "available",
+       "value": "Row of chips (soldered)",
+       "source": "Test fixture"
+      },
+      "rated_mts": {
+       "state": "available",
+       "value": 3200,
+       "source": "Test fixture"
+      },
+      "configured_mts": {
+       "state": "available",
+       "value": 3200,
+       "source": "Test fixture"
+      }
+     },
+     {
+      "slot": "Controller1-DIMM0",
+      "capacity_bytes": {
+       "state": "available",
+       "value": 8589934592,
+       "source": "Test fixture"
+      },
+      "manufacturer": {
+       "state": "available",
+       "value": "SK Hynix",
+       "source": "Test fixture"
+      },
+      "part_number": {
+       "state": "available",
+       "value": "HMAA1GS6CJR6N-XN",
+       "source": "Test fixture"
+      },
+      "serial": {
+       "state": "available",
+       "value": "MODSERIAL01",
+       "source": "Test fixture"
+      },
+      "memory_type": {
+       "state": "available",
+       "value": "DDR4",
+       "source": "Test fixture"
+      },
+      "form_factor": {
+       "state": "available",
+       "value": "SODIMM",
+       "source": "Test fixture"
+      },
+      "rated_mts": {
+       "state": "available",
+       "value": 3200,
+       "source": "Test fixture"
+      },
+      "configured_mts": {
+       "state": "available",
+       "value": 3200,
+       "source": "Test fixture"
+      }
+     }
+    ],
+    "source": "Test fixture"
+   }
+  },
+  "source": "Test fixture"
+ },
+ "board": {
+  "state": "available",
+  "value": {
+   "manufacturer": {
+    "state": "available",
+    "value": "LENOVO",
+    "source": "Test fixture"
+   },
+   "product": {
+    "state": "available",
+    "value": "20W0S00000",
+    "source": "Test fixture"
+   },
+   "version": {
+    "state": "available",
+    "value": "SDK0J40697",
+    "source": "Test fixture"
+   },
+   "serial": {
+    "state": "available",
+    "value": "BOARDSERIAL",
+    "source": "Test fixture"
+   },
+   "chipset": {
+    "state": "available",
+    "value": "Intel(R) LPC Controller (Q570) - A082",
+    "source": "Test fixture"
+   },
+   "bios_vendor": {
+    "state": "available",
+    "value": "LENOVO",
+    "source": "Test fixture"
+   },
+   "bios_version": {
+    "state": "available",
+    "value": "N34ET60W (1.60)",
+    "source": "Test fixture"
+   },
+   "bios_date": {
+    "state": "available",
+    "value": "2023-11-02",
+    "source": "Test fixture"
+   },
+   "uefi": {
+    "state": "available",
+    "value": true,
+    "source": "Test fixture"
+   },
+   "secure_boot": {
+    "state": "available",
+    "value": true,
+    "source": "Test fixture"
+   },
+   "tpm_version": {
+    "state": "available",
+    "value": "2.0",
+    "source": "Test fixture"
+   },
+   "expansion_slots": {
+    "state": "unavailable",
+    "reason": "Not reported by this computer."
+   }
+  },
+  "source": "Test fixture"
+ },
+ "storage": {
+  "state": "available",
+  "value": {
+   "drives": [
+    {
+     "index": 0,
+     "model": {
+      "state": "available",
+      "value": "SAMSUNG MZVLB512HBJQ-000L7",
+      "source": "Test fixture"
+     },
+     "vendor": {
+      "state": "available",
+      "value": "Samsung",
+      "source": "Test fixture"
+     },
+     "capacity_bytes": {
+      "state": "available",
+      "value": 512110190592,
+      "source": "Test fixture"
+     },
+     "kind": {
+      "state": "available",
+      "value": "nvme_ssd",
+      "source": "Test fixture"
+     },
+     "interface": {
+      "state": "available",
+      "value": "NVMe",
+      "source": "Test fixture"
+     },
+     "firmware": {
+      "state": "available",
+      "value": "FW1.0",
+      "source": "Test fixture"
+     },
+     "serial": {
+      "state": "available",
+      "value": "DRIVESERIAL0",
+      "source": "Test fixture"
+     },
+     "partitions": {
+      "state": "available",
+      "value": [
+       {
+        "number": 1,
+        "size_bytes": 272629760,
+        "kind": "EFI system"
+       },
+       {
+        "number": 2,
+        "size_bytes": 510000000000,
+        "kind": "Windows data"
+       }
+      ],
+      "source": "Test fixture"
+     },
+     "health": {
+      "state": "available",
+      "value": {
+       "protocol": "NVMe",
+       "self_assessment_ok": {
+        "state": "available",
+        "value": true,
+        "source": "Test fixture"
+       },
+       "warnings": {
+        "state": "available",
+        "value": [],
+        "source": "Test fixture"
+       },
+       "temperature_c": {
+        "state": "available",
+        "value": 41,
+        "source": "Test fixture"
+       },
+       "power_on_hours": {
+        "state": "available",
+        "value": 9120,
+        "source": "Test fixture"
+       },
+       "power_cycles": {
+        "state": "available",
+        "value": 2210,
+        "source": "Test fixture"
+       },
+       "host_writes_bytes": {
+        "state": "available",
+        "value": 38400000000000,
+        "source": "Test fixture"
+       },
+       "percentage_used": {
+        "state": "available",
+        "value": 14,
+        "source": "Test fixture"
+       },
+       "available_spare": {
+        "state": "available",
+        "value": 100,
+        "source": "Test fixture"
+       },
+       "spare_threshold": {
+        "state": "available",
+        "value": 10,
+        "source": "Test fixture"
+       },
+       "media_errors": {
+        "state": "available",
+        "value": 0,
+        "source": "Test fixture"
+       },
+       "unsafe_shutdowns": {
+        "state": "available",
+        "value": 143,
+        "source": "Test fixture"
+       },
+       "reallocated_sectors": {
+        "state": "unavailable",
+        "reason": "Not reported by this computer."
+       },
+       "pending_sectors": {
+        "state": "unavailable",
+        "reason": "Not reported by this computer."
+       },
+       "uncorrectable_sectors": {
+        "state": "unavailable",
+        "reason": "Not reported by this computer."
+       },
+       "attributes": []
+      },
+      "source": "Test fixture"
+     }
+    }
+   ],
+   "volumes": [
+    {
+     "mount": "C:\\",
+     "label": {
+      "state": "available",
+      "value": "Windows",
+      "source": "Test fixture"
+     },
+     "file_system": {
+      "state": "available",
+      "value": "NTFS",
+      "source": "Test fixture"
+     },
+     "total_bytes": {
+      "state": "available",
+      "value": 508953624576,
+      "source": "Test fixture"
+     },
+     "free_bytes": {
+      "state": "available",
+      "value": 103079215104,
+      "source": "Test fixture"
+     },
+     "drive_index": {
+      "state": "available",
+      "value": 0,
+      "source": "Test fixture"
+     }
+    }
+   ]
+  },
+  "source": "Test fixture"
+ },
+ "displays": {
+  "state": "available",
+  "value": [
+   {
+    "name": {
+     "state": "available",
+     "value": "B140HAN04.0",
+     "source": "Test fixture"
+    },
+    "manufacturer": {
+     "state": "available",
+     "value": "AU Optronics",
+     "source": "Test fixture"
+    },
+    "serial": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "manufacture_year": {
+     "state": "available",
+     "value": 2021,
+     "source": "Test fixture"
+    },
+    "internal": {
+     "state": "available",
+     "value": true,
+     "source": "Test fixture"
+    },
+    "width": {
+     "state": "available",
+     "value": 1920,
+     "source": "Test fixture"
+    },
+    "height": {
+     "state": "available",
+     "value": 1080,
+     "source": "Test fixture"
+    },
+    "native_width": {
+     "state": "available",
+     "value": 1920,
+     "source": "Test fixture"
+    },
+    "native_height": {
+     "state": "available",
+     "value": 1080,
+     "source": "Test fixture"
+    },
+    "refresh_hz": {
+     "state": "available",
+     "value": 60.02,
+     "source": "Test fixture"
+    },
+    "diagonal_inches": {
+     "state": "available",
+     "value": 14.0,
+     "source": "Test fixture"
+    },
+    "bits_per_channel": {
+     "state": "available",
+     "value": 8,
+     "source": "Test fixture"
+    },
+    "hdr_supported": {
+     "state": "available",
+     "value": false,
+     "source": "Test fixture"
+    },
+    "hdr_enabled": {
+     "state": "available",
+     "value": false,
+     "source": "Test fixture"
+    },
+    "connection": {
+     "state": "available",
+     "value": "Built-in (eDP)",
+     "source": "Test fixture"
+    }
+   }
+  ],
+  "source": "Test fixture"
+ },
+ "batteries": {
+  "state": "available",
+  "value": [
+   {
+    "manufacturer": {
+     "state": "available",
+     "value": "SMP",
+     "source": "Test fixture"
+    },
+    "model": {
+     "state": "available",
+     "value": "5B10W51867",
+     "source": "Test fixture"
+    },
+    "serial": {
+     "state": "available",
+     "value": "BATSERIAL",
+     "source": "Test fixture"
+    },
+    "chemistry": {
+     "state": "available",
+     "value": "Lithium polymer",
+     "source": "Test fixture"
+    },
+    "design_mwh": {
+     "state": "available",
+     "value": 50000,
+     "source": "Test fixture"
+    },
+    "full_charge_mwh": {
+     "state": "available",
+     "value": 37800,
+     "source": "Test fixture"
+    },
+    "remaining_mwh": {
+     "state": "available",
+     "value": 30100,
+     "source": "Test fixture"
+    },
+    "charge_percent": {
+     "state": "available",
+     "value": 79.6,
+     "source": "Test fixture"
+    },
+    "health_percent": {
+     "state": "available",
+     "value": 75.6,
+     "source": "Test fixture"
+    },
+    "cycle_count": {
+     "state": "available",
+     "value": 412,
+     "source": "Test fixture"
+    },
+    "state": {
+     "state": "available",
+     "value": "discharging",
+     "source": "Test fixture"
+    },
+    "voltage_mv": {
+     "state": "available",
+     "value": 15650,
+     "source": "Test fixture"
+    },
+    "temperature_c": {
+     "state": "unavailable",
+     "reason": "The battery does not report its temperature."
+    }
+   }
+  ],
+  "source": "Test fixture"
+ },
+ "network": {
+  "state": "available",
+  "value": [
+   {
+    "name": "Wi-Fi",
+    "model": "Intel(R) Wi-Fi 6 AX201 160MHz",
+    "kind": "wi_fi",
+    "connected": true,
+    "manufacturer": {
+     "state": "available",
+     "value": "Intel Corporation",
+     "source": "Test fixture"
+    },
+    "driver_version": {
+     "state": "available",
+     "value": "23.60.1.2",
+     "source": "Test fixture"
+    },
+    "link_bps": {
+     "state": "available",
+     "value": 1201000000,
+     "source": "Test fixture"
+    },
+    "ipv4": {
+     "state": "available",
+     "value": [
+      "192.168.0.23"
+     ],
+     "source": "Test fixture"
+    },
+    "ipv6": {
+     "state": "available",
+     "value": [
+      "fe80::1c2d:3e4f"
+     ],
+     "source": "Test fixture"
+    },
+    "mac": {
+     "state": "available",
+     "value": "02:00:5E:10:00:01",
+     "source": "Test fixture"
+    }
+   },
+   {
+    "name": "Ethernet",
+    "model": "Intel(R) Ethernet Connection (13) I219-V",
+    "kind": "ethernet",
+    "connected": false,
+    "manufacturer": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "driver_version": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "link_bps": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "ipv4": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "ipv6": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "mac": {
+     "state": "available",
+     "value": "02:00:5E:10:00:02",
+     "source": "Test fixture"
+    }
+   },
+   {
+    "name": "Bluetooth",
+    "model": "Intel(R) Wireless Bluetooth(R)",
+    "kind": "bluetooth",
+    "connected": false,
+    "manufacturer": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "driver_version": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "link_bps": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "ipv4": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "ipv6": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    },
+    "mac": {
+     "state": "unavailable",
+     "reason": "Not reported by this computer."
+    }
+   }
+  ],
+  "source": "Test fixture"
+ },
+ "problem_devices": {
+  "state": "available",
+  "value": [],
+  "source": "Test fixture"
+ },
+ "events": {
+  "state": "available",
+  "value": {
+   "window_days": 30,
+   "hardware_errors": {
+    "state": "available",
+    "value": 0,
+    "source": "Test fixture"
+   },
+   "disk_errors": {
+    "state": "available",
+    "value": 0,
+    "source": "Test fixture"
+   },
+   "unexpected_shutdowns": {
+    "state": "available",
+    "value": 1,
+    "source": "Test fixture"
+   },
+   "memory_test": {
+    "state": "unavailable",
+    "reason": "Windows Memory Diagnostic has no stored result."
+   }
+  },
+  "source": "Test fixture"
+ }
+}

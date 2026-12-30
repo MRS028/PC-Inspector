@@ -1,9 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { createHashRouter, RouterProvider } from "react-router";
 import { ErrorState } from "@/components/common";
 import { Shell } from "@/components/shell";
+import { loadDraft } from "@/lib/draft";
 import { NAV } from "@/pages/routes";
 import { Pending } from "@/pages/pending";
+import { OverviewPage } from "@/pages/overview";
+import { HardwarePage } from "@/pages/hardware";
+import { PhysicalPage } from "@/pages/physical";
 import { SettingsPage } from "@/pages/settings";
 
 const client = new QueryClient({
@@ -14,7 +19,12 @@ const client = new QueryClient({
   },
 });
 
-const pages: Record<string, React.ReactNode> = { "/settings": <SettingsPage /> };
+const pages: Record<string, React.ReactNode> = {
+  "/": <OverviewPage />,
+  "/hardware": <HardwarePage />,
+  "/physical": <PhysicalPage />,
+  "/settings": <SettingsPage />,
+};
 
 const router = createHashRouter([
   {
@@ -30,6 +40,7 @@ const router = createHashRouter([
 ]);
 
 export function App() {
+  useEffect(() => void loadDraft(), []);
   return (
     <QueryClientProvider client={client}>
       <RouterProvider router={router} />

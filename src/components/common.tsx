@@ -7,11 +7,12 @@ import {
   OctagonAlert,
   TriangleAlert,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { toAppError } from "@/ipc/client";
 import type { Reading, Status } from "@/ipc/model";
 import { cn } from "@/lib/cn";
 import { useT, type Text } from "@/lib/i18n";
+import { useSettings } from "@/lib/settings";
 import { Button } from "./ui/button";
 import { Tooltip } from "./ui/controls";
 
@@ -68,6 +69,21 @@ export function Value<T>({ reading, format }: { reading: Reading<T>; format?: (v
         <span className="bg-panel px-1">{t(ABSENT[reading.state] ?? "Unavailable")}</span>
       </span>
     </Tooltip>
+  );
+}
+
+/** Serial numbers and addresses. Masked unless the user chose to show identifiers. */
+export function SecretValue({ reading }: { reading: Reading<string> | Reading<string[]> }) {
+  const t = useT();
+  const { settings } = useSettings();
+  const [revealed, setRevealed] = useState(false);
+  if (reading.state !== "available") return <Value reading={reading} />;
+  const text = Array.isArray(reading.value) ? reading.value.join(", ") : reading.value;
+  if (settings?.show_identifiers || revealed) return <span className="selectable break-all">{text}</span>;
+  return (
+    <button type="button" onClick={() => setRevealed(true)} className="text-accent underline-offset-2 hover:underline">
+      {t("Show")}
+    </button>
   );
 }
 
