@@ -3,7 +3,7 @@
 - [x] 1 Research and architecture
 - [x] 2 Foundation: workspace, shell, routing, database, logging, error handling
 - [x] 3 UI: design system and overview, hardware and physical check screens. Screens that belong to an engine ship with it
-- [ ] 4 Hardware collection
+- [x] 4 Hardware collection
 - [ ] 5 Diagnostics
 - [ ] 6 Benchmarks
 - [ ] 7 Buying assistant, comparison, upgrade advisor

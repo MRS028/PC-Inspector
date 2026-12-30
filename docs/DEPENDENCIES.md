@@ -11,7 +11,6 @@ Versions were checked against crates.io and npm on 2026-12-30. Exact versions ar
 | tauri-plugin-dialog | native open / save dialogs | MIT or Apache-2.0 |
 | tauri-plugin-single-instance | one running instance | MIT or Apache-2.0 |
 | windows | Win32, DXGI, D3DKMT bindings | MIT or Apache-2.0 |
-| wmi | LibreHardwareMonitor sensors | MIT or Apache-2.0 |
 | raw-cpuid | CPUID decoding | MIT |
 | rusqlite (bundled SQLite) | database | MIT; SQLite is public domain |
 | typst, typst-pdf | PDF typesetting | Apache-2.0 |
@@ -39,7 +38,6 @@ TypeScript is held at 6.0 because typescript-eslint 8.79 supports `<6.1`.
 - All of the above are compatible with distributing PC Inspect under MIT. Apache-2.0 and OFL notices must be kept;
   the application lists them under Settings, Open-source licences.
 - Fonts embedded in PDF files are Noto Sans and Noto Sans Bengali (OFL-1.1), which permits embedding.
-- **LibreHardwareMonitor** is MPL-2.0. It is not bundled, linked or copied. PC Inspect only reads the WMI values that a
-  separately installed copy publishes.
+- **LibreHardwareMonitor** (MPL-2.0) is not used, bundled or linked. See ADR-4.
 - **WebView2 Runtime** is a proprietary Microsoft component, part of Windows 11 and current Windows 10. The offline
   installer variant redistributes Microsoft's installer under its licence.

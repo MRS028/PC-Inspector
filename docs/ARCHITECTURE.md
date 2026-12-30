@@ -57,14 +57,17 @@ say where a number came from. Rules treat a missing value as *Unknown*, never as
 ### ADR-3 Native APIs before WMI, no PowerShell parsing
 SMBIOS tables, DXGI, D3DKMT, SetupAPI, display configuration, battery IOCTLs, storage IOCTLs, IP Helper, TBS, PDH and
 the event log cover the specification without administrator rights in most cases, start faster than WMI and are typed.
-WMI is used only where it is the sole interface: reading sensors published by a running LibreHardwareMonitor.
+WMI is not used: every value it would add is available from one of these interfaces.
 Functions missing on some Windows builds are resolved at run time so the application still starts there.
 
 ### ADR-4 No bundled kernel driver
 Reading CPU package temperature needs ring 0 access. WinRing0, the driver used by many tools, exposes unrestricted
 hardware access, has known CVEs (CVE-2020-14979, CVE-2021-41285) and is flagged by Microsoft Defender. Installing a
-kernel driver on a seller's computer is not acceptable for this product. CPU temperature is therefore shown only when
-LibreHardwareMonitor is already running; otherwise it is reported as not supported, with this explanation.
+kernel driver on a seller's computer is not acceptable for this product. CPU temperature is therefore reported as not supported, with this explanation. ACPI
+thermal zones, which need no driver, are shown separately under their own name.
+
+Reading the values of a running LibreHardwareMonitor was evaluated and rejected: its WMI provider was removed in
+version 0.9.5, and versions that still have it (0.9.4 and older) install the flagged driver.
 GPU, NVMe and (with administrator rights) SATA temperatures need no driver.
 
 ### ADR-5 Reports are typeset in process

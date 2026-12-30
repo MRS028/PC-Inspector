@@ -7,6 +7,7 @@ pub mod database;
 pub mod error;
 pub mod hardware;
 pub mod model;
+pub mod parse;
 pub mod settings;
 
 pub use error::{CoreError, Result};
