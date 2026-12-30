@@ -13,7 +13,8 @@ Versions were checked against crates.io and npm on 2026-12-30. Exact versions ar
 | windows | Win32, DXGI, D3DKMT bindings | MIT or Apache-2.0 |
 | raw-cpuid | CPUID decoding | MIT |
 | rusqlite (bundled SQLite) | database | MIT; SQLite is public domain |
-| typst, typst-pdf | PDF typesetting | Apache-2.0 |
+| typst, typst-layout, typst-pdf | PDF typesetting | Apache-2.0 |
+| comemo | frees the memory of the typesetter | MIT or Apache-2.0 |
 | serde, serde_json, thiserror, uuid | data, errors, ids | MIT or Apache-2.0 |
 | chrono, tracing, tracing-subscriber, tracing-appender | time, logging | MIT (chrono also Apache-2.0) |
 
@@ -37,6 +38,10 @@ TypeScript is held at 6.0 because typescript-eslint 8.79 supports `<6.1`.
 
 - All of the above are compatible with distributing PC Inspect under MIT. Apache-2.0 and OFL notices must be kept;
   the application lists them under Settings, Open-source licences.
+- `npm run licences` collects the full licence texts of all shipped packages in
+  `src-tauri/resources/THIRD-PARTY-LICENSES.txt`, which is part of the installer and the portable package.
+- A few packages of Tauri's HTML handling (for example `cssparser` and `selectors`) are under MPL-2.0. They are used
+  unmodified, and their source is on crates.io.
 - Fonts embedded in PDF files are Noto Sans and Noto Sans Bengali (OFL-1.1), which permits embedding.
 - **LibreHardwareMonitor** (MPL-2.0) is not used, bundled or linked. See ADR-4.
 - **WebView2 Runtime** is a proprietary Microsoft component, part of Windows 11 and current Windows 10. The offline

@@ -335,7 +335,8 @@ export const bn = {
   "Run a CPU benchmark and listen for grinding, clicking or a fan that never starts.":
     "CPU বেঞ্চমার্ক চালিয়ে ঘষা বা খটখট শব্দ, কিংবা ফ্যান একেবারে না ঘোরা খেয়াল করুন।",
   "No problem found in what could be checked": "যা পরীক্ষা করা গেছে তাতে কোনো সমস্যা নেই",
-  "{n} findings need attention": "{n}টি বিষয়ে নজর দেওয়া দরকার",
+  "Nothing could be checked": "কিছুই পরীক্ষা করা যায়নি",
+  "Needs attention: {n}": "নজর দেওয়া দরকার: {n}",
   "All diagnostics": "সব ডায়াগনস্টিকস",
   "{n} more checks gave no answer on this computer.": "এই কম্পিউটারে আরও {n}টি পরীক্ষার উত্তর পাওয়া যায়নি।",
   System: "সিস্টেম",

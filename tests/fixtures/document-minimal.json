@@ -1,0 +1,231 @@
+{
+  "app_version": "0.1.0",
+  "assessment": {
+    "areas": [
+      {
+        "area": "storage",
+        "basis": "0 of 0 checks gave a result",
+        "deductions": [],
+        "evidence": 0.0,
+        "score": null,
+        "weight": 25
+      },
+      {
+        "area": "stability",
+        "basis": "0 of 1 checks gave a result",
+        "deductions": [],
+        "evidence": 0.0,
+        "score": null,
+        "weight": 20
+      },
+      {
+        "area": "physical",
+        "basis": "0 of 17 checks done",
+        "deductions": [],
+        "evidence": 0.0,
+        "score": null,
+        "weight": 25
+      }
+    ],
+    "checklist": [
+      "Compare the serial number on the case with the invoice and with the Hardware page.",
+      "Restart the computer once and enter the firmware setup. No unknown password may be asked for.",
+      "Let the seller sign out of all accounts and turn off device tracking and disk encryption.",
+      "Use the computer for 15 minutes with video or a benchmark, and listen to and feel it.",
+      "Agree in writing on the price, the condition, and what happens if a hidden fault appears.",
+      "Open the case. Look for dust, swollen capacitors and the label of the power supply."
+    ],
+    "coverage_percent": 0,
+    "disclaimer": "This assessment covers what software can read and what you entered. It cannot replace a complete physical inspection or professional hardware testing, and it is never a guarantee.",
+    "fit": [],
+    "headline": "Only 0% could be judged so far. Complete the missing checks first.",
+    "methodology_version": 1,
+    "missing": [
+      "Memory test: No stored result of Windows Memory Diagnostic. Start it here; the computer restarts and the test takes 10 minutes or more.",
+      "Physical check not done: Dead pixels, Screen colours, Screen uniformity, Keyboard, Touchpad, Speakers, Microphone, Webcam, Audio jack, USB ports, HDMI and DisplayPort, Charging port, Wi-Fi, Bluetooth, Body, Hinges, Fan noise.",
+      "No benchmark was run on this computer.",
+      "The firmware does not name the computer model.",
+      "Price, condition and intended use were not entered."
+    ],
+    "performance": [],
+    "price": {
+      "difference_percent": null,
+      "level": "not_assessed",
+      "text": "Enter the asking price and a usual local price of the same model and condition. PC Inspect has no price list."
+    },
+    "risks": [],
+    "score": null,
+    "upgrades": [
+      {
+        "cautions": ["Look up the exact model on the manufacturer's website, or open the computer."],
+        "evidence": [],
+        "outlook": "unknown",
+        "part": "memory",
+        "summary": "The firmware does not describe the memory modules."
+      },
+      {
+        "cautions": [
+          "Check the length (for example 2280) and the interface (NVMe or SATA) of an M.2 slot in the manual.",
+          "Soldered drives exist in thin laptops and cannot be recognised by software.",
+          "Free SATA ports and drive bays are not visible to software. Look inside the case."
+        ],
+        "evidence": [],
+        "outlook": "unknown",
+        "part": "storage",
+        "summary": "No internal drive could be read."
+      },
+      {
+        "cautions": [
+          "Read the label of the power supply. Its power and connectors must suit the card, and software cannot see them.",
+          "Measure the free length and height in the case."
+        ],
+        "evidence": [],
+        "outlook": "unknown",
+        "part": "graphics",
+        "summary": "The firmware lists no PCI Express x16 slot. Look inside the case."
+      },
+      {
+        "cautions": [],
+        "evidence": [],
+        "outlook": "unknown",
+        "part": "processor",
+        "summary": "The firmware does not name the processor socket."
+      }
+    ],
+    "verdict": "not_enough_information"
+  },
+  "benchmarks": [],
+  "created_at": "2026-12-30T21:01:35+00:00",
+  "deal": null,
+  "diagnostics": [
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "cpu",
+      "facts": [],
+      "id": "cpu.identity",
+      "limitations": "Confirms what the processor reports about itself. Compare it with the seller's description.",
+      "status": "unsupported",
+      "summary": "Hardware can only be inspected on Windows.",
+      "title": "Processor identification"
+    },
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "gpu",
+      "facts": [],
+      "id": "gpu.identity",
+      "limitations": "Confirms the driver and the reported model. Image errors only show under a real 3D load.",
+      "status": "unsupported",
+      "summary": "Hardware can only be inspected on Windows.",
+      "title": "Graphics identification"
+    },
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "memory",
+      "facts": [],
+      "id": "memory.configuration",
+      "limitations": "Based on firmware tables, which some manufacturers fill in incorrectly.",
+      "status": "unsupported",
+      "summary": "Hardware can only be inspected on Windows.",
+      "title": "Memory configuration"
+    },
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "memory",
+      "facts": [],
+      "id": "memory.test",
+      "limitations": "Only a test that runs before Windows starts can check memory cells. One pass can miss rare errors.",
+      "status": "not_tested",
+      "summary": "No stored result of Windows Memory Diagnostic. Start it here; the computer restarts and the test takes 10 minutes or more.",
+      "title": "Memory test"
+    },
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "storage",
+      "facts": [],
+      "id": "storage.health",
+      "limitations": "Health counters can be reset on refurbished drives. A clean result means no recorded problem, not a guarantee.",
+      "status": "unsupported",
+      "summary": "Hardware can only be inspected on Windows.",
+      "title": "Drive health"
+    },
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "battery",
+      "facts": [],
+      "id": "battery.capacity",
+      "limitations": "Capacity is the battery controller's own estimate. Swelling and sudden shutdowns can only be found by inspection and use.",
+      "status": "unsupported",
+      "summary": "Hardware can only be inspected on Windows.",
+      "title": "Battery capacity"
+    },
+    {
+      "at": "2026-12-30T21:01:35+00:00",
+      "category": "system",
+      "facts": [],
+      "id": "system.devices",
+      "limitations": "Finds devices that Windows sees. A part that is completely dead or unplugged is not listed at all.",
+      "status": "unsupported",
+      "summary": "Hardware can only be inspected on Windows.",
+      "title": "Devices and drivers"
+    }
+  ],
+  "format": "pc-inspect/inspection",
+  "id": "902f95e0-4101-4f8e-b4d9-ea912c758202",
+  "inventory": {
+    "batteries": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "board": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "collected_at": "2026-01-10T10:00:00+06:00",
+    "cpu": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "displays": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "elevated": false,
+    "events": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "gpus": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "memory": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "network": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "os": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "problem_devices": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "storage": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    },
+    "system": {
+      "reason": "Hardware can only be inspected on Windows.",
+      "state": "not_supported"
+    }
+  },
+  "label": "",
+  "notes": "",
+  "physical": [],
+  "redacted": [],
+  "schema_version": 1
+}

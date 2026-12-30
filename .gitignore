@@ -13,3 +13,4 @@ Thumbs.db
 .idea/
 coverage/
 *.tsbuildinfo
+src-tauri/core/bindings/

@@ -8,7 +8,7 @@
 - [x] 6 Benchmarks
 - [x] 7 Buying assistant, comparison, upgrade advisor
 - [x] 8 Reports
-- [ ] 9 Testing and optimisation
+- [x] 9 Testing and optimisation
 - [ ] 10 Release preparation
 
 **First functional milestone:** the application starts, collects real CPU, memory, motherboard and operating system

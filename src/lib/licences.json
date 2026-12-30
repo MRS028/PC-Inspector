@@ -400,9 +400,19 @@
     "licence": "MIT"
   },
   {
+    "name": "Noto Sans, Noto Sans Bengali (report fonts)",
+    "version": "",
+    "licence": "OFL-1.1"
+  },
+  {
     "name": "adler2",
     "version": "2.0.1",
     "licence": "0BSD OR MIT OR Apache-2.0"
+  },
+  {
+    "name": "adler32furious",
+    "version": "0.1.2",
+    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "aho-corasick",
@@ -425,13 +435,58 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "approx",
+    "version": "0.5.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "arrayref",
+    "version": "0.3.9",
+    "licence": "BSD-2-Clause"
+  },
+  {
+    "name": "arrayvec",
+    "version": "0.7.9",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "az",
+    "version": "1.3.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
     "name": "base64",
     "version": "0.23.1",
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "base64",
+    "version": "0.22.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "biblatex",
+    "version": "0.12.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "bincode",
+    "version": "1.3.3",
+    "licence": "MIT"
+  },
+  {
+    "name": "bit-set",
+    "version": "0.8.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "bit-set",
     "version": "0.11.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "bit-vec",
+    "version": "0.8.0",
     "licence": "Apache-2.0 OR MIT"
   },
   {
@@ -460,8 +515,33 @@
     "licence": "BSD-3-Clause/MIT"
   },
   {
+    "name": "bumpalo",
+    "version": "3.20.4",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "by_address",
+    "version": "1.2.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "bytemuck",
+    "version": "1.25.2",
+    "licence": "Zlib OR Apache-2.0 OR MIT"
+  },
+  {
+    "name": "bytemuck_derive",
+    "version": "1.12.1",
+    "licence": "Zlib OR Apache-2.0 OR MIT"
+  },
+  {
     "name": "byteorder",
     "version": "1.5.1",
+    "licence": "Unlicense OR MIT"
+  },
+  {
+    "name": "byteorder-lite",
+    "version": "0.1.0",
     "licence": "Unlicense OR MIT"
   },
   {
@@ -475,14 +555,14 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
-    "name": "cargo_metadata",
-    "version": "0.23.1",
-    "licence": "MIT"
-  },
-  {
     "name": "cargo-platform",
     "version": "0.3.3",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "cargo_metadata",
+    "version": "0.23.1",
+    "licence": "MIT"
   },
   {
     "name": "cfb",
@@ -495,8 +575,38 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "chinese-number",
+    "version": "0.7.8",
+    "licence": "MIT"
+  },
+  {
+    "name": "chinese-variant",
+    "version": "1.1.6",
+    "licence": "MIT"
+  },
+  {
     "name": "chrono",
     "version": "0.4.46",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "ciborium",
+    "version": "0.2.2",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "ciborium-io",
+    "version": "0.2.2",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "ciborium-ll",
+    "version": "0.2.2",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "citationberg",
+    "version": "0.7.0",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -508,6 +618,36 @@
     "name": "clsx",
     "version": "2.1.1",
     "licence": "MIT"
+  },
+  {
+    "name": "cobs",
+    "version": "0.3.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "codex",
+    "version": "0.3.0",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "color",
+    "version": "0.3.3",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "color_quant",
+    "version": "1.1.0",
+    "licence": "MIT"
+  },
+  {
+    "name": "comemo",
+    "version": "0.5.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "comemo-macros",
+    "version": "0.5.1",
+    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "const-oid",
@@ -525,6 +665,11 @@
     "licence": "MIT"
   },
   {
+    "name": "core_maths",
+    "version": "0.1.1",
+    "licence": "MIT"
+  },
+  {
     "name": "cpufeatures",
     "version": "0.3.2",
     "licence": "MIT OR Apache-2.0"
@@ -537,6 +682,16 @@
   {
     "name": "crossbeam-channel",
     "version": "0.5.17",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "crossbeam-deque",
+    "version": "0.8.8",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "crossbeam-epoch",
+    "version": "0.9.21",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -558,6 +713,16 @@
     "name": "cssparser-macros",
     "version": "0.7.1",
     "licence": "MPL-2.0"
+  },
+  {
+    "name": "csv",
+    "version": "1.4.0",
+    "licence": "Unlicense/MIT"
+  },
+  {
+    "name": "csv-core",
+    "version": "0.1.13",
+    "licence": "Unlicense/MIT"
   },
   {
     "name": "ctor",
@@ -635,6 +800,11 @@
     "licence": "MIT"
   },
   {
+    "name": "data-url",
+    "version": "0.3.2",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "decimal.js-light",
     "version": "2.5.1",
     "licence": "MIT"
@@ -710,6 +880,26 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "ecow",
+    "version": "0.2.6",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "either",
+    "version": "1.19.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "enum-ordinalize",
+    "version": "4.4.3",
+    "licence": "MIT"
+  },
+  {
+    "name": "enum-ordinalize-derive",
+    "version": "4.4.3",
+    "licence": "MIT"
+  },
+  {
     "name": "equivalent",
     "version": "1.0.3",
     "licence": "Apache-2.0 OR MIT"
@@ -723,6 +913,11 @@
     "name": "es-toolkit",
     "version": "1.54.0",
     "licence": "MIT"
+  },
+  {
+    "name": "euclid",
+    "version": "0.22.14",
+    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "eventemitter3",
@@ -740,6 +935,11 @@
     "licence": "MIT/Apache-2.0"
   },
   {
+    "name": "fancy-regex",
+    "version": "0.16.2",
+    "licence": "MIT"
+  },
+  {
     "name": "fastrand",
     "version": "2.5.0",
     "licence": "Apache-2.0 OR MIT"
@@ -750,9 +950,24 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "fearless_simd",
+    "version": "1.4.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "fearless_simd",
+    "version": "0.4.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "flate2",
     "version": "1.2.0",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "float-cmp",
+    "version": "0.9.0",
+    "licence": "MIT"
   },
   {
     "name": "fnv",
@@ -763,6 +978,16 @@
     "name": "foldhash",
     "version": "0.2.0",
     "licence": "Zlib"
+  },
+  {
+    "name": "font-types",
+    "version": "0.11.3",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "fontdb",
+    "version": "0.23.0",
+    "licence": "MIT"
   },
   {
     "name": "form_urlencoded",
@@ -790,8 +1015,33 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "gif",
+    "version": "0.14.2",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "glidesort",
+    "version": "0.1.2",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "glifo",
+    "version": "0.1.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "glob",
     "version": "0.3.4",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "guillotiere",
+    "version": "0.7.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "half",
+    "version": "2.7.1",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -808,6 +1058,66 @@
     "name": "hashlink",
     "version": "0.12.3",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "hayagriva",
+    "version": "0.10.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "hayro",
+    "version": "0.7.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-ccitt",
+    "version": "0.3.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-ccitt",
+    "version": "0.4.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-cmap",
+    "version": "0.1.2",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-interpret",
+    "version": "0.7.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-jbig2",
+    "version": "0.3.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-jpeg2000",
+    "version": "0.3.5",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-postscript",
+    "version": "0.2.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-svg",
+    "version": "0.7.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-syntax",
+    "version": "0.7.2",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "hayro-write",
+    "version": "0.7.0",
+    "licence": "Apache-2.0 OR MIT"
   },
   {
     "name": "heck",
@@ -830,9 +1140,24 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "hypher",
+    "version": "0.1.8",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "ico",
     "version": "0.6.0",
     "licence": "MIT"
+  },
+  {
+    "name": "icu_collator",
+    "version": "2.4.1",
+    "licence": "Unicode-3.0"
+  },
+  {
+    "name": "icu_collator_data",
+    "version": "2.4.0",
+    "licence": "Unicode-3.0"
   },
   {
     "name": "icu_collections",
@@ -840,7 +1165,27 @@
     "licence": "Unicode-3.0"
   },
   {
+    "name": "icu_locale",
+    "version": "2.4.1",
+    "licence": "Unicode-3.0"
+  },
+  {
     "name": "icu_locale_core",
+    "version": "2.4.0",
+    "licence": "Unicode-3.0"
+  },
+  {
+    "name": "icu_locale_data",
+    "version": "2.4.1",
+    "licence": "Unicode-3.0"
+  },
+  {
+    "name": "icu_locale_fallback",
+    "version": "2.4.0",
+    "licence": "Unicode-3.0"
+  },
+  {
+    "name": "icu_locale_fallback_data",
     "version": "2.4.0",
     "licence": "Unicode-3.0"
   },
@@ -870,6 +1215,21 @@
     "licence": "Unicode-3.0"
   },
   {
+    "name": "icu_provider_blob",
+    "version": "2.4.0",
+    "licence": "Unicode-3.0"
+  },
+  {
+    "name": "icu_segmenter",
+    "version": "2.4.0",
+    "licence": "Unicode-3.0"
+  },
+  {
+    "name": "icu_segmenter_data",
+    "version": "2.4.0",
+    "licence": "Unicode-3.0"
+  },
+  {
     "name": "ident_case",
     "version": "1.0.1",
     "licence": "MIT/Apache-2.0"
@@ -885,6 +1245,21 @@
     "licence": "Apache-2.0 OR MIT"
   },
   {
+    "name": "image",
+    "version": "0.25.10",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "image-webp",
+    "version": "0.2.5",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "imagesize",
+    "version": "0.14.0",
+    "licence": "MIT"
+  },
+  {
     "name": "immer",
     "version": "11.2.26",
     "licence": "MIT"
@@ -898,6 +1273,11 @@
     "name": "indexmap",
     "version": "1.9.3",
     "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "infer",
+    "version": "0.19.0",
+    "licence": "MIT"
   },
   {
     "name": "infer",
@@ -925,9 +1305,29 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "kamadak-exif",
+    "version": "0.6.2",
+    "licence": "BSD-2-Clause"
+  },
+  {
     "name": "keyboard-types",
     "version": "0.8.3",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "krilla",
+    "version": "0.8.2",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "krilla-svg",
+    "version": "0.8.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "kurbo",
+    "version": "0.13.2",
+    "licence": "Apache-2.0 OR MIT"
   },
   {
     "name": "lazy_static",
@@ -940,8 +1340,28 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "libm",
+    "version": "0.2.16",
+    "licence": "MIT"
+  },
+  {
     "name": "libsqlite3-sys",
     "version": "0.41.0",
+    "licence": "MIT"
+  },
+  {
+    "name": "linebender_resource_handle",
+    "version": "0.1.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "linked-hash-map",
+    "version": "0.5.6",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "lipsum",
+    "version": "0.9.1",
     "licence": "MIT"
   },
   {
@@ -980,6 +1400,11 @@
     "licence": "Unlicense OR MIT"
   },
   {
+    "name": "memmap2",
+    "version": "0.9.12",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "mime",
     "version": "0.3.18",
     "licence": "MIT OR Apache-2.0"
@@ -1015,9 +1440,19 @@
     "licence": "MIT"
   },
   {
+    "name": "moxcms",
+    "version": "0.8.2",
+    "licence": "BSD-3-Clause OR Apache-2.0"
+  },
+  {
     "name": "muda",
     "version": "0.22.3",
     "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "mutate_once",
+    "version": "0.1.2",
+    "licence": "BSD-2-Clause"
   },
   {
     "name": "new_debug_unreachable",
@@ -1025,18 +1460,23 @@
     "licence": "MIT"
   },
   {
-    "name": "Noto Sans, Noto Sans Bengali (report fonts)",
-    "version": "",
-    "licence": "OFL-1.1"
-  },
-  {
     "name": "nu-ansi-term",
     "version": "0.50.3",
     "licence": "MIT"
   },
   {
+    "name": "num-bigint",
+    "version": "0.4.8",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "num-conv",
     "version": "0.2.2",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "num-integer",
+    "version": "0.1.47",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1055,6 +1495,21 @@
     "licence": "MPL-2.0"
   },
   {
+    "name": "palette",
+    "version": "0.7.7",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "palette_derive",
+    "version": "0.7.7",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "palette_math",
+    "version": "0.7.7",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "parking_lot",
     "version": "0.12.5",
     "licence": "MIT OR Apache-2.0"
@@ -1065,13 +1520,38 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "paste",
+    "version": "1.0.15",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "pdf-writer",
+    "version": "0.15.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "peniko",
+    "version": "0.6.1",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "percent-encoding",
     "version": "2.3.2",
     "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "phf",
+    "version": "0.13.1",
+    "licence": "MIT"
+  },
+  {
+    "name": "phf",
     "version": "0.14.0",
+    "licence": "MIT"
+  },
+  {
+    "name": "phf_generator",
+    "version": "0.13.1",
     "licence": "MIT"
   },
   {
@@ -1081,12 +1561,32 @@
   },
   {
     "name": "phf_macros",
+    "version": "0.13.1",
+    "licence": "MIT"
+  },
+  {
+    "name": "phf_macros",
     "version": "0.14.0",
     "licence": "MIT"
   },
   {
     "name": "phf_shared",
+    "version": "0.13.1",
+    "licence": "MIT"
+  },
+  {
+    "name": "phf_shared",
     "version": "0.14.0",
+    "licence": "MIT"
+  },
+  {
+    "name": "pic-scale",
+    "version": "0.7.19",
+    "licence": "BSD-3-Clause OR Apache-2.0"
+  },
+  {
+    "name": "pico-args",
+    "version": "0.5.0",
     "licence": "MIT"
   },
   {
@@ -1105,6 +1605,21 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "polycool",
+    "version": "0.4.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "portable-atomic",
+    "version": "1.15.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "postcard",
+    "version": "1.2.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "potential_utf",
     "version": "0.1.6",
     "licence": "Unicode-3.0"
@@ -1115,14 +1630,44 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "ppv-lite86",
+    "version": "0.2.21",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "precomputed-hash",
     "version": "0.1.1",
     "licence": "MIT"
   },
   {
+    "name": "proc-macro-hack",
+    "version": "0.5.20+deprecated",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "proc-macro2",
     "version": "1.0.113",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "psm",
+    "version": "0.1.32",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "pxfm",
+    "version": "0.2.5",
+    "licence": "BSD-3-Clause OR Apache-2.0"
+  },
+  {
+    "name": "quick-error",
+    "version": "2.0.1",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "quick-xml",
+    "version": "0.38.4",
+    "licence": "MIT"
   },
   {
     "name": "quick-xml",
@@ -1140,9 +1685,39 @@
     "licence": "MIT"
   },
   {
+    "name": "rand",
+    "version": "0.8.8",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "rand_chacha",
+    "version": "0.3.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "rand_core",
+    "version": "0.6.4",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "raw-cpuid",
+    "version": "11.6.0",
+    "licence": "MIT"
+  },
+  {
     "name": "raw-window-handle",
     "version": "0.6.2",
     "licence": "MIT OR Apache-2.0 OR Zlib"
+  },
+  {
+    "name": "rayon",
+    "version": "1.12.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "rayon-core",
+    "version": "1.13.0",
+    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "react",
@@ -1185,6 +1760,11 @@
     "licence": "MIT"
   },
   {
+    "name": "read-fonts",
+    "version": "0.39.2",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "recharts",
     "version": "3.11.3",
     "licence": "MIT"
@@ -1225,9 +1805,29 @@
     "licence": "MIT"
   },
   {
+    "name": "resvg",
+    "version": "0.47.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "rfd",
     "version": "0.18.0",
     "licence": "MIT"
+  },
+  {
+    "name": "rgb",
+    "version": "0.8.53",
+    "licence": "MIT"
+  },
+  {
+    "name": "roman-numerals-rs",
+    "version": "3.1.0",
+    "licence": "0BSD OR CC0-1.0"
+  },
+  {
+    "name": "roxmltree",
+    "version": "0.21.3",
+    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "rusqlite",
@@ -1235,9 +1835,24 @@
     "licence": "MIT"
   },
   {
+    "name": "rust_decimal",
+    "version": "1.43.0",
+    "licence": "MIT"
+  },
+  {
     "name": "rustc-hash",
     "version": "2.1.5",
     "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "rustybuzz",
+    "version": "0.20.1",
+    "licence": "MIT"
+  },
+  {
+    "name": "ryu",
+    "version": "1.0.23",
+    "licence": "Apache-2.0 OR BSL-1.0"
   },
   {
     "name": "same-file",
@@ -1280,6 +1895,11 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "serde-untagged",
+    "version": "0.1.9",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "serde_core",
     "version": "1.0.230",
     "licence": "MIT OR Apache-2.0"
@@ -1300,8 +1920,18 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "serde_path_to_error",
+    "version": "0.1.20",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "serde_repr",
     "version": "0.1.21",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "serde_spanned",
+    "version": "0.6.9",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1320,8 +1950,8 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
-    "name": "serde-untagged",
-    "version": "0.1.9",
+    "name": "serde_yaml",
+    "version": "0.9.34+deprecated",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1355,9 +1985,34 @@
     "licence": "MIT"
   },
   {
+    "name": "simplecss",
+    "version": "0.2.2",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "siphasher",
     "version": "1.0.6",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "sirocco",
+    "version": "0.4.3",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "skrifa",
+    "version": "0.42.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "slab",
+    "version": "0.4.12",
+    "licence": "MIT"
+  },
+  {
+    "name": "slotmap",
+    "version": "1.1.1",
+    "licence": "Zlib"
   },
   {
     "name": "smallvec",
@@ -1370,9 +2025,24 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "spin",
+    "version": "0.9.9",
+    "licence": "MIT"
+  },
+  {
     "name": "stable_deref_trait",
     "version": "1.2.1",
     "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "stacker",
+    "version": "0.1.25",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "strict-num",
+    "version": "0.1.1",
+    "licence": "MIT"
   },
   {
     "name": "string_cache",
@@ -1385,14 +2055,29 @@
     "licence": "MIT"
   },
   {
+    "name": "strum",
+    "version": "0.27.2",
+    "licence": "MIT"
+  },
+  {
+    "name": "strum_macros",
+    "version": "0.27.2",
+    "licence": "MIT"
+  },
+  {
+    "name": "subsetter",
+    "version": "0.2.6",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "svgtypes",
+    "version": "0.16.2",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "symlink",
     "version": "0.1.0",
     "licence": "MIT/Apache-2.0"
-  },
-  {
-    "name": "syn",
-    "version": "3.0.12",
-    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "syn",
@@ -1400,8 +2085,18 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "syn",
+    "version": "3.0.12",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "synstructure",
     "version": "0.14.0",
+    "licence": "MIT"
+  },
+  {
+    "name": "syntect",
+    "version": "5.3.0",
     "licence": "MIT"
   },
   {
@@ -1465,6 +2160,11 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "thin-vec",
+    "version": "0.2.21",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "thiserror",
     "version": "2.0.27",
     "licence": "MIT OR Apache-2.0"
@@ -1500,9 +2200,24 @@
     "licence": "MIT"
   },
   {
+    "name": "tiny-skia",
+    "version": "0.12.0",
+    "licence": "BSD-3-Clause"
+  },
+  {
+    "name": "tiny-skia-path",
+    "version": "0.12.0",
+    "licence": "BSD-3-Clause"
+  },
+  {
     "name": "tinystr",
     "version": "0.8.5",
     "licence": "Unicode-3.0"
+  },
+  {
+    "name": "tinyvec",
+    "version": "1.13.3",
+    "licence": "Zlib OR Apache-2.0 OR MIT"
   },
   {
     "name": "tokio",
@@ -1511,7 +2226,17 @@
   },
   {
     "name": "toml",
+    "version": "0.8.23",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "toml",
     "version": "1.2.3+spec-1.1.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "toml_datetime",
+    "version": "0.6.11",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1520,8 +2245,18 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "toml_edit",
+    "version": "0.22.27",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "toml_parser",
     "version": "1.1.7+spec-1.1.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "toml_write",
+    "version": "0.1.2",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1565,9 +2300,29 @@
     "licence": "MIT"
   },
   {
+    "name": "tray-icon",
+    "version": "0.27.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "tslib",
     "version": "2.9.1",
     "licence": "0BSD"
+  },
+  {
+    "name": "ttf-parser",
+    "version": "0.25.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "two-face",
+    "version": "0.4.5",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "typed-arena",
+    "version": "2.0.2",
+    "licence": "MIT"
   },
   {
     "name": "typeid",
@@ -1580,13 +2335,148 @@
     "licence": "MIT OR Apache-2.0"
   },
   {
+    "name": "typst",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-assets",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-eval",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-html",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-layout",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-library",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-macros",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-pdf",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-realize",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-svg",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-syntax",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-timing",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "typst-utils",
+    "version": "0.15.1",
+    "licence": "Apache-2.0"
+  },
+  {
+    "name": "unic-langid",
+    "version": "0.9.6",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unic-langid-impl",
+    "version": "0.9.6",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unic-langid-macros",
+    "version": "0.9.6",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unic-langid-macros-impl",
+    "version": "0.9.6",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unicode-bidi",
+    "version": "0.3.18",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unicode-bidi-mirroring",
+    "version": "0.4.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "unicode-ccc",
+    "version": "0.4.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
     "name": "unicode-ident",
     "version": "1.0.27",
     "licence": "(MIT OR Apache-2.0) AND Unicode-3.0"
   },
   {
+    "name": "unicode-math-class",
+    "version": "0.1.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unicode-normalization",
+    "version": "0.1.26",
+    "licence": "(MIT OR Apache-2.0) AND Unicode-3.0"
+  },
+  {
+    "name": "unicode-properties",
+    "version": "0.1.5",
+    "licence": "(MIT OR Apache-2.0) AND Unicode-3.0"
+  },
+  {
+    "name": "unicode-script",
+    "version": "0.5.9",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "unicode-segmentation",
     "version": "1.14.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "unicode-vo",
+    "version": "0.1.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "unsafe-libyaml",
+    "version": "0.2.11",
+    "licence": "MIT"
+  },
+  {
+    "name": "unscanny",
+    "version": "0.1.0",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1615,8 +2505,13 @@
     "licence": "MIT"
   },
   {
-    "name": "utf_types",
-    "version": "1.0.0",
+    "name": "usvg",
+    "version": "0.47.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "utf16_iter",
+    "version": "1.1.0",
     "licence": "Apache-2.0 OR MIT"
   },
   {
@@ -1625,8 +2520,28 @@
     "licence": "Apache-2.0 OR MIT"
   },
   {
+    "name": "utf_types",
+    "version": "1.0.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "uuid",
     "version": "1.30.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "vello_common",
+    "version": "0.0.9",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "vello_common",
+    "version": "0.0.8",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "vello_cpu",
+    "version": "0.0.8",
     "licence": "Apache-2.0 OR MIT"
   },
   {
@@ -1640,13 +2555,38 @@
     "licence": "Unlicense/MIT"
   },
   {
-    "name": "web_atoms",
-    "version": "0.3.0",
-    "licence": "MIT OR Apache-2.0"
+    "name": "wasmi",
+    "version": "1.1.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "wasmi_collections",
+    "version": "1.1.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "wasmi_core",
+    "version": "1.1.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "wasmi_ir",
+    "version": "1.1.0",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
+    "name": "wasmparser",
+    "version": "0.239.0",
+    "licence": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
   },
   {
     "name": "web-time",
     "version": "1.1.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "web_atoms",
+    "version": "0.3.0",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1663,6 +2603,11 @@
     "name": "webview2-com-sys",
     "version": "0.39.1",
     "licence": "MIT"
+  },
+  {
+    "name": "weezl",
+    "version": "0.1.12",
+    "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "winapi-util",
@@ -1731,12 +2676,12 @@
   },
   {
     "name": "windows-sys",
-    "version": "0.101.0",
+    "version": "0.61.2",
     "licence": "MIT OR Apache-2.0"
   },
   {
     "name": "windows-sys",
-    "version": "0.61.2",
+    "version": "0.101.0",
     "licence": "MIT OR Apache-2.0"
   },
   {
@@ -1751,8 +2696,23 @@
   },
   {
     "name": "winnow",
+    "version": "0.7.15",
+    "licence": "MIT"
+  },
+  {
+    "name": "winnow",
     "version": "1.0.5",
     "licence": "MIT"
+  },
+  {
+    "name": "write-fonts",
+    "version": "0.48.1",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "write16",
+    "version": "1.0.0",
+    "licence": "Apache-2.0 OR MIT"
   },
   {
     "name": "writeable",
@@ -1765,6 +2725,21 @@
     "licence": "Apache-2.0 OR MIT"
   },
   {
+    "name": "xmlwriter",
+    "version": "0.1.0",
+    "licence": "MIT"
+  },
+  {
+    "name": "xmp-writer",
+    "version": "0.3.4",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "yaml-rust",
+    "version": "0.4.5",
+    "licence": "MIT/Apache-2.0"
+  },
+  {
     "name": "yoke",
     "version": "0.8.4",
     "licence": "Unicode-3.0"
@@ -1773,6 +2748,16 @@
     "name": "yoke-derive",
     "version": "0.8.4",
     "licence": "Unicode-3.0"
+  },
+  {
+    "name": "zerocopy",
+    "version": "0.8.66",
+    "licence": "BSD-2-Clause OR Apache-2.0 OR MIT"
+  },
+  {
+    "name": "zerocopy-derive",
+    "version": "0.8.66",
+    "licence": "BSD-2-Clause OR Apache-2.0 OR MIT"
   },
   {
     "name": "zerofrom",
@@ -1800,9 +2785,24 @@
     "licence": "Unicode-3.0"
   },
   {
+    "name": "zlib-rs",
+    "version": "0.6.10",
+    "licence": "Zlib"
+  },
+  {
     "name": "zmij",
     "version": "1.0.23",
     "licence": "MIT"
+  },
+  {
+    "name": "zune-core",
+    "version": "0.5.6",
+    "licence": "MIT OR Apache-2.0 OR Zlib"
+  },
+  {
+    "name": "zune-jpeg",
+    "version": "0.5.19",
+    "licence": "MIT OR Apache-2.0 OR Zlib"
   },
   {
     "name": "zustand",

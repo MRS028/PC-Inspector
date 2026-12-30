@@ -150,9 +150,11 @@ function Attention() {
   return (
     <Panel
       title={
-        findings.length === 0
-          ? t("No problem found in what could be checked")
-          : t("{n} findings need attention", { n: findings.length })
+        findings.length > 0
+          ? t("Needs attention: {n}", { n: findings.length })
+          : open < data.length
+            ? t("No problem found in what could be checked")
+            : t("Nothing could be checked")
       }
       action={
         <Link to="/diagnostics" className="font-medium text-accent hover:underline">

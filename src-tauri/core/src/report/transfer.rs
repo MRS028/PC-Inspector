@@ -137,6 +137,17 @@ mod tests {
         assert!(error(&v).contains("impossible"));
     }
 
+    /// Written by version 0.1.0 and never regenerated: reports that people keep must stay readable.
+    #[test]
+    fn stored_reports_stay_readable() {
+        for file in [
+            &include_bytes!("../../../../tests/fixtures/document.json")[..],
+            include_bytes!("../../../../tests/fixtures/document-minimal.json"),
+        ] {
+            assert!(import(file).unwrap().assessment.is_some());
+        }
+    }
+
     #[test]
     fn older_files_without_optional_parts_are_accepted() {
         let mut v = value();
