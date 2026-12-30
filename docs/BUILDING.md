@@ -18,6 +18,21 @@ npm run tauri dev      # start with live reload
 npm run tauri build    # program and installer
 ```
 
+### Error: `dlltool could not create import library`
+
+Rust uses its GNU toolchain, and the `dlltool` of MinGW cannot handle a space in the path, as in `PC Inspector`. Use
+the Visual C++ toolchain, which releases use too:
+
+```
+rustup toolchain install stable-x86_64-pc-windows-msvc
+rustup override set stable-x86_64-pc-windows-msvc
+```
+
+Without the Visual Studio Build Tools, a build folder whose path has no space also works for a test build. In
+PowerShell: `$env:CARGO_TARGET_DIR = "C:\pc-inspect-target"`, then build again. The results are then in that folder.
+
+### Duration
+
 The first Rust build takes several minutes, because the PDF typesetter is large.
 
 | Result | Path |
