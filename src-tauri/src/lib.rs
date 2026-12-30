@@ -47,6 +47,9 @@ pub fn run() {
             commands::inspections::list_inspections,
             commands::inspections::get_inspection,
             commands::inspections::delete_inspection,
+            commands::inspections::current_document,
+            commands::inspections::save_inspection,
+            commands::inspections::upgrade_advice,
         ])
         .run(tauri::generate_context!());
     if let Err(error) = result {

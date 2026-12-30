@@ -390,6 +390,14 @@ kinds! {
     pub enum DiagnosticCategory { Cpu, Gpu, Memory, Storage, Battery, System }
     pub enum PhysicalStatus { Passed, Concern, Failed, NotTested, NotApplicable }
     pub enum CheckBasis { Automated, UserConfirmed }
+    pub enum Condition { New, Used, Refurbished }
+    pub enum Usage { Office, Programming, WebDevelopment, AiMl, Gaming, VideoEditing, Education, Everyday }
+    pub enum Verdict { NoConcernsFound, CheckConcerns, SeriousConcerns, NotEnoughInformation }
+    pub enum Area { Storage, Battery, Stability, Physical, Suitability }
+    pub enum FitLevel { Recommended, Minimum, Below, Unknown }
+    pub enum PriceLevel { NotAssessed, UnusuallyLow, Below, Near, Above }
+    pub enum UpgradePart { Memory, Storage, Graphics, Processor, Battery }
+    pub enum Outlook { Possible, Limited, NotPossible, Unknown }
     pub enum BenchmarkKind { CpuSingle, CpuMulti, Memory, StorageSequential, StorageRandom }
 }
 
@@ -458,6 +466,101 @@ model! {
         pub physical: Vec<PhysicalCheck>,
         #[serde(default)]
         pub notes: String,
+        #[serde(default)]
+        pub deal: Option<Deal>,
+        #[serde(default)]
+        pub assessment: Option<Assessment>,
+    }
+
+    /// Everything the user enters by hand.
+    #[derive(Default)]
+    #[serde(default)]
+    pub struct InspectionInput {
+        pub label: String,
+        pub deal: Option<Deal>,
+        pub physical: Vec<PhysicalCheck>,
+        pub notes: String,
+    }
+
+    pub struct Deal {
+        pub condition: Condition,
+        pub usage: Usage,
+        pub price: Option<f64>,
+        /// What the user found as a usual local price for the same model and condition.
+        pub reference_price: Option<f64>,
+        #[serde(default)]
+        pub currency: String,
+        /// `None` when not known; 0 when there is none.
+        pub warranty_months: Option<u32>,
+    }
+
+    pub struct Assessment {
+        pub methodology_version: u32,
+        pub verdict: Verdict,
+        pub headline: String,
+        /// 0 to 100 over the areas with evidence; absent when less than half could be judged.
+        pub score: Option<u32>,
+        /// Share of the weight that is backed by evidence.
+        pub coverage_percent: u32,
+        pub areas: Vec<AreaScore>,
+        pub fit: Vec<FitItem>,
+        pub risks: Vec<Risk>,
+        pub missing: Vec<String>,
+        pub price: PriceAssessment,
+        pub performance: Vec<String>,
+        pub upgrades: Vec<UpgradeAdvice>,
+        pub checklist: Vec<String>,
+        pub disclaimer: String,
+    }
+
+    pub struct AreaScore {
+        pub area: Area,
+        pub weight: u32,
+        /// 0 to 1: how much of this area could be judged.
+        pub evidence: f64,
+        pub score: Option<u32>,
+        pub deductions: Vec<Deduction>,
+        pub basis: String,
+    }
+
+    pub struct Deduction {
+        pub points: u32,
+        pub reason: String,
+    }
+
+    pub struct FitItem {
+        pub component: String,
+        pub level: FitLevel,
+        pub found: String,
+        pub minimum: String,
+        pub recommended: String,
+    }
+
+    pub struct Risk {
+        pub status: Status,
+        pub title: String,
+        pub text: String,
+    }
+
+    pub struct PriceAssessment {
+        pub level: PriceLevel,
+        pub difference_percent: Option<f64>,
+        pub text: String,
+    }
+
+    pub struct UpgradeAdvice {
+        pub part: UpgradePart,
+        pub outlook: Outlook,
+        pub summary: String,
+        pub evidence: Vec<Evidence>,
+        /// What must be checked before buying the part.
+        pub cautions: Vec<String>,
+    }
+
+    pub struct Evidence {
+        pub text: String,
+        pub source: String,
+        pub url: Option<String>,
     }
 
     pub struct InspectionSummary {

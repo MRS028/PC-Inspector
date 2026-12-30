@@ -117,7 +117,12 @@ export function BenchmarksPage() {
           kinds={asking}
           config={config}
           onClose={() => setAsking(undefined)}
-          onStart={() => void start(asking, config, () => void client.invalidateQueries({ queryKey: ["benchmarks"] }))}
+          onStart={() =>
+            void start(asking, config, () => {
+              void client.invalidateQueries({ queryKey: ["benchmarks"] });
+              void client.invalidateQueries({ queryKey: ["evaluation", "document"] });
+            })
+          }
         />
       )}
     </>

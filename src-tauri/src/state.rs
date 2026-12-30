@@ -1,7 +1,7 @@
 use inspect_core::database::Database;
 use inspect_core::hardware::{self, Monitor};
-use inspect_core::model::{Inventory, LiveSample};
-use inspect_core::{CoreError, Result};
+use inspect_core::model::{InspectionDocument, InspectionInput, Inventory, LiveSample};
+use inspect_core::{CoreError, Result, diagnostics, document};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -51,6 +51,13 @@ impl AppState {
     }
     pub fn monitor(&self) -> MutexGuard<'_, Monitor> {
         lock(&self.0.monitor)
+    }
+    /// The current state of this computer together with what the user entered.
+    pub fn document(&self, input: InspectionInput) -> Result<InspectionDocument> {
+        let inventory = self.inventory(false);
+        let diagnostics = diagnostics::evaluate(&inventory, Some(&self.warm_sample()));
+        let benchmarks = self.db().benchmarks()?;
+        document::build(inventory, diagnostics, benchmarks, input)
     }
     /// `None` when a benchmark is already running.
     pub fn start_benchmark(&self) -> Option<BenchmarkTicket> {

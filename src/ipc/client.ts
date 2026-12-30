@@ -6,10 +6,12 @@ import type {
   BenchmarkRun,
   DiagnosticResult,
   InspectionDocument,
+  InspectionInput,
   InspectionSummary,
   Inventory,
   LiveSample,
   Settings,
+  UpgradeAdvice,
 } from "./model";
 
 export interface AppInfo {
@@ -66,5 +68,8 @@ export const api = {
   restoreDatabase: (path: string) => call<null>("restore_database", { path }),
   listInspections: () => call<InspectionSummary[]>("list_inspections"),
   getInspection: (id: string) => call<InspectionDocument>("get_inspection", { id }),
+  currentDocument: (input: InspectionInput) => call<InspectionDocument>("current_document", { input }),
+  saveInspection: (input: InspectionInput) => call<string>("save_inspection", { input }),
+  upgradeAdvice: () => call<UpgradeAdvice[]>("upgrade_advice"),
   deleteInspection: (id: string) => call<null>("delete_inspection", { id }),
 };

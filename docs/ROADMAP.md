@@ -6,7 +6,7 @@
 - [x] 4 Hardware collection
 - [x] 5 Diagnostics
 - [x] 6 Benchmarks
-- [ ] 7 Buying assistant, comparison, upgrade advisor
+- [x] 7 Buying assistant, comparison, upgrade advisor
 - [ ] 8 Reports
 - [ ] 9 Testing and optimisation
 - [ ] 10 Release preparation

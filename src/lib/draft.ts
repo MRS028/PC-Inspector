@@ -1,15 +1,36 @@
 import { create } from "zustand";
 import { api } from "@/ipc/client";
-import type { PhysicalCheck } from "@/ipc/model";
+import type { Deal, InspectionInput, PhysicalCheck } from "@/ipc/model";
 import { notifyError } from "./notifications";
 
 /** The inspection in progress. Survives a restart, and is cleared by "Start new inspection". */
 export interface Draft {
   checks: Partial<Record<string, PhysicalCheck>>;
   notes: string;
+  label: string;
+  deal: Deal;
 }
 
-export const EMPTY_DRAFT: Draft = { checks: {}, notes: "" };
+export const EMPTY_DRAFT: Draft = {
+  checks: {},
+  notes: "",
+  label: "",
+  deal: {
+    condition: "used",
+    usage: "everyday",
+    price: null,
+    reference_price: null,
+    currency: "BDT",
+    warranty_months: null,
+  },
+};
+
+export const toInput = (draft: Draft): InspectionInput => ({
+  label: draft.label,
+  notes: draft.notes,
+  deal: draft.deal,
+  physical: Object.values(draft.checks).filter((c) => c !== undefined),
+});
 
 interface State {
   draft: Draft;

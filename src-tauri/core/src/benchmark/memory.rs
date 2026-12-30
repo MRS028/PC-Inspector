@@ -74,7 +74,7 @@ pub fn run(cx: &mut Context, config: &BenchmarkConfig) -> Result<(String, Vec<Me
     debug_assert!(start.elapsed() >= seconds);
 
     Ok((
-        format!("{} MiB, {threads} thread(s), {} s per test", config.memory_mib, config.seconds),
+        format!("{} MiB, up to 8 threads, {} s per test", config.memory_mib, config.seconds),
         vec![
             metric("memory_read", "Read", read, "MB/s", true),
             metric("memory_write", "Write", write, "MB/s", true),

@@ -1,0 +1,65 @@
+[
+  {
+    "socket": "AM4",
+    "generations": [],
+    "processors": "AMD Ryzen 1000 to 5000 series and Athlon with Radeon Graphics",
+    "limits": "Each chipset supports only a part of these series. For example, B550 and A520 boards need Ryzen 3000 or newer, and A320, B350 and X370 boards need a beta BIOS for Ryzen 5000.",
+    "source": "AMD, Socket AM4 chipsets",
+    "url": "https://www.amd.com/en/products/processors/chipsets/am4.html",
+    "checked": "2026-12-30"
+  },
+  {
+    "socket": "AM5",
+    "generations": [],
+    "processors": "AMD Ryzen 7000, 8000 and 9000 series",
+    "limits": "Boards with a 600 series chipset can need a BIOS update for Ryzen 8000 and 9000.",
+    "source": "AMD, Socket AM5 chipsets",
+    "url": "https://www.amd.com/en/products/processors/chipsets/am5.html",
+    "checked": "2026-12-30"
+  },
+  {
+    "socket": "LGA1151",
+    "generations": [6, 7],
+    "processors": "6th and 7th generation Intel Core desktop processors",
+    "limits": "8th and 9th generation processors use the same socket name but do not work on 100 and 200 series boards.",
+    "source": "Intel, article 000056574",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000056574.html",
+    "checked": "2026-12-30"
+  },
+  {
+    "socket": "LGA1151",
+    "generations": [8, 9],
+    "processors": "8th and 9th generation Intel Core desktop processors",
+    "limits": "Some 300 series boards need a BIOS update for the 9th generation. 6th and 7th generation processors do not work on these boards.",
+    "source": "Intel, article 000025694",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000025694/processors.html",
+    "checked": "2026-12-30"
+  },
+  {
+    "socket": "LGA1200",
+    "generations": [10, 11],
+    "processors": "10th and 11th generation Intel Core desktop processors",
+    "limits": "11th generation processors do not work on B460 and H410 boards. Other 400 series boards can need a BIOS update.",
+    "source": "Intel, article 000056574",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000056574.html",
+    "checked": "2026-12-30"
+  },
+  {
+    "socket": "LGA1700",
+    "generations": [12, 13, 14],
+    "processors": "12th, 13th and 14th generation Intel Core desktop processors",
+    "limits": "600 and 700 series boards can need a BIOS update for a newer generation.",
+    "source": "Intel, article 000092149",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000092149.html",
+    "checked": "2026-12-30"
+  },
+  {
+    "socket": "LGA1851",
+    "generations": [],
+    "processors": "Intel Core Ultra desktop processors (Series 2)",
+    "limits": "Needs a board with an 800 series chipset.",
+    "source": "Intel, article 000099723",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000099723.html",
+    "checked": "2026-12-30"
+  }
+]

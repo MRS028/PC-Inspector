@@ -3,9 +3,11 @@
 //! This crate knows nothing about Tauri or the user interface. Everything except `hardware` is
 //! platform independent and is tested on any operating system.
 
+pub mod assessment;
 pub mod benchmark;
 pub mod database;
 pub mod diagnostics;
+pub mod document;
 pub mod error;
 #[cfg(test)]
 mod fixtures;
@@ -13,6 +15,7 @@ pub mod hardware;
 pub mod model;
 pub mod parse;
 pub mod settings;
+pub mod upgrade;
 
 pub use error::{CoreError, Result};
 

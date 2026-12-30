@@ -7,10 +7,13 @@ import { loadDraft } from "@/lib/draft";
 import { NAV } from "@/pages/routes";
 import { Pending } from "@/pages/pending";
 import { BenchmarksPage } from "@/pages/benchmarks";
+import { BuyingPage } from "@/pages/buying";
+import { ComparePage } from "@/pages/compare";
 import { DiagnosticsPage } from "@/pages/diagnostics";
 import { OverviewPage } from "@/pages/overview";
 import { HardwarePage } from "@/pages/hardware";
 import { PhysicalPage } from "@/pages/physical";
+import { UpgradesPage } from "@/pages/upgrades";
 import { SettingsPage } from "@/pages/settings";
 
 const client = new QueryClient({
@@ -26,6 +29,9 @@ const pages: Record<string, React.ReactNode> = {
   "/hardware": <HardwarePage />,
   "/diagnostics": <DiagnosticsPage />,
   "/benchmarks": <BenchmarksPage />,
+  "/buying": <BuyingPage />,
+  "/upgrades": <UpgradesPage />,
+  "/compare": <ComparePage />,
   "/physical": <PhysicalPage />,
   "/settings": <SettingsPage />,
 };

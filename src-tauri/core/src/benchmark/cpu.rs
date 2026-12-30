@@ -46,7 +46,14 @@ fn unit(seed: u64) -> u64 {
     hash ^ numbers[512] ^ f64::to_bits(sum)
 }
 
-pub fn run(cx: &Context, step: BenchmarkStep, threads: usize, length: Duration) -> Result<(String, Vec<Metric>)> {
+/// `threads` is `None` for every logical processor.
+pub fn run(cx: &Context, step: BenchmarkStep, threads: Option<usize>, length: Duration) -> Result<(String, Vec<Metric>)> {
+    let amount = match threads {
+        Some(n) => format!("{n} thread(s)"),
+        // Without the number, so that computers with different processors can be compared.
+        None => "all threads".into(),
+    };
+    let threads = threads.unwrap_or_else(super::logical_processors);
     let stop = AtomicBool::new(false);
     let done = AtomicU64::new(0);
     // Work finished in each half: a slower second half points to heat or power limits.
@@ -96,7 +103,7 @@ pub fn run(cx: &Context, step: BenchmarkStep, threads: usize, length: Duration) 
         let held = rate(total - half.0, elapsed - half.1) / rate(half.0, half.1) * 100.0;
         metrics.push(metric("held", "Speed held in the second half", held, "%", true));
     }
-    Ok((format!("{threads} thread(s), {} s", length.as_secs()), metrics))
+    Ok((format!("{amount}, {} s", length.as_secs()), metrics))
 }
 
 #[cfg(test)]

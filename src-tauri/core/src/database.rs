@@ -200,6 +200,8 @@ mod tests {
             benchmarks: vec![],
             physical: vec![],
             notes: String::new(),
+            deal: None,
+            assessment: None,
         }
     }
 

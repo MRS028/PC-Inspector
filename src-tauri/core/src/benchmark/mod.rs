@@ -71,8 +71,8 @@ impl BenchmarkConfig {
         }
         Ok(())
     }
-    fn threads(&self) -> usize {
-        if self.threads == 0 { logical_processors() } else { self.threads as usize }
+    fn threads(&self) -> Option<usize> {
+        (self.threads > 0).then_some(self.threads as usize)
     }
     fn length(&self) -> Duration {
         Duration::from_secs(self.seconds.into())
@@ -145,7 +145,7 @@ pub fn run(
     };
     let mut context = Context { cancel, report, started: Instant::now(), steps, finished: 0 };
     let (config, metrics) = match kind {
-        BenchmarkKind::CpuSingle => cpu::run(&context, BenchmarkStep::CpuSingle, 1, config.length())?,
+        BenchmarkKind::CpuSingle => cpu::run(&context, BenchmarkStep::CpuSingle, Some(1), config.length())?,
         BenchmarkKind::CpuMulti => cpu::run(&context, BenchmarkStep::CpuMulti, config.threads(), config.length())?,
         BenchmarkKind::Memory => memory::run(&mut context, config)?,
         BenchmarkKind::StorageSequential => storage::sequential(&mut context, config)?,

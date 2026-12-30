@@ -1,5 +1,7 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { api } from "@/ipc/client";
+import { toInput, useDraft } from "./draft";
 import { useSettings } from "./settings";
 
 const INVENTORY = ["inventory"];
@@ -35,3 +37,33 @@ export function useLive(enabled = true) {
 export function useDiagnostics() {
   return useQuery({ queryKey: ["evaluation", "diagnostics"], queryFn: api.runDiagnostics, staleTime: Infinity });
 }
+
+/** This computer with everything entered so far, including the assessment. Follows changes of the draft. */
+export function useCurrentDocument() {
+  const { draft, loaded } = useDraft();
+  const [input, setInput] = useState(() => toInput(draft));
+  // Waits for a pause in typing.
+  useEffect(() => {
+    const timer = setTimeout(() => setInput(toInput(draft)), 350);
+    return () => clearTimeout(timer);
+  }, [draft]);
+  return useQuery({
+    queryKey: ["evaluation", "document", input],
+    queryFn: () => api.currentDocument(input),
+    enabled: loaded,
+    staleTime: Infinity,
+    gcTime: 60_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useSavedInspections() {
+  return useQuery({ queryKey: ["inspections"], queryFn: api.listInspections });
+}
+
+/** Saved documents never change, so they are read once. */
+export const savedInspection = (id: string) => ({
+  queryKey: ["inspection", id],
+  queryFn: () => api.getInspection(id),
+  staleTime: Infinity,
+});
