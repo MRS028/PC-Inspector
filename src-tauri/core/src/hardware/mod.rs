@@ -32,7 +32,7 @@ pub fn collect() -> Inventory {
 
 #[cfg(not(windows))]
 #[derive(Default)]
-pub struct Monitor;
+pub struct Monitor(());
 
 #[cfg(not(windows))]
 impl Monitor {
@@ -56,6 +56,7 @@ impl Monitor {
     }
 }
 
+pub mod actions;
 #[cfg(windows)]
 mod battery;
 #[cfg(windows)]

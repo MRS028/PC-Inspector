@@ -1,7 +1,7 @@
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { ErrorState, Loading, MissingSection, Panel, Value } from "@/components/common";
+import { ErrorState, Loading, MissingSection, Panel, StatusBadge, Value } from "@/components/common";
 import { LiveChart } from "@/components/live-chart";
 import { CoverageBar, Meter } from "@/components/meter";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import type { BatteryInfo, Inventory, LiveSample, Reading, StorageInfo } from "@
 import { bytes, celsius, decimalBytes, duration, megahertz, percent } from "@/lib/format";
 import { useHistory, useRecordHistory } from "@/lib/history";
 import { useT, type Text } from "@/lib/i18n";
-import { useInventory, useLive, useRescan } from "@/lib/inventory";
+import { useDiagnostics, useInventory, useLive, useRescan } from "@/lib/inventory";
 import { notifyError } from "@/lib/notifications";
 import { coverage, valueOf } from "@/lib/reading";
 
@@ -24,6 +24,7 @@ export function OverviewPage() {
     <div className="space-y-5">
       <Identity inventory={inventory.data} live={live.data} />
       <Components inventory={inventory.data} />
+      <Attention />
       {live.error ? <ErrorState error={live.error} /> : <LivePanels sample={live.data} />}
       <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
         <StoragePanel storage={inventory.data.storage} />
@@ -135,6 +136,47 @@ function Components({ inventory }: { inventory: Inventory }) {
   );
 }
 
+/** Findings that need a look, or a plain statement that there are none. */
+function Attention() {
+  const t = useT();
+  const { data, error } = useDiagnostics();
+  if (error) return <ErrorState error={error} />;
+  if (!data) return null;
+  const rank = { critical: 0, warning: 1 } as const;
+  const findings = data
+    .filter((d) => d.status === "critical" || d.status === "warning")
+    .sort((a, b) => rank[a.status as keyof typeof rank] - rank[b.status as keyof typeof rank]);
+  const open = data.filter((d) => d.status !== "passed").length - findings.length;
+  return (
+    <Panel
+      title={
+        findings.length === 0
+          ? t("No problem found in what could be checked")
+          : t("{n} findings need attention", { n: findings.length })
+      }
+      action={
+        <Link to="/diagnostics" className="font-medium text-accent hover:underline">
+          {t("All diagnostics")}
+        </Link>
+      }
+    >
+      <ul className="divide-y [&>li]:py-2.5 [&>li]:first:pt-0 [&>li]:last:pb-0">
+        {findings.map((f) => (
+          <li key={f.id} className="flex items-start gap-3">
+            <StatusBadge status={f.status} />
+            <p className="selectable min-w-0">
+              <span className="font-medium">{f.title}.</span> <span className="text-muted">{f.summary}</span>
+            </p>
+          </li>
+        ))}
+        {open > 0 && (
+          <li className="text-muted">{t("{n} more checks gave no answer on this computer.", { n: open })}</li>
+        )}
+      </ul>
+    </Panel>
+  );
+}
+
 function LivePanels({ sample }: { sample: LiveSample | undefined }) {
   const t = useT();
   const points = useHistory((s) => s.points);
@@ -155,11 +197,7 @@ function LivePanels({ sample }: { sample: LiveSample | undefined }) {
       />
       <LivePanel
         title={t("Memory use")}
-        value={
-          used.state === "available" && total
-            ? { ...used, value: (used.value / total) * 100 }
-            : (used)
-        }
+        value={used.state === "available" && total ? { ...used, value: (used.value / total) * 100 } : used}
         color="var(--series-2)"
         data={points.map((p) => ({ time: p.time, value: p.memory }))}
         facts={[

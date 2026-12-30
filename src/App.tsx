@@ -6,6 +6,7 @@ import { Shell } from "@/components/shell";
 import { loadDraft } from "@/lib/draft";
 import { NAV } from "@/pages/routes";
 import { Pending } from "@/pages/pending";
+import { DiagnosticsPage } from "@/pages/diagnostics";
 import { OverviewPage } from "@/pages/overview";
 import { HardwarePage } from "@/pages/hardware";
 import { PhysicalPage } from "@/pages/physical";
@@ -22,6 +23,7 @@ const client = new QueryClient({
 const pages: Record<string, React.ReactNode> = {
   "/": <OverviewPage />,
   "/hardware": <HardwarePage />,
+  "/diagnostics": <DiagnosticsPage />,
   "/physical": <PhysicalPage />,
   "/settings": <SettingsPage />,
 };

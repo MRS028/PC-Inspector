@@ -14,7 +14,11 @@ export type BenchmarkRun = { id: string, at: string,
 /**
  * Results are comparable only when this and `config` are equal.
  */
-suite_version: number, kind: BenchmarkKind, config: string, metrics: Array<Metric>, elapsed_ms: bigint, temperature_start_c: number | null, temperature_end_c: number | null, cpu_model: string | null, };
+suite_version: number, kind: BenchmarkKind, config: string, metrics: Array<Metric>, elapsed_ms: bigint, 
+/**
+ * Hottest thermal zone of the firmware, which is not necessarily the processor.
+ */
+temperature_start_c: number | null, temperature_end_c: number | null, cpu_model: string | null, };
 
 export type BoardInfo = { manufacturer: Reading<string>, product: Reading<string>, version: Reading<string>, serial: Reading<string>, chipset: Reading<string>, bios_vendor: Reading<string>, bios_version: Reading<string>, bios_date: Reading<string>, uefi: Reading<boolean>, secure_boot: Reading<boolean>, tpm_version: Reading<string>, expansion_slots: Reading<Array<ExpansionSlot>>, };
 

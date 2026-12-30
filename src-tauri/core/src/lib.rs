@@ -4,7 +4,10 @@
 //! platform independent and is tested on any operating system.
 
 pub mod database;
+pub mod diagnostics;
 pub mod error;
+#[cfg(test)]
+mod fixtures;
 pub mod hardware;
 pub mod model;
 pub mod parse;

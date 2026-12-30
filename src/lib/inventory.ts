@@ -31,3 +31,7 @@ export function useLive(enabled = true) {
     gcTime: 0,
   });
 }
+
+export function useDiagnostics() {
+  return useQuery({ queryKey: ["evaluation", "diagnostics"], queryFn: api.runDiagnostics, staleTime: Infinity });
+}

@@ -1,6 +1,6 @@
 use inspect_core::database::Database;
 use inspect_core::hardware::{self, Monitor};
-use inspect_core::model::Inventory;
+use inspect_core::model::{Inventory, LiveSample};
 use inspect_core::{CoreError, Result};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -31,6 +31,16 @@ impl AppState {
     }
     pub fn monitor(&self) -> MutexGuard<'_, Monitor> {
         lock(&self.0.monitor)
+    }
+    /// A sample that includes rates. The first sample after a start has nothing to compare with.
+    pub fn warm_sample(&self) -> LiveSample {
+        let mut monitor = self.monitor();
+        let sample = monitor.sample();
+        if sample.cpu_percent.get().is_some() {
+            return sample;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+        monitor.sample()
     }
     /// The lock is held during collection, so concurrent callers wait for one result instead of collecting twice.
     pub fn inventory(&self, refresh: bool) -> Inventory {

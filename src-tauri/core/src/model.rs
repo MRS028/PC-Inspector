@@ -436,6 +436,7 @@ model! {
         pub config: String,
         pub metrics: Vec<Metric>,
         pub elapsed_ms: u64,
+        /// Hottest thermal zone of the firmware, which is not necessarily the processor.
         pub temperature_start_c: Option<f64>,
         pub temperature_end_c: Option<f64>,
         pub cpu_model: Option<String>,

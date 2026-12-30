@@ -1,7 +1,10 @@
 use crate::state::{AppState, blocking};
 use inspect_core::Result;
-use inspect_core::model::{Inventory, LiveSample};
-use tauri::State;
+use inspect_core::diagnostics;
+use inspect_core::hardware::actions;
+use inspect_core::model::{DiagnosticResult, Inventory, LiveSample};
+use std::path::PathBuf;
+use tauri::{AppHandle, State};
 
 /// Collected once per launch; `refresh` forces a new collection.
 #[tauri::command]
@@ -14,4 +17,30 @@ pub async fn get_inventory(state: State<'_, AppState>, refresh: bool) -> Result<
 pub async fn live_sample(state: State<'_, AppState>) -> Result<LiveSample> {
     let state = state.inner().clone();
     blocking(move || Ok(state.monitor().sample())).await
+}
+
+/// Diagnostics for the cached inventory and a fresh live sample.
+#[tauri::command]
+pub async fn run_diagnostics(state: State<'_, AppState>) -> Result<Vec<DiagnosticResult>> {
+    let state = state.inner().clone();
+    blocking(move || Ok(diagnostics::evaluate(&state.inventory(false), Some(&state.warm_sample())))).await
+}
+
+#[tauri::command]
+pub async fn restart_elevated(app: AppHandle) -> Result<()> {
+    // Released first, or the new process would hand over to this one and exit.
+    tauri_plugin_single_instance::destroy(&app);
+    blocking(actions::restart_elevated).await?;
+    app.exit(0);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn open_memory_diagnostic() -> Result<()> {
+    blocking(actions::memory_diagnostic).await
+}
+
+#[tauri::command]
+pub async fn create_battery_report(path: PathBuf) -> Result<()> {
+    blocking(move || actions::battery_report(&path)).await
 }

@@ -336,4 +336,27 @@ export const bn = {
   "Fan noise": "ফ্যানের শব্দ",
   "Run a CPU benchmark and listen for grinding, clicking or a fan that never starts.":
     "CPU বেঞ্চমার্ক চালিয়ে ঘষা বা খটখট শব্দ, কিংবা ফ্যান একেবারে না ঘোরা খেয়াল করুন।",
+  "No problem found in what could be checked": "যা পরীক্ষা করা গেছে তাতে কোনো সমস্যা নেই",
+  "{n} findings need attention": "{n}টি বিষয়ে নজর দেওয়া দরকার",
+  "All diagnostics": "সব ডায়াগনস্টিকস",
+  "{n} more checks gave no answer on this computer.": "এই কম্পিউটারে আরও {n}টি পরীক্ষার উত্তর পাওয়া যায়নি।",
+  System: "সিস্টেম",
+  "Each result lists its evidence and what it cannot tell you. Passed means that no problem is recorded.":
+    'প্রতিটি ফলাফলে প্রমাণ ও সীমাবদ্ধতা দেওয়া আছে। "ঠিক আছে" মানে কোনো সমস্যা রেকর্ড হয়নি।',
+  "Run again": "আবার চালান",
+  "Checking this computer": "কম্পিউটার পরীক্ষা হচ্ছে",
+  "Windows shows the health of SATA drives to administrators only. Everything else has been checked.":
+    "SATA ড্রাইভের হেলথ Windows শুধু অ্যাডমিনিস্ট্রেটরকে দেখায়। বাকি সব পরীক্ষা হয়েছে।",
+  "Restart as administrator": "অ্যাডমিনিস্ট্রেটর হিসেবে চালু করুন",
+  "Restart as administrator?": "অ্যাডমিনিস্ট্রেটর হিসেবে চালু করবেন?",
+  "PC Inspect closes and opens again with more rights, used only to read SATA drive health. Windows asks you to confirm. Your results so far are kept.":
+    "PC Inspect বন্ধ হয়ে বাড়তি অনুমতি নিয়ে আবার খুলবে, শুধু SATA ড্রাইভের হেলথ পড়তে। Windows আপনার অনুমতি চাইবে। এ পর্যন্ত পাওয়া ফলাফল থাকবে।",
+  "Limits of this check:": "এই পরীক্ষার সীমাবদ্ধতা:",
+  "Checked {time}": "পরীক্ষার সময়: {time}",
+  "Open Windows Memory Diagnostic": "Windows Memory Diagnostic খুলুন",
+  "Open Windows Memory Diagnostic?": "Windows Memory Diagnostic খুলবেন?",
+  "Windows lets you choose when to restart. Save open work first. The result appears here after the restart.":
+    "কখন রিস্টার্ট হবে তা Windows-এ বেছে নিতে পারবেন। আগে খোলা কাজ সেভ করুন। রিস্টার্টের পর ফলাফল এখানে দেখা যাবে।",
+  "Battery report saved": "ব্যাটারি রিপোর্ট সেভ হয়েছে",
+  "Save Windows battery report": "Windows ব্যাটারি রিপোর্ট সেভ করুন",
 } as const;
