@@ -8,13 +8,39 @@ health_percent: Reading<number>, cycle_count: Reading<number>, state: Reading<Ba
 
 export type BatteryState = "charging" | "discharging" | "idle" | "critical";
 
+export type BenchmarkConfig = { 
+/**
+ * Length of each measurement.
+ */
+seconds: number, 
+/**
+ * Threads of the multi-thread test; 0 uses every logical processor.
+ */
+threads: number, memory_mib: number, storage_mib: number, 
+/**
+ * Folder for the temporary test file; the user's temporary folder when absent.
+ */
+storage_dir: string | null, };
+
 export type BenchmarkKind = "cpu_single" | "cpu_multi" | "memory" | "storage_sequential" | "storage_random";
+
+export type BenchmarkProgress = { step: BenchmarkStep, 
+/**
+ * 0 to 1 over all steps of this benchmark.
+ */
+fraction: number, elapsed_ms: number, };
 
 export type BenchmarkRun = { id: string, at: string, 
 /**
  * Results are comparable only when this and `config` are equal.
  */
-suite_version: number, kind: BenchmarkKind, config: string, metrics: Array<Metric>, elapsed_ms: number, temperature_start_c: number | null, temperature_end_c: number | null, cpu_model: string | null, };
+suite_version: number, kind: BenchmarkKind, config: string, metrics: Array<Metric>, elapsed_ms: number, 
+/**
+ * Hottest thermal zone of the firmware, which is not necessarily the processor.
+ */
+temperature_start_c: number | null, temperature_end_c: number | null, cpu_model: string | null, };
+
+export type BenchmarkStep = "cpu_single" | "cpu_multi" | "memory_write" | "memory_read" | "memory_copy" | "memory_latency" | "storage_write" | "storage_read" | "storage_random_write" | "storage_random_read";
 
 export type BoardInfo = { manufacturer: Reading<string>, product: Reading<string>, version: Reading<string>, serial: Reading<string>, chipset: Reading<string>, bios_vendor: Reading<string>, bios_version: Reading<string>, bios_date: Reading<string>, uefi: Reading<boolean>, secure_boot: Reading<boolean>, tpm_version: Reading<string>, expansion_slots: Reading<Array<ExpansionSlot>>, };
 

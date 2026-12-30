@@ -5,7 +5,7 @@
 - [x] 3 UI: design system and overview, hardware and physical check screens. Screens that belong to an engine ship with it
 - [x] 4 Hardware collection
 - [x] 5 Diagnostics
-- [ ] 6 Benchmarks
+- [x] 6 Benchmarks
 - [ ] 7 Buying assistant, comparison, upgrade advisor
 - [ ] 8 Reports
 - [ ] 9 Testing and optimisation

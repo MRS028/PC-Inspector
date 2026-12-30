@@ -3,6 +3,7 @@ use inspect_core::hardware::{self, Monitor};
 use inspect_core::model::{Inventory, LiveSample};
 use inspect_core::{CoreError, Result};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 #[derive(Clone)]
@@ -13,6 +14,19 @@ struct Inner {
     data_dir: PathBuf,
     inventory: Mutex<Option<Inventory>>,
     monitor: Mutex<Monitor>,
+    benchmark: Mutex<Option<Arc<AtomicBool>>>,
+}
+
+/// Held while a benchmark runs. Dropping it, also after an error, allows the next one.
+pub struct BenchmarkTicket {
+    pub cancel: Arc<AtomicBool>,
+    state: AppState,
+}
+
+impl Drop for BenchmarkTicket {
+    fn drop(&mut self) {
+        *lock(&self.state.0.benchmark) = None;
+    }
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -21,7 +35,13 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
 
 impl AppState {
     pub fn new(db: Database, data_dir: PathBuf) -> Self {
-        Self(Arc::new(Inner { db: Mutex::new(db), data_dir, inventory: Mutex::default(), monitor: Mutex::default() }))
+        Self(Arc::new(Inner {
+            db: Mutex::new(db),
+            data_dir,
+            inventory: Mutex::default(),
+            monitor: Mutex::default(),
+            benchmark: Mutex::default(),
+        }))
     }
     pub fn db(&self) -> MutexGuard<'_, Database> {
         lock(&self.0.db)
@@ -31,6 +51,21 @@ impl AppState {
     }
     pub fn monitor(&self) -> MutexGuard<'_, Monitor> {
         lock(&self.0.monitor)
+    }
+    /// `None` when a benchmark is already running.
+    pub fn start_benchmark(&self) -> Option<BenchmarkTicket> {
+        let mut running = lock(&self.0.benchmark);
+        if running.is_some() {
+            return None;
+        }
+        let cancel = Arc::new(AtomicBool::new(false));
+        *running = Some(cancel.clone());
+        Some(BenchmarkTicket { cancel, state: self.clone() })
+    }
+    pub fn cancel_benchmark(&self) {
+        if let Some(cancel) = &*lock(&self.0.benchmark) {
+            cancel.store(true, Ordering::Relaxed);
+        }
     }
     /// A sample that includes rates. The first sample after a start has nothing to compare with.
     pub fn warm_sample(&self) -> LiveSample {

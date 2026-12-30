@@ -178,3 +178,30 @@ pub fn collect() -> Inventory {
         events: events.wait(),
     }
 }
+
+/// Physical memory that is not in use, in bytes.
+#[cfg(windows)]
+pub fn free_memory() -> Option<u64> {
+    memory::status().map(|(_, free)| free)
+}
+
+/// Bytes the current user can still write to the volume of this folder.
+#[cfg(windows)]
+pub fn free_space(dir: &std::path::Path) -> Option<u64> {
+    let mut free = 0;
+    // SAFETY: the path outlives the call and the output is a valid 64-bit integer.
+    unsafe {
+        windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW(
+            &windows::core::HSTRING::from(dir),
+            Some(&mut free),
+            None,
+            None,
+        )
+    }
+    .ok()?;
+    Some(free)
+}
+#[cfg(not(windows))]
+pub fn free_space(_dir: &std::path::Path) -> Option<u64> {
+    None
+}

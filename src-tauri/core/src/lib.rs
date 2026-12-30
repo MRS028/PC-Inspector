@@ -3,6 +3,7 @@
 //! This crate knows nothing about Tauri or the user interface. Everything except `hardware` is
 //! platform independent and is tested on any operating system.
 
+pub mod benchmark;
 pub mod database;
 pub mod diagnostics;
 pub mod error;

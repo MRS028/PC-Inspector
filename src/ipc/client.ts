@@ -1,5 +1,16 @@
-import { invoke } from "@tauri-apps/api/core";
-import type { DiagnosticResult, InspectionDocument, InspectionSummary, Inventory, LiveSample, Settings } from "./model";
+import { invoke, type Channel } from "@tauri-apps/api/core";
+import type {
+  BenchmarkConfig,
+  BenchmarkKind,
+  BenchmarkProgress,
+  BenchmarkRun,
+  DiagnosticResult,
+  InspectionDocument,
+  InspectionSummary,
+  Inventory,
+  LiveSample,
+  Settings,
+} from "./model";
 
 export interface AppInfo {
   version: string;
@@ -41,6 +52,12 @@ export const api = {
   restartElevated: () => call<null>("restart_elevated"),
   openMemoryDiagnostic: () => call<null>("open_memory_diagnostic"),
   createBatteryReport: (path: string) => call<null>("create_battery_report", { path }),
+  benchmarkDefaults: () => call<BenchmarkConfig>("benchmark_defaults"),
+  runBenchmark: (kind: BenchmarkKind, config: BenchmarkConfig, onProgress: Channel<BenchmarkProgress>) =>
+    call<BenchmarkRun>("run_benchmark", { kind, config, onProgress }),
+  cancelBenchmark: () => call<null>("cancel_benchmark"),
+  listBenchmarks: () => call<BenchmarkRun[]>("list_benchmarks"),
+  clearBenchmarks: () => call<number>("clear_benchmarks"),
   getSettings: () => call<Settings>("get_settings"),
   saveSettings: (settings: Settings) => call<Settings>("save_settings", { settings }),
   getDraft: () => call<unknown>("get_draft"),

@@ -6,6 +6,7 @@ import { Shell } from "@/components/shell";
 import { loadDraft } from "@/lib/draft";
 import { NAV } from "@/pages/routes";
 import { Pending } from "@/pages/pending";
+import { BenchmarksPage } from "@/pages/benchmarks";
 import { DiagnosticsPage } from "@/pages/diagnostics";
 import { OverviewPage } from "@/pages/overview";
 import { HardwarePage } from "@/pages/hardware";
@@ -24,6 +25,7 @@ const pages: Record<string, React.ReactNode> = {
   "/": <OverviewPage />,
   "/hardware": <HardwarePage />,
   "/diagnostics": <DiagnosticsPage />,
+  "/benchmarks": <BenchmarksPage />,
   "/physical": <PhysicalPage />,
   "/settings": <SettingsPage />,
 };
