@@ -1,0 +1,59 @@
+use inspect_core::database::Database;
+use inspect_core::hardware::{self, Monitor};
+use inspect_core::model::Inventory;
+use inspect_core::{CoreError, Result};
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex, MutexGuard};
+
+#[derive(Clone)]
+pub struct AppState(Arc<Inner>);
+
+struct Inner {
+    db: Mutex<Database>,
+    data_dir: PathBuf,
+    inventory: Mutex<Option<Inventory>>,
+    monitor: Mutex<Monitor>,
+}
+
+fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+impl AppState {
+    pub fn new(db: Database, data_dir: PathBuf) -> Self {
+        Self(Arc::new(Inner { db: Mutex::new(db), data_dir, inventory: Mutex::default(), monitor: Mutex::default() }))
+    }
+    pub fn db(&self) -> MutexGuard<'_, Database> {
+        lock(&self.0.db)
+    }
+    pub fn data_dir(&self) -> &PathBuf {
+        &self.0.data_dir
+    }
+    pub fn monitor(&self) -> MutexGuard<'_, Monitor> {
+        lock(&self.0.monitor)
+    }
+    /// The lock is held during collection, so concurrent callers wait for one result instead of collecting twice.
+    pub fn inventory(&self, refresh: bool) -> Inventory {
+        let mut cache = lock(&self.0.inventory);
+        match &*cache {
+            Some(inventory) if !refresh => inventory.clone(),
+            _ => {
+                let started = std::time::Instant::now();
+                let inventory = hardware::collect();
+                tracing::info!(elapsed_ms = started.elapsed().as_millis() as u64, "hardware collected");
+                cache.insert(inventory).clone()
+            }
+        }
+    }
+}
+
+/// Runs blocking work off the UI thread and turns a panic into an error.
+pub async fn blocking<T: Send + 'static>(work: impl FnOnce() -> Result<T> + Send + 'static) -> Result<T> {
+    tauri::async_runtime::spawn_blocking(work)
+        .await
+        .map_err(|error| {
+            tracing::error!(%error, "background task failed");
+            CoreError::Internal("An internal task failed. Details are in the log file.".into())
+        })?
+        .inspect_err(|error| tracing::warn!(code = error.code(), "command failed"))
+}
