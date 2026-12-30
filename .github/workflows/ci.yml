@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: User interface
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+
+  core:
+    name: Rust core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Formatting
+        run: cargo fmt --all --check
+        working-directory: src-tauri
+      - name: Lints
+        run: cargo clippy --locked -p inspect-core --all-targets -- -D warnings
+        working-directory: src-tauri
+      - name: Tests
+        run: cargo test --locked -p inspect-core
+        working-directory: src-tauri
+      - name: Generated TypeScript definitions are up to date
+        run: |
+          npm run types
+          git diff --exit-code src/ipc/model.ts
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm run build
+      - name: Lints
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+        working-directory: src-tauri
+      - name: Tests, including the Windows collectors
+        run: cargo test --locked --workspace
+        working-directory: src-tauri
+      - name: Installer
+        run: npx tauri build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pc-inspect-windows-x64-unsigned
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,52 @@
+{
+  "collected_at": "2026-01-10T10:00:00+06:00",
+  "elevated": false,
+  "system": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "os": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "cpu": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "gpus": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "memory": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "board": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "storage": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "displays": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "batteries": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "network": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "problem_devices": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  },
+  "events": {
+    "state": "not_supported",
+    "reason": "Hardware can only be inspected on Windows."
+  }
+}

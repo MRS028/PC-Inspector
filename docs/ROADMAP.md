@@ -1,0 +1,15 @@
+# Implementation roadmap
+
+- [x] 1 Research and architecture
+- [x] 2 Foundation: workspace, shell, routing, database, logging, error handling
+- [x] 3 UI: design system and overview, hardware and physical check screens. Screens that belong to an engine ship with it
+- [x] 4 Hardware collection
+- [x] 5 Diagnostics
+- [x] 6 Benchmarks
+- [x] 7 Buying assistant, comparison, upgrade advisor
+- [x] 8 Reports
+- [x] 9 Testing and optimisation
+- [x] 10 Release preparation
+
+**First functional milestone:** the application starts, collects real CPU, memory, motherboard and operating system
+data through typed IPC, and shows it on the dashboard, with every missing value explained.

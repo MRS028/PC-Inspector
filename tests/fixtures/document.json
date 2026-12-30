@@ -1,0 +1,1327 @@
+{
+  "app_version": "0.1.0",
+  "assessment": {
+    "areas": [
+      {
+        "area": "storage",
+        "basis": "2 of 2 checks gave a result",
+        "deductions": [],
+        "evidence": 1.0,
+        "score": 100,
+        "weight": 25
+      },
+      {
+        "area": "battery",
+        "basis": "1 of 1 checks gave a result",
+        "deductions": [
+          {
+            "points": 25,
+            "reason": "Battery capacity: 76% of the original capacity is left. Running time is noticeably shorter than when new."
+          }
+        ],
+        "evidence": 1.0,
+        "score": 75,
+        "weight": 15
+      },
+      {
+        "area": "stability",
+        "basis": "3 of 4 checks gave a result",
+        "deductions": [],
+        "evidence": 0.75,
+        "score": 100,
+        "weight": 20
+      },
+      {
+        "area": "physical",
+        "basis": "6 of 17 checks done",
+        "deductions": [
+          {
+            "points": 12,
+            "reason": "Hinges: concern"
+          }
+        ],
+        "evidence": 0.35294117647058826,
+        "score": 88,
+        "weight": 25
+      },
+      {
+        "area": "suitability",
+        "basis": "3 of 3 parts compared with the chosen use",
+        "deductions": [
+          {
+            "points": 10,
+            "reason": "Processor cores: 4 cores, recommended 8 cores"
+          },
+          {
+            "points": 10,
+            "reason": "Memory: 16 GB, recommended 32 GB"
+          }
+        ],
+        "evidence": 1.0,
+        "score": 80,
+        "weight": 15
+      }
+    ],
+    "checklist": [
+      "Compare the serial number on the case with the invoice and with the Hardware page.",
+      "Restart the computer once and enter the firmware setup. No unknown password may be asked for.",
+      "Let the seller sign out of all accounts and turn off device tracking and disk encryption.",
+      "Use the computer for 15 minutes with video or a benchmark, and listen to and feel it.",
+      "Agree in writing on the price, the condition, and what happens if a hidden fault appears.",
+      "Unplug the charger and see that the computer keeps running and the battery drops slowly.",
+      "Check that the charger is genuine and is part of the sale.",
+      "Get the warranty in writing, with its end date and who honours it.",
+      "Install Windows again before you store your own data on it."
+    ],
+    "coverage_percent": 79,
+    "disclaimer": "This assessment covers what software can read and what you entered. It cannot replace a complete physical inspection or professional hardware testing, and it is never a guarantee.",
+    "fit": [
+      {
+        "component": "Processor cores",
+        "found": "4 cores",
+        "level": "minimum",
+        "minimum": "4 cores",
+        "recommended": "8 cores"
+      },
+      {
+        "component": "Memory",
+        "found": "16 GB",
+        "level": "minimum",
+        "minimum": "16 GB",
+        "recommended": "32 GB"
+      },
+      {
+        "component": "Largest SSD",
+        "found": "512 GB",
+        "level": "recommended",
+        "minimum": "240 GB",
+        "recommended": "480 GB"
+      }
+    ],
+    "headline": "2 point(s) to check or to use when you agree on a price.",
+    "methodology_version": 1,
+    "missing": [
+      "Memory test: No stored result of Windows Memory Diagnostic. Start it here; the computer restarts and the test takes 10 minutes or more.",
+      "Charging: Running on battery. Connect the charger to test charging.",
+      "Physical check not done: Screen colours, Screen uniformity, Speakers, Microphone, Webcam, Audio jack, HDMI and DisplayPort, Charging port, Bluetooth, Body, Fan noise.",
+      "No benchmark was run on this computer."
+    ],
+    "performance": [],
+    "price": {
+      "difference_percent": 8.333333333333325,
+      "level": "above",
+      "text": "8% above your reference price."
+    },
+    "risks": [
+      {
+        "status": "warning",
+        "text": "76% of the original capacity is left. Running time is noticeably shorter than when new.",
+        "title": "Battery capacity"
+      },
+      {
+        "status": "warning",
+        "text": "Left hinge is loose",
+        "title": "Hinges"
+      }
+    ],
+    "score": 90,
+    "upgrades": [
+      {
+        "cautions": [
+          "Confirm the slot count and the largest amount in the manual. Firmware tables are sometimes wrong.",
+          "Mixed modules run at the speed of the slowest one. The same part number is the safest choice.",
+          "Opening a laptop can end its warranty."
+        ],
+        "evidence": [
+          {
+            "source": "Firmware (SMBIOS)",
+            "text": "Controller0-ChannelA: DDR4, Row of chips (soldered), 8 GB",
+            "url": null
+          },
+          {
+            "source": "Firmware (SMBIOS)",
+            "text": "Controller1-DIMM0: DDR4, SODIMM, 8 GB",
+            "url": null
+          },
+          {
+            "source": "Firmware (SMBIOS)",
+            "text": "Largest supported amount: 48 GB",
+            "url": null
+          }
+        ],
+        "outlook": "limited",
+        "part": "memory",
+        "summary": "No memory slot is free. More memory means replacing a module with a larger one (DDR4 SODIMM)."
+      },
+      {
+        "cautions": [
+          "Check the length (for example 2280) and the interface (NVMe or SATA) of an M.2 slot in the manual.",
+          "Soldered drives exist in thin laptops and cannot be recognised by software."
+        ],
+        "evidence": [
+          {
+            "source": "Windows storage driver",
+            "text": "SAMSUNG MZVLB512HBJQ-000L7: NVMe",
+            "url": null
+          }
+        ],
+        "outlook": "limited",
+        "part": "storage",
+        "summary": "No free slot is reported. A larger drive can take the place of a present one."
+      },
+      {
+        "cautions": [
+          "An external graphics card needs a Thunderbolt, USB4 or OCuLink port. Check the ports in the manual."
+        ],
+        "evidence": [
+          {
+            "source": "Firmware (SMBIOS)",
+            "text": "The computer is a laptop or tablet.",
+            "url": null
+          }
+        ],
+        "outlook": "not_possible",
+        "part": "graphics",
+        "summary": "The graphics processor of a laptop is almost always soldered."
+      },
+      {
+        "cautions": ["Treat the processor as not replaceable unless the service manual says otherwise."],
+        "evidence": [
+          {
+            "source": "Firmware (SMBIOS)",
+            "text": "Socket name in the firmware: U3E1",
+            "url": null
+          }
+        ],
+        "outlook": "unknown",
+        "part": "processor",
+        "summary": "Almost all current laptop processors are soldered."
+      },
+      {
+        "cautions": ["Check the price of a genuine battery and whether it is glued in before you agree on a price."],
+        "evidence": [
+          {
+            "source": "Battery",
+            "text": "Capacity left: 75.6%",
+            "url": null
+          }
+        ],
+        "outlook": "limited",
+        "part": "battery",
+        "summary": "The battery holds 76% of its original charge. A new battery restores the running time."
+      }
+    ],
+    "verdict": "check_concerns"
+  },
+  "benchmarks": [],
+  "created_at": "2026-12-30T21:00:15+00:00",
+  "deal": {
+    "condition": "used",
+    "currency": "BDT",
+    "price": 52000.0,
+    "reference_price": 48000.0,
+    "usage": "programming",
+    "warranty_months": 1
+  },
+  "diagnostics": [
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "cpu",
+      "facts": [
+        {
+          "label": "Cores",
+          "value": "4"
+        },
+        {
+          "label": "Threads",
+          "value": "8"
+        },
+        {
+          "label": "Generation",
+          "value": "11th generation"
+        }
+      ],
+      "id": "cpu.identity",
+      "limitations": "Confirms what the processor reports about itself. Compare it with the seller's description.",
+      "status": "passed",
+      "summary": "Identified as 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz.",
+      "title": "Processor identification"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "gpu",
+      "facts": [
+        {
+          "label": "Dedicated memory",
+          "value": "128 MB"
+        },
+        {
+          "label": "Driver version",
+          "value": "32.0.101.5768"
+        },
+        {
+          "label": "Driver date",
+          "value": "2024-06-20"
+        }
+      ],
+      "id": "gpu.0.identity",
+      "limitations": "Confirms the driver and the reported model. Image errors only show under a real 3D load.",
+      "status": "passed",
+      "summary": "Identified as Intel(R) Iris(R) Xe Graphics.",
+      "title": "Graphics identification: Intel(R) Iris(R) Xe Graphics"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "memory",
+      "facts": [
+        {
+          "label": "Slots",
+          "value": "2"
+        }
+      ],
+      "id": "memory.configuration",
+      "limitations": "Based on firmware tables, which some manufacturers fill in incorrectly.",
+      "status": "passed",
+      "summary": "2 module(s): 8 GB + 8 GB.",
+      "title": "Memory configuration"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "memory",
+      "facts": [],
+      "id": "memory.test",
+      "limitations": "Only a test that runs before Windows starts can check memory cells. One pass can miss rare errors.",
+      "status": "not_tested",
+      "summary": "No stored result of Windows Memory Diagnostic. Start it here; the computer restarts and the test takes 10 minutes or more.",
+      "title": "Memory test"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "storage",
+      "facts": [
+        {
+          "label": "Drive's own verdict",
+          "value": "No failure predicted"
+        },
+        {
+          "label": "Temperature",
+          "value": "41 °C"
+        },
+        {
+          "label": "Power-on time",
+          "value": "9120 hours"
+        },
+        {
+          "label": "Total written",
+          "value": "38.4 TB"
+        },
+        {
+          "label": "Rated life used",
+          "value": "14%"
+        }
+      ],
+      "id": "storage.0.health",
+      "limitations": "Health counters can be reset on refurbished drives. A clean result means no recorded problem, not a guarantee.",
+      "status": "passed",
+      "summary": "No damage, wear or failure is recorded by the drive.",
+      "title": "Drive health: SAMSUNG MZVLB512HBJQ-000L7"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "storage",
+      "facts": [],
+      "id": "storage.events",
+      "limitations": "Also counts errors of drives that are no longer connected, such as USB sticks.",
+      "status": "passed",
+      "summary": "Windows recorded no drive errors in 30 days.",
+      "title": "Recorded drive errors"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "battery",
+      "facts": [
+        {
+          "label": "Design capacity",
+          "value": "50.0 Wh"
+        },
+        {
+          "label": "Full charge capacity",
+          "value": "37.8 Wh"
+        },
+        {
+          "label": "Charge cycles",
+          "value": "412"
+        }
+      ],
+      "id": "battery.0.capacity",
+      "limitations": "Capacity is the battery controller's own estimate. Swelling and sudden shutdowns can only be found by inspection and use.",
+      "status": "warning",
+      "summary": "76% of the original capacity is left. Running time is noticeably shorter than when new.",
+      "title": "Battery capacity"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "battery",
+      "facts": [
+        {
+          "label": "Charge",
+          "value": "80%"
+        }
+      ],
+      "id": "battery.0.charging",
+      "limitations": "Connect and disconnect the charger, then read again to confirm that charging works.",
+      "status": "not_tested",
+      "summary": "Running on battery. Connect the charger to test charging.",
+      "title": "Charging"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "system",
+      "facts": [],
+      "id": "system.hardware_errors",
+      "limitations": "Covers this installation of Windows only. A fresh installation has no history.",
+      "status": "passed",
+      "summary": "Windows recorded no hardware errors in 30 days.",
+      "title": "Recorded hardware errors"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "system",
+      "facts": [],
+      "id": "system.shutdowns",
+      "limitations": "Covers this installation of Windows only. A fresh installation has no history.",
+      "status": "passed",
+      "summary": "1 unexpected shutdown(s) in 30 days.",
+      "title": "Unexpected shutdowns"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "system",
+      "facts": [],
+      "id": "system.devices",
+      "limitations": "Finds devices that Windows sees. A part that is completely dead or unplugged is not listed at all.",
+      "status": "passed",
+      "summary": "Device Manager reports no problem.",
+      "title": "Devices and drivers"
+    },
+    {
+      "at": "2026-12-30T21:00:15+00:00",
+      "category": "system",
+      "facts": [],
+      "id": "system.security",
+      "limitations": "Describes the current settings. They can usually be changed in the firmware setup.",
+      "status": "passed",
+      "summary": "TPM 2.0 is present and Secure Boot is on.",
+      "title": "TPM and Secure Boot"
+    }
+  ],
+  "format": "pc-inspect/inspection",
+  "id": "7c8e87ac-4e5a-49ea-8cab-a2ed446f89c6",
+  "inventory": {
+    "batteries": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": [
+        {
+          "charge_percent": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 79.6
+          },
+          "chemistry": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "Lithium polymer"
+          },
+          "cycle_count": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 412
+          },
+          "design_mwh": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 50000
+          },
+          "full_charge_mwh": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 37800
+          },
+          "health_percent": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 75.6
+          },
+          "manufacturer": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "SMP"
+          },
+          "model": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "5B10W51867"
+          },
+          "remaining_mwh": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 30100
+          },
+          "serial": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "BATSERIAL"
+          },
+          "state": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "discharging"
+          },
+          "temperature_c": {
+            "reason": "The battery does not report its temperature.",
+            "state": "unavailable"
+          },
+          "voltage_mv": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 15650
+          }
+        }
+      ]
+    },
+    "board": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "bios_date": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "2023-11-02"
+        },
+        "bios_vendor": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "LENOVO"
+        },
+        "bios_version": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "N34ET60W (1.60)"
+        },
+        "chipset": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "Intel(R) LPC Controller (Q570) - A082"
+        },
+        "expansion_slots": {
+          "reason": "Not reported by this computer.",
+          "state": "unavailable"
+        },
+        "manufacturer": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "LENOVO"
+        },
+        "product": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "20W0S00000"
+        },
+        "secure_boot": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": true
+        },
+        "serial": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "BOARDSERIAL"
+        },
+        "tpm_version": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "2.0"
+        },
+        "uefi": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": true
+        },
+        "version": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "SDK0J40697"
+        }
+      }
+    },
+    "collected_at": "2026-01-10T10:00:00+06:00",
+    "cpu": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "architecture": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "x64"
+        },
+        "base_mhz": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 2400
+        },
+        "family": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "Core i5"
+        },
+        "generation": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "11th generation"
+        },
+        "instruction_sets": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": ["SSE4.2", "AVX", "AVX2", "AVX-512F", "AES"]
+        },
+        "l1_data_kb": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 192
+        },
+        "l1_instruction_kb": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 128
+        },
+        "l2_kb": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 5120
+        },
+        "l3_kb": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 8192
+        },
+        "logical_processors": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 8
+        },
+        "max_mhz": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 4200
+        },
+        "model": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz"
+        },
+        "physical_cores": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 4
+        },
+        "signature": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "Family 6, model 140, stepping 1"
+        },
+        "socket": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "U3E1"
+        },
+        "tdp_watts": {
+          "reason": "Windows and the processor do not expose the rated power.",
+          "state": "not_supported"
+        },
+        "vendor": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "Intel"
+        },
+        "virtualization_enabled": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": true
+        },
+        "virtualization_supported": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": true
+        }
+      }
+    },
+    "displays": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": [
+        {
+          "bits_per_channel": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 8
+          },
+          "connection": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "Built-in (eDP)"
+          },
+          "diagonal_inches": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 14.0
+          },
+          "hdr_enabled": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": false
+          },
+          "hdr_supported": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": false
+          },
+          "height": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 1080
+          },
+          "internal": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": true
+          },
+          "manufacture_year": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 2021
+          },
+          "manufacturer": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "AU Optronics"
+          },
+          "name": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "B140HAN04.0"
+          },
+          "native_height": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 1080
+          },
+          "native_width": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 1920
+          },
+          "refresh_hz": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 60.02
+          },
+          "serial": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "width": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 1920
+          }
+        }
+      ]
+    },
+    "elevated": false,
+    "events": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "disk_errors": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 0
+        },
+        "hardware_errors": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 0
+        },
+        "memory_test": {
+          "reason": "Windows Memory Diagnostic has no stored result.",
+          "state": "unavailable"
+        },
+        "unexpected_shutdowns": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 1
+        },
+        "window_days": 30
+      }
+    },
+    "gpus": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": [
+        {
+          "dedicated_bytes": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 134217728
+          },
+          "driver_date": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "2024-06-20"
+          },
+          "driver_version": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "32.0.101.5768"
+          },
+          "id": "0:1",
+          "kind": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "integrated"
+          },
+          "model": "Intel(R) Iris(R) Xe Graphics",
+          "shared_bytes": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 8589934592
+          },
+          "vendor": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "Intel"
+          }
+        }
+      ]
+    },
+    "memory": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "installed_bytes": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 17179869184
+        },
+        "max_capacity_bytes": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 51539607552
+        },
+        "modules": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": [
+            {
+              "capacity_bytes": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": 8589934592
+              },
+              "configured_mts": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": 3200
+              },
+              "form_factor": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "Row of chips (soldered)"
+              },
+              "manufacturer": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "Samsung"
+              },
+              "memory_type": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "DDR4"
+              },
+              "part_number": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "M471A1G44AB0-CWE"
+              },
+              "rated_mts": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": 3200
+              },
+              "serial": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "MODSERIAL01"
+              },
+              "slot": "Controller0-ChannelA"
+            },
+            {
+              "capacity_bytes": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": 8589934592
+              },
+              "configured_mts": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": 3200
+              },
+              "form_factor": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "SODIMM"
+              },
+              "manufacturer": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "SK Hynix"
+              },
+              "memory_type": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "DDR4"
+              },
+              "part_number": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "HMAA1GS6CJR6N-XN"
+              },
+              "rated_mts": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": 3200
+              },
+              "serial": {
+                "source": "Test fixture",
+                "state": "available",
+                "value": "MODSERIAL01"
+              },
+              "slot": "Controller1-DIMM0"
+            }
+          ]
+        },
+        "slots_populated": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 2
+        },
+        "slots_total": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 2
+        },
+        "usable_bytes": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": 16857746636
+        }
+      }
+    },
+    "network": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": [
+        {
+          "connected": true,
+          "driver_version": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "23.60.1.2"
+          },
+          "ipv4": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": ["192.168.0.23"]
+          },
+          "ipv6": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": ["fe80::1c2d:3e4f"]
+          },
+          "kind": "wi_fi",
+          "link_bps": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": 1201000000
+          },
+          "mac": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "02:00:5E:10:00:01"
+          },
+          "manufacturer": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "Intel Corporation"
+          },
+          "model": "Intel(R) Wi-Fi 6 AX201 160MHz",
+          "name": "Wi-Fi"
+        },
+        {
+          "connected": false,
+          "driver_version": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "ipv4": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "ipv6": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "kind": "ethernet",
+          "link_bps": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "mac": {
+            "source": "Test fixture",
+            "state": "available",
+            "value": "02:00:5E:10:00:02"
+          },
+          "manufacturer": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "model": "Intel(R) Ethernet Connection (13) I219-V",
+          "name": "Ethernet"
+        },
+        {
+          "connected": false,
+          "driver_version": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "ipv4": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "ipv6": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "kind": "bluetooth",
+          "link_bps": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "mac": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "manufacturer": {
+            "reason": "Not reported by this computer.",
+            "state": "unavailable"
+          },
+          "model": "Intel(R) Wireless Bluetooth(R)",
+          "name": "Bluetooth"
+        }
+      ]
+    },
+    "os": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "architecture": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "64-bit (x64)"
+        },
+        "booted_at": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "2026-01-10T07:30:00+06:00"
+        },
+        "build": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "26100.2605"
+        },
+        "edition": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "Windows 11 Pro"
+        },
+        "installed_at": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "2025-03-02T09:00:00+06:00"
+        },
+        "version": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "24H2"
+        }
+      }
+    },
+    "problem_devices": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": []
+    },
+    "storage": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "drives": [
+          {
+            "capacity_bytes": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": 512110190592
+            },
+            "firmware": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "FW1.0"
+            },
+            "health": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": {
+                "attributes": [],
+                "available_spare": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 100
+                },
+                "host_writes_bytes": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 38400000000000
+                },
+                "media_errors": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 0
+                },
+                "pending_sectors": {
+                  "reason": "Not reported by this computer.",
+                  "state": "unavailable"
+                },
+                "percentage_used": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 14
+                },
+                "power_cycles": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 2210
+                },
+                "power_on_hours": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 9120
+                },
+                "protocol": "NVMe",
+                "reallocated_sectors": {
+                  "reason": "Not reported by this computer.",
+                  "state": "unavailable"
+                },
+                "self_assessment_ok": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": true
+                },
+                "spare_threshold": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 10
+                },
+                "temperature_c": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 41
+                },
+                "uncorrectable_sectors": {
+                  "reason": "Not reported by this computer.",
+                  "state": "unavailable"
+                },
+                "unsafe_shutdowns": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": 143
+                },
+                "warnings": {
+                  "source": "Test fixture",
+                  "state": "available",
+                  "value": []
+                }
+              }
+            },
+            "index": 0,
+            "interface": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "NVMe"
+            },
+            "kind": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "nvme_ssd"
+            },
+            "model": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "SAMSUNG MZVLB512HBJQ-000L7"
+            },
+            "partitions": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": [
+                {
+                  "kind": "EFI system",
+                  "number": 1,
+                  "size_bytes": 272629760
+                },
+                {
+                  "kind": "Windows data",
+                  "number": 2,
+                  "size_bytes": 510000000000
+                }
+              ]
+            },
+            "serial": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "DRIVESERIAL0"
+            },
+            "vendor": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "Samsung"
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "drive_index": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": 0
+            },
+            "file_system": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "NTFS"
+            },
+            "free_bytes": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": 103079215104
+            },
+            "label": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": "Windows"
+            },
+            "mount": "C:\\",
+            "total_bytes": {
+              "source": "Test fixture",
+              "state": "available",
+              "value": 508953624576
+            }
+          }
+        ]
+      }
+    },
+    "system": {
+      "source": "Test fixture",
+      "state": "available",
+      "value": {
+        "family": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "ThinkPad T14 Gen 2"
+        },
+        "form_factor": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "laptop"
+        },
+        "hostname": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "TEST-LAPTOP"
+        },
+        "manufacturer": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "LENOVO"
+        },
+        "model": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "ThinkPad T14 Gen 2"
+        },
+        "serial": {
+          "source": "Test fixture",
+          "state": "available",
+          "value": "SYSSERIAL01"
+        }
+      }
+    }
+  },
+  "label": "Shop laptop",
+  "notes": "Small scratch on lid",
+  "physical": [
+    {
+      "at": "2026-12-30T20:00:00+06:00",
+      "basis": "user_confirmed",
+      "id": "keyboard",
+      "note": "",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-30T20:00:00+06:00",
+      "basis": "user_confirmed",
+      "id": "dead_pixels",
+      "note": "",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-30T20:00:00+06:00",
+      "basis": "user_confirmed",
+      "id": "touchpad",
+      "note": "",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-30T20:00:00+06:00",
+      "basis": "user_confirmed",
+      "id": "usb_ports",
+      "note": "",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-30T20:00:00+06:00",
+      "basis": "automated",
+      "id": "wifi",
+      "note": "",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-30T20:00:00+06:00",
+      "basis": "user_confirmed",
+      "id": "hinges",
+      "note": "Left hinge is loose",
+      "status": "concern"
+    }
+  ],
+  "redacted": [],
+  "schema_version": 1
+}

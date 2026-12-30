@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+*.log
+.DS_Store
+Thumbs.db
+.env*
+*.db
+*.db-*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+coverage/
+*.tsbuildinfo
+src-tauri/core/bindings/

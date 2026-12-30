@@ -1,0 +1,52 @@
+[package]
+name = "inspect-core"
+description = "Hardware collection, diagnostics, assessment and reporting for PC Inspect"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+comemo = "0.5"
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+typst = "0.15"
+typst-layout = "0.15"
+typst-pdf = "0.15"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+ts-rs = { version = "12", features = ["serde-compat"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-cpuid = "11"
+windows = { version = "0.62", features = [
+  "Wdk_Graphics_Direct3D",
+  "Wdk_System_SystemServices",
+  "Win32_Devices_DeviceAndDriverInstallation",
+  "Win32_Devices_Display",
+  "Win32_Devices_Properties",
+  "Win32_Graphics_DXCore",
+  "Win32_Graphics_Dxgi",
+  "Win32_Graphics_Gdi",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_EventLog",
+  "Win32_System_IO",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Performance",
+  "Win32_System_Power",
+  "Win32_System_Registry",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }

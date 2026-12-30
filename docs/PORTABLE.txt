@@ -1,0 +1,10 @@
+PC Inspect, portable package
+
+Start "PC Inspect.exe". Nothing is installed.
+
+- Needs the Microsoft Edge WebView2 Runtime. It is part of Windows 11 and of current Windows 10. If the program does
+  not start, use the installer, which contains WebView2 and works without internet.
+- Settings and saved inspections are stored in %LOCALAPPDATA%\io.github.pcinspect.desktop on the computer on which the
+  program runs, not beside the program. Delete that folder to remove all traces.
+- Export a report before you leave the computer.
+- The program is not digitally signed. Compare the SHA-256 checksum of the zip file with SHA256SUMS.txt.

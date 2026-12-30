@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/noto-sans-bengali";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #eef2f4;
+  --panel: #ffffff;
+  --raised: #f6f8f9;
+  --foreground: #142129;
+  --muted: #52646f;
+  --border: #d3dce1;
+  --accent: #0f6491;
+  --accent-soft: #e0eef6;
+  --accent-foreground: #ffffff;
+  --hatch: #c3ced5;
+  --good: #1c7a4a;
+  --good-soft: #e0f2e8;
+  --warn: #8f5a00;
+  --warn-soft: #fbeecf;
+  --bad: #b3271e;
+  --bad-soft: #fbe4e1;
+  --series-1: #1f78a8;
+  --series-2: #b8621b;
+  --series-3: #6b57b5;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0f191f;
+  --panel: #17242c;
+  --raised: #1d2d36;
+  --foreground: #e6eef2;
+  --muted: #9bafba;
+  --border: #2b3e49;
+  --accent: #6cbbe2;
+  --accent-soft: #1a3a4b;
+  --accent-foreground: #08202c;
+  --hatch: #3d535f;
+  --good: #67cb95;
+  --good-soft: #173a2a;
+  --warn: #ecb550;
+  --warn-soft: #40310f;
+  --bad: #f58d80;
+  --bad-soft: #4a201c;
+  --series-1: #3e96c4;
+  --series-2: #cc7830;
+  --series-3: #8b78d6;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", "Noto Sans Bengali Variable", "Segoe UI", sans-serif;
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    user-select: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .selectable,
+  input,
+  textarea {
+    user-select: text;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Diagonal hatching means one thing everywhere: this was not measured. */
+@utility hatched {
+  background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

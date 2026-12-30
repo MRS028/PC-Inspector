@@ -1,0 +1,47 @@
+name: Release
+
+# Push a tag such as v0.1.0. The release is created as a draft, so a person checks it before it is public.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: The tag, package.json and Cargo.toml name the same version
+        run: node scripts/release-notes.mjs "$env:GITHUB_REF_NAME" release-notes.md
+      - run: npm ci
+      - run: npm test
+      - run: cargo test --locked --workspace
+        working-directory: src-tauri
+      - run: npx tauri build
+      - name: Collect files
+        run: |
+          $version = "$env:GITHUB_REF_NAME".TrimStart("v")
+          New-Item -ItemType Directory release, portable | Out-Null
+          Copy-Item src-tauri/target/release/bundle/nsis/*-setup.exe "release/PC-Inspect-$version-x64-setup.exe"
+          Copy-Item src-tauri/target/release/pc-inspect.exe "portable/PC Inspect.exe"
+          Copy-Item LICENSE, src-tauri/resources/THIRD-PARTY-LICENSES.txt, docs/PORTABLE.txt portable
+          Compress-Archive portable/* "release/PC-Inspect-$version-x64-portable.zip"
+          Get-ChildItem release -File | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content SHA256SUMS.txt -Encoding ascii
+          Move-Item SHA256SUMS.txt release
+          Get-Content release/SHA256SUMS.txt
+      - name: Create draft release
+        run: gh release create "$env:GITHUB_REF_NAME" (Get-ChildItem release -File).FullName --draft --verify-tag --title "PC Inspect $env:GITHUB_REF_NAME" --notes-file release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
