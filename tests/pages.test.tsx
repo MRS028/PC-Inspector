@@ -3,8 +3,10 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
-import type { InspectionDocument, Inventory, LiveSample, Settings } from "@/ipc/model";
+import type { InspectionDocument, InspectionInput, Inventory, LiveSample, Settings } from "@/ipc/model";
+import { EMPTY_DRAFT, useDraft } from "@/lib/draft";
 import { useNotifications } from "@/lib/notifications";
+import { PHYSICAL_ITEMS } from "@/lib/physical";
 import { inspection, inventory, missing } from "./data";
 
 const settings: Settings = {
@@ -60,6 +62,7 @@ function start(path: string, computer: Inventory, document: InspectionDocument, 
 }
 
 const PAGES: [path: string, title: RegExp][] = [
+  ["/guide", /^Easy check$/],
   ["/hardware", /^Hardware$/],
   ["/diagnostics", /^Diagnostics$/],
   ["/physical", /^Physical check$/],
@@ -74,12 +77,13 @@ const PAGES: [path: string, title: RegExp][] = [
 beforeEach(() => {
   calls.mockClear();
   useNotifications.setState({ items: [] });
+  useDraft.setState({ draft: EMPTY_DRAFT, loaded: false });
 });
 afterEach(clearMocks);
 
 describe.each([
   ["a laptop", inventory("laptop"), inspection()],
-  ["a computer that reveals nothing", inventory("minimal"), inspection("document-minimal")],
+  ["a computer that reveals nothing", inventory("minimal"), inspection("current-minimal")],
 ])("every page works with %s", (_, computer, document) => {
   it.each(PAGES)("%s", async (path, title) => {
     start(path, computer, document);
@@ -146,6 +150,65 @@ describe("buying assistant", () => {
   });
 });
 
+describe("easy check", () => {
+  const at = (step: number) => ({ get_draft: { ...EMPTY_DRAFT, step } });
+
+  it("sends the use and the claims of the seller", async () => {
+    start("/guide", inventory("laptop"), inspection());
+    await userEvent.click(await screen.findByRole("button", { name: "Gaming" }));
+    await userEvent.type(screen.getByLabelText("Processor"), "i7");
+    await userEvent.type(screen.getByLabelText("Memory (RAM) in GB"), "16");
+    await userEvent.click(screen.getByRole("button", { name: "Next step" }));
+    expect(await screen.findByRole("heading", { level: 2, name: "Automatic check" })).toBeTruthy();
+    await waitFor(() => {
+      const last = calls.mock.calls.filter(([c]) => c === "current_document").at(-1);
+      const { deal } = (last?.[1] as { input: InspectionInput }).input;
+      expect(deal?.usage).toBe("gaming");
+      expect(deal?.claims).toEqual({ processor: "i7", memory_gb: 16, ssd_gb: null, graphics: "" });
+    });
+  });
+  it("moves on by itself after an answer, and a skipped part stays unchecked", async () => {
+    start("/guide", inventory("laptop"), inspection(), at(2));
+    const [first, second, third] = PHYSICAL_ITEMS.flatMap((g) => g.items);
+    await screen.findByRole("heading", { level: 3, name: first?.title });
+    await userEvent.click(screen.getByRole("button", { name: "Good" }));
+    await screen.findByRole("heading", { level: 3, name: second?.title });
+    await userEvent.click(screen.getByRole("button", { name: "Skip" }));
+    await screen.findByRole("heading", { level: 3, name: third?.title });
+    const { checks } = useDraft.getState().draft;
+    expect(checks[first?.id ?? ""]?.status).toBe("passed");
+    expect(checks[second?.id ?? ""]).toBeUndefined();
+  });
+  it("ends with advice, wrong claims and questions, and saves one page without identifiers", async () => {
+    const document = inspection();
+    start("/guide", inventory("laptop"), document, {
+      ...at(3),
+      save_inspection: "7",
+      "plugin:dialog|save": "C:\\one.pdf",
+    });
+    expect((await screen.findAllByText("Different")).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("What to do:").length).toBeGreaterThan(0);
+    expect(screen.getByText(document.assessment?.questions[0] ?? "missing")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Save one page (PDF)" }));
+    await waitFor(() =>
+      expect(calls).toHaveBeenCalledWith("export_report", {
+        id: "7",
+        format: "pdf",
+        detail: "summary",
+        language: "en",
+        path: "C:\\one.pdf",
+        privacy: settings.privacy,
+      }),
+    );
+  });
+  it("saves nothing when the file dialog is closed", async () => {
+    start("/guide", inventory("laptop"), inspection(), at(3));
+    await userEvent.click(await screen.findByRole("button", { name: "Save one page (PDF)" }));
+    await waitFor(() => expect(calls.mock.calls.some(([c]) => c === "plugin:dialog|save")).toBe(true));
+    expect(calls.mock.calls.some(([c]) => c === "save_inspection")).toBe(false);
+  });
+});
+
 describe("reports", () => {
   it("leaves identifiers out of an export by default", async () => {
     const list = [
@@ -164,6 +227,8 @@ describe("reports", () => {
       expect(calls).toHaveBeenCalledWith("export_report", {
         id: "1",
         format: "pdf",
+        detail: "full",
+        language: "en",
         path: "C:\\out.pdf",
         privacy: settings.privacy,
       }),
@@ -189,6 +254,12 @@ describe("reports", () => {
 });
 
 describe("settings", () => {
+  it("changes the language from every page and asks for the texts again", async () => {
+    start("/", inventory("laptop"), inspection(), { save_settings: { ...settings, language: "bn" } });
+    await userEvent.click(await screen.findByRole("button", { name: "বাংলা" }));
+    expect(await screen.findByRole("button", { name: "English" })).toBeTruthy();
+    await waitFor(() => expect(calls).toHaveBeenCalledWith("run_diagnostics", { language: "bn" }));
+  });
   it("switches the language of the whole interface", async () => {
     start("/buying", inventory("laptop"), inspection(), { get_settings: { ...settings, language: "bn" } });
     expect(await screen.findByRole("heading", { level: 1, name: "কেনার সহায়ক" })).toBeTruthy();

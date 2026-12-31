@@ -5,6 +5,7 @@ import {
   FileText,
   Gauge,
   LayoutDashboard,
+  ListChecks,
   Settings2,
   ShoppingBag,
   Stethoscope,
@@ -24,6 +25,7 @@ export const NAV: { group: Text; routes: Route[] }[] = [
     group: "Inspect",
     routes: [
       { path: "/", title: "Overview", icon: LayoutDashboard },
+      { path: "/guide", title: "Easy check", icon: ListChecks },
       { path: "/hardware", title: "Hardware", icon: Cpu },
       { path: "/diagnostics", title: "Diagnostics", icon: Stethoscope },
       { path: "/physical", title: "Physical check", icon: ClipboardCheck },

@@ -1,4 +1,15 @@
-import { Bell, CircleAlert, CircleCheck, Info, Search, ShieldCheck, ShieldOff, TriangleAlert, X } from "lucide-react";
+import {
+  Bell,
+  CircleAlert,
+  CircleCheck,
+  Info,
+  Languages,
+  Search,
+  ShieldCheck,
+  ShieldOff,
+  TriangleAlert,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { Popover } from "radix-ui";
 import { useEffect, useMemo, useState } from "react";
@@ -98,11 +109,25 @@ function Header() {
         <kbd className="ml-auto font-sans text-xs">Ctrl K</kbd>
       </button>
       <div className="flex items-center gap-2">
+        <LanguageSwitch />
         <AccessIndicator />
         <NotificationMenu />
       </div>
       <SearchDialog open={searching} onClose={() => setSearching(false)} />
     </header>
+  );
+}
+
+/** Always in reach, because people who need the other language cannot read the settings page. */
+function LanguageSwitch() {
+  const { settings, update } = useSettings();
+  if (!settings) return null;
+  const [language, name] = settings.language === "bn" ? (["en", "English"] as const) : (["bn", "বাংলা"] as const);
+  return (
+    <Button variant="ghost" lang={language} onClick={() => update({ language })}>
+      <Languages />
+      {name}
+    </Button>
   );
 }
 
