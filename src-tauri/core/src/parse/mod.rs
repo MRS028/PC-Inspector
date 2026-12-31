@@ -3,6 +3,7 @@
 
 pub mod ata;
 pub mod cpu_name;
+pub mod cpu_temperature;
 pub mod drive;
 pub mod edid;
 pub mod nvme;

@@ -11,6 +11,7 @@ pub const HDD_HOURS_WARNING: u64 = 40_000;
 pub const SSD_TEMPERATURE_WARNING: i32 = 70;
 pub const HDD_TEMPERATURE_WARNING: i32 = 55;
 pub const GPU_TEMPERATURE_WARNING: f64 = 90.0;
+pub const CPU_TEMPERATURE_WARNING: f64 = 95.0;
 pub const BATTERY_WARNING: f64 = 80.0;
 pub const BATTERY_CRITICAL: f64 = 60.0;
 pub const SHUTDOWN_WARNING: u32 = 3;
@@ -102,10 +103,25 @@ fn cpu(b: &mut Builder, inv: &Inventory, live: Option<&LiveSample>) {
     };
     b.add("cpu.usage", Cpu, "Processor use", finding.fact("Clock", &live.cpu_mhz, |m| format!("{m:.0} MHz")));
 
-    let mut finding = Finding::absent(
-        &live.cpu_temperature_c,
-        "ACPI thermal zones, when listed, are placed by the manufacturer and are not the processor temperature.",
-    );
+    let mut finding = match live.cpu_temperature_c.val() {
+        Some(t) => {
+            let limits = "Measured at the current load. Some processors are designed to reach 95 °C under full load. A cooling problem shows only after several minutes of work.";
+            if t >= CPU_TEMPERATURE_WARNING {
+                Finding::new(
+                    Status::Warning,
+                    format!("{t:.0} °C is high. Check the fan, dust and thermal paste."),
+                    limits,
+                )
+            } else {
+                Finding::new(Status::Passed, format!("{t:.0} °C."), limits)
+            }
+            .fact("Use", &live.cpu_percent, |v| format!("{v:.0}%"))
+        }
+        None => Finding::absent(
+            &live.cpu_temperature_c,
+            "ACPI thermal zones, when listed, are placed by the manufacturer and are not the processor temperature.",
+        ),
+    };
     for zone in live.thermal_zones.get().into_iter().flatten() {
         finding
             .facts
@@ -563,6 +579,19 @@ mod tests {
         let r = evaluate(&minimal(), Some(&LiveSample::default()));
         assert!(!r.is_empty());
         assert!(r.iter().all(|x| x.status != Status::Passed), "{r:#?}");
+    }
+
+    #[test]
+    fn processor_temperature_is_judged_only_when_read() {
+        let judge = |reading| {
+            let live = LiveSample { cpu_temperature_c: reading, ..Default::default() };
+            status(&evaluate(&laptop(), Some(&live)), "cpu.temperature")
+        };
+        assert_eq!(judge(Reading::ok(94.0, "t")), Status::Passed);
+        assert_eq!(judge(Reading::ok(CPU_TEMPERATURE_WARNING, "t")), Status::Warning);
+        // Switched off or no driver: does not count as a check that was left out.
+        assert_eq!(judge(Reading::unsupported("t")), Status::Unsupported);
+        assert_eq!(judge(Reading::needs_admin("t")), Status::NotTested);
     }
 
     #[test]

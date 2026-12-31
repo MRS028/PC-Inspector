@@ -207,7 +207,11 @@ export type ReportPreferences = { business_name: string, inspector_name: string,
 
 export type Risk = { status: Status, title: string, text: string, };
 
-export type Settings = { theme: Theme, language: Language, live_monitoring: boolean, refresh_ms: number, show_identifiers: boolean, privacy: PrivacyOptions, report: ReportPreferences, };
+export type Settings = { theme: Theme, language: Language, live_monitoring: boolean, refresh_ms: number, 
+/**
+ * Permission to read the processor temperature through a PawnIO driver the user installed.
+ */
+cpu_temperature: boolean, show_identifiers: boolean, privacy: PrivacyOptions, report: ReportPreferences, };
 
 export type SmartAttribute = { id: number, name: string, current: number, worst: number, threshold: number | null, raw: number, };
 

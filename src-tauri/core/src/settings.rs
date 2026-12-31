@@ -15,6 +15,8 @@ model! {
         pub language: Language,
         pub live_monitoring: bool,
         pub refresh_ms: u32,
+        /// Permission to read the processor temperature through a PawnIO driver the user installed.
+        pub cpu_temperature: bool,
         pub show_identifiers: bool,
         pub privacy: PrivacyOptions,
         pub report: ReportPreferences,
@@ -46,6 +48,7 @@ impl Default for Settings {
             language: Language::En,
             live_monitoring: true,
             refresh_ms: 2000,
+            cpu_temperature: false,
             show_identifiers: false,
             privacy: PrivacyOptions::default(),
             report: ReportPreferences::default(),

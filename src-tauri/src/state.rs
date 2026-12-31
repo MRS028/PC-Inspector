@@ -49,8 +49,13 @@ impl AppState {
     pub fn data_dir(&self) -> &PathBuf {
         &self.0.data_dir
     }
-    pub fn monitor(&self) -> MutexGuard<'_, Monitor> {
-        lock(&self.0.monitor)
+    pub fn sample(&self) -> LiveSample {
+        let allowed = self.cpu_temperature_allowed();
+        lock(&self.0.monitor).sample(allowed)
+    }
+    /// Off when the settings cannot be read, because the user's permission is then unknown.
+    fn cpu_temperature_allowed(&self) -> bool {
+        self.db().settings().is_ok_and(|s| s.cpu_temperature)
     }
     /// The current state of this computer together with what the user entered.
     pub fn document(&self, input: InspectionInput) -> Result<InspectionDocument> {
@@ -76,13 +81,14 @@ impl AppState {
     }
     /// A sample that includes rates. The first sample after a start has nothing to compare with.
     pub fn warm_sample(&self) -> LiveSample {
-        let mut monitor = self.monitor();
-        let sample = monitor.sample();
+        let allowed = self.cpu_temperature_allowed();
+        let mut monitor = lock(&self.0.monitor);
+        let sample = monitor.sample(allowed);
         if sample.cpu_percent.get().is_some() {
             return sample;
         }
         std::thread::sleep(std::time::Duration::from_millis(500));
-        monitor.sample()
+        monitor.sample(allowed)
     }
     /// The lock is held during collection, so concurrent callers wait for one result instead of collecting twice.
     pub fn inventory(&self, refresh: bool) -> Inventory {

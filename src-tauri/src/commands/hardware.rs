@@ -16,7 +16,7 @@ pub async fn get_inventory(state: State<'_, AppState>, refresh: bool) -> Result<
 #[tauri::command]
 pub async fn live_sample(state: State<'_, AppState>) -> Result<LiveSample> {
     let state = state.inner().clone();
-    blocking(move || Ok(state.monitor().sample())).await
+    blocking(move || Ok(state.sample())).await
 }
 
 /// Diagnostics for the cached inventory and a fresh live sample.

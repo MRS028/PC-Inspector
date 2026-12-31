@@ -36,7 +36,7 @@ pub struct Monitor(());
 
 #[cfg(not(windows))]
 impl Monitor {
-    pub fn sample(&mut self) -> LiveSample {
+    pub fn sample(&mut self, _cpu_temperature: bool) -> LiveSample {
         fn no<T>() -> Reading<T> {
             Reading::unsupported(REASON)
         }
@@ -61,6 +61,8 @@ pub mod actions;
 mod battery;
 #[cfg(windows)]
 mod cpu;
+#[cfg(windows)]
+mod cpu_temperature;
 #[cfg(windows)]
 mod display;
 #[cfg(windows)]

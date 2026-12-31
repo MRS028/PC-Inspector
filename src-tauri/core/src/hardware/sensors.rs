@@ -1,5 +1,6 @@
 //! Live values. Everything here is cheap enough to run every second.
 
+use super::cpu_temperature::CpuTemperature;
 use super::pdh::{Counter, Query};
 use super::{battery, cpu, gpu, memory, operating_system};
 use crate::model::{GpuLive, LiveSample, Reading, ThermalZone};
@@ -34,6 +35,7 @@ unsafe impl Send for Live {}
 pub struct Monitor {
     live: Option<Live>,
     times: Option<(u64, u64)>,
+    temperature: CpuTemperature,
 }
 
 impl Live {
@@ -87,7 +89,8 @@ fn gpu_load(samples: Vec<(String, f64)>) -> HashMap<String, f64> {
 }
 
 impl Monitor {
-    pub fn sample(&mut self) -> LiveSample {
+    /// `cpu_temperature` is the user's permission to ask the PawnIO driver.
+    pub fn sample(&mut self, cpu_temperature: bool) -> LiveSample {
         let first = self.live.is_none();
         let live = self.live.get_or_insert_with(Live::start);
         let now = system_times();
@@ -156,9 +159,7 @@ impl Monitor {
             uptime_seconds: Reading::ok(operating_system::uptime_seconds(), "Windows"),
             cpu_percent,
             cpu_mhz: Reading::from_option(mhz, "Windows performance counter x base clock", missing),
-            cpu_temperature_c: Reading::unsupported(
-                "Windows has no interface for the processor temperature. Reading it needs a kernel driver, which PC Inspect does not install for security reasons.",
-            ),
+            cpu_temperature_c: self.temperature.read(cpu_temperature),
             cpu_limit_percent: Reading::from_option(
                 value(|c| c.limit).filter(|v| (1.0..=100.0).contains(v)),
                 COUNTER,
