@@ -6,7 +6,15 @@ export type AreaScore = { area: Area, weight: number,
 /**
  * 0 to 1: how much of this area could be judged.
  */
-evidence: number, score: number | null, deductions: Array<Deduction>, basis: string, };
+evidence: number, score: number | null, deductions: Array<Deduction>, basis: string, 
+/**
+ * The worst finding in this area; reports of version 0.1.0 do not have it.
+ */
+status: Status, 
+/**
+ * The result in one sentence without technical terms.
+ */
+plain: string, };
 
 export type Assessment = { methodology_version: number, verdict: Verdict, headline: string, 
 /**
@@ -16,7 +24,15 @@ score: number | null,
 /**
  * Share of the weight that is backed by evidence.
  */
-coverage_percent: number, areas: Array<AreaScore>, fit: Array<FitItem>, risks: Array<Risk>, missing: Array<string>, price: PriceAssessment, performance: Array<string>, upgrades: Array<UpgradeAdvice>, checklist: Array<string>, disclaimer: string, };
+coverage_percent: number, areas: Array<AreaScore>, fit: Array<FitItem>, 
+/**
+ * Only what the user entered as told by the seller.
+ */
+claims: Array<ClaimCheck>, risks: Array<Risk>, 
+/**
+ * For the seller, based on the findings and on how the computer is sold.
+ */
+questions: Array<string>, missing: Array<string>, price: PriceAssessment, performance: Array<string>, upgrades: Array<UpgradeAdvice>, checklist: Array<string>, disclaimer: string, };
 
 export type BatteryInfo = { manufacturer: Reading<string>, model: Reading<string>, serial: Reading<string>, chemistry: Reading<string>, design_mwh: Reading<number>, full_charge_mwh: Reading<number>, remaining_mwh: Reading<number>, charge_percent: Reading<number>, 
 /**
@@ -64,6 +80,15 @@ export type BoardInfo = { manufacturer: Reading<string>, product: Reading<string
 
 export type CheckBasis = "automated" | "user_confirmed";
 
+export type ClaimCheck = { part: UpgradePart, claimed: string, found: string, result: ClaimResult, };
+
+export type ClaimResult = "matches" | "differs" | "unknown";
+
+/**
+ * What the seller says about the computer, as the user typed it.
+ */
+export type Claims = { processor: string, memory_gb: number | null, ssd_gb: number | null, graphics: string, };
+
 export type Condition = "new" | "used" | "refurbished";
 
 export type CpuInfo = { vendor: Reading<string>, model: Reading<string>, family: Reading<string>, generation: Reading<string>, architecture: Reading<string>, 
@@ -80,7 +105,7 @@ reference_price: number | null, currency: string,
 /**
  * `None` when not known; 0 when there is none.
  */
-warranty_months: number | null, };
+warranty_months: number | null, claims: Claims, };
 
 export type Deduction = { points: number, reason: string, };
 
@@ -201,11 +226,20 @@ export type ProblemDevice = { name: string, code: number, meaning: string, };
  */
 export type Reading<T> = { "state": "available", value: T, source: string, } | { "state": "unavailable", reason: string, } | { "state": "not_supported", reason: string, } | { "state": "needs_admin", reason: string, };
 
+/**
+ * `Summary` is one page for people who only want the result.
+ */
+export type ReportDetail = "summary" | "full";
+
 export type ReportFormat = "pdf" | "html" | "json";
 
 export type ReportPreferences = { business_name: string, inspector_name: string, include_benchmarks: boolean, include_smart_attributes: boolean, };
 
-export type Risk = { status: Status, title: string, text: string, };
+export type Risk = { status: Status, title: string, text: string, 
+/**
+ * What it means in daily use, and what to do. Empty in reports of version 0.1.0.
+ */
+meaning: string, action: string, };
 
 export type Settings = { theme: Theme, language: Language, live_monitoring: boolean, refresh_ms: number, show_identifiers: boolean, privacy: PrivacyOptions, report: ReportPreferences, };
 

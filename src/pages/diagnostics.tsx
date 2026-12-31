@@ -1,4 +1,3 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { Battery, ChevronRight, CircuitBoard, Cpu, HardDrive, MemoryStick, Monitor, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { ErrorState, Loading, PageTitle, StatusBadge } from "@/components/common";
@@ -10,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { pickTarget, stamp } from "@/lib/files";
 import { dateTime } from "@/lib/format";
 import { useT, type Text } from "@/lib/i18n";
-import { useDiagnostics, useInventory } from "@/lib/inventory";
+import { useDiagnostics, useInventory, useRescan } from "@/lib/inventory";
 import { notify, notifyError } from "@/lib/notifications";
 
 const CATEGORIES: { id: DiagnosticCategory; title: Text; icon: typeof Cpu }[] = [
@@ -25,15 +24,11 @@ const ORDER: Status[] = ["critical", "warning", "passed", "not_tested", "unknown
 
 export function DiagnosticsPage() {
   const t = useT();
-  const client = useQueryClient();
+  const rescan = useRescan();
   const { data, error, isFetching, refetch } = useDiagnostics();
   const inventory = useInventory();
   const [elevating, setElevating] = useState(false);
   const locked = data?.some((d) => d.category === "storage" && d.status === "not_tested") ?? false;
-  const run = async () => {
-    client.setQueryData(["inventory"], await api.inventory(true));
-    await refetch();
-  };
   return (
     <>
       <PageTitle
@@ -42,7 +37,7 @@ export function DiagnosticsPage() {
           "Each result lists its evidence and what it cannot tell you. Passed means that no problem is recorded.",
         )}
         actions={
-          <Button variant="primary" disabled={isFetching} onClick={() => void run().catch(notifyError)}>
+          <Button variant="primary" disabled={isFetching} onClick={() => void rescan().catch(notifyError)}>
             <RefreshCw className={isFetching ? "animate-spin" : undefined} />
             {t("Run again")}
           </Button>

@@ -1,9 +1,10 @@
 //! What a report says, independent of the file format.
 
-use super::REMOVED;
+use super::{REMOVED, ReportDetail};
 use crate::assessment::{PHYSICAL_ITEMS, physical_title};
+use crate::locale;
 use crate::model::*;
-use crate::settings::ReportPreferences;
+use crate::settings::{Language, ReportPreferences};
 use serde::Serialize;
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
@@ -17,21 +18,35 @@ pub enum Tone {
 
 #[derive(Debug, Serialize)]
 pub struct View {
+    pub language: &'static str,
+    /// Less space between the parts, for the report of one page.
+    pub compact: bool,
+    pub labels: Labels,
     pub title: String,
     pub device: String,
     pub created: String,
     pub app_version: String,
-    pub business: String,
-    pub inspector: String,
+    /// Who made the report; empty when not entered.
+    pub by: String,
     pub privacy: String,
     pub verdict: Option<VerdictView>,
     pub sections: Vec<Section>,
 }
 
+/// Fixed words of the layout.
+#[derive(Debug, Serialize)]
+pub struct Labels {
+    pub report: &'static str,
+    pub score: &'static str,
+    pub judged: &'static str,
+    pub page: &'static str,
+    pub made_with: &'static str,
+}
+
 #[derive(Debug, Serialize)]
 pub struct VerdictView {
     pub tone: Tone,
-    pub title: &'static str,
+    pub title: String,
     pub headline: String,
     pub score: String,
     pub judged: String,
@@ -51,14 +66,14 @@ pub enum Block {
     Text(String),
     Fields(Vec<(String, String)>),
     List(Vec<String>),
-    Table { columns: Vec<&'static str>, rows: Vec<Vec<String>> },
+    Table { columns: Vec<String>, rows: Vec<Vec<String>> },
     Findings(Vec<Finding>),
 }
 
 #[derive(Debug, Serialize)]
 pub struct Finding {
     pub tone: Tone,
-    pub status: &'static str,
+    pub status: String,
     pub title: String,
     pub text: String,
 }
@@ -92,9 +107,12 @@ fn decimal(bytes: u64) -> String {
         format!("{:.0} GB", bytes as f64 / 1e9)
     }
 }
-fn date(rfc3339: &str) -> String {
-    chrono::DateTime::parse_from_rfc3339(rfc3339)
-        .map_or_else(|_| rfc3339.into(), |d| d.format("%-d %B %Y, %H:%M (UTC%:z)").to_string())
+fn date(rfc3339: &str, language: Language) -> String {
+    let format = match language {
+        Language::En => "%-d %B %Y, %H:%M (UTC%:z)",
+        Language::Bn => "%d-%m-%Y, %H:%M (UTC%:z)",
+    };
+    chrono::DateTime::parse_from_rfc3339(rfc3339).map_or_else(|_| rfc3339.into(), |d| d.format(format).to_string())
 }
 
 fn status(status: Status) -> (Tone, &'static str) {
@@ -106,6 +124,10 @@ fn status(status: Status) -> (Tone, &'static str) {
         Status::Unsupported => (Tone::Neutral, "Unsupported"),
         Status::Unknown => (Tone::Neutral, "Unknown"),
     }
+}
+
+fn columns(names: &[&str]) -> Vec<String> {
+    names.iter().map(|n| (*n).into()).collect()
 }
 
 /// Fields of a section, or the reason why it has none.
@@ -123,28 +145,42 @@ fn fields<const N: usize>(rows: [(&str, String); N]) -> Block {
     Block::Fields(rows.into_iter().map(|(label, value)| (label.into(), value)).collect())
 }
 
-pub fn build(doc: &InspectionDocument, preferences: &ReportPreferences) -> View {
+pub fn build(
+    doc: InspectionDocument,
+    preferences: &ReportPreferences,
+    detail: ReportDetail,
+    language: Language,
+) -> View {
+    let doc = &locale::document(language, doc);
     let device = crate::database::device_name(doc);
-    let mut sections = vec![summary(doc)];
-    if let Some(a) = &doc.assessment {
-        sections.extend(assessment(a, doc.deal.as_ref()));
-    }
-    sections.push(diagnostics(doc));
-    sections.push(physical(doc));
-    if !doc.notes.is_empty() {
-        sections.push(Section { title: "Notes of the inspector".into(), blocks: vec![Block::Text(doc.notes.clone())] });
-    }
-    if preferences.include_benchmarks {
-        sections.push(benchmarks(doc));
-    }
-    sections.extend(hardware(&doc.inventory, preferences.include_smart_attributes));
-    View {
+    let sections = match detail {
+        ReportDetail::Summary => short(doc),
+        ReportDetail::Full => full(doc, preferences),
+    };
+    let word = |english| locale::word(language, english);
+    let by: Vec<_> = [&preferences.inspector_name, &preferences.business_name]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .map(String::as_str)
+        .collect();
+    let mut view = View {
+        language: match language {
+            Language::En => "en",
+            Language::Bn => "bn",
+        },
+        compact: detail == ReportDetail::Summary,
+        labels: Labels {
+            report: word("PC inspection report"),
+            score: word("Score"),
+            judged: word("Judged"),
+            page: word("Page"),
+            made_with: word("Made offline with PC Inspect"),
+        },
         title: if doc.label.is_empty() { device.clone() } else { doc.label.clone() },
         device,
-        created: date(&doc.created_at),
+        created: date(&doc.created_at, language),
         app_version: doc.app_version.clone(),
-        business: preferences.business_name.clone(),
-        inspector: preferences.inspector_name.clone(),
+        by: if by.is_empty() { String::new() } else { format!("{}: {}", word("Inspected by"), by.join(", ")) },
         privacy: if doc.redacted.is_empty() {
             "This report contains identifiers such as serial numbers. Share it only with people you trust.".into()
         } else {
@@ -152,7 +188,147 @@ pub fn build(doc: &InspectionDocument, preferences: &ReportPreferences) -> View 
         },
         verdict: doc.assessment.as_ref().map(verdict),
         sections,
+    };
+    if language != Language::En {
+        translate(&mut view, language);
     }
+    if !doc.notes.is_empty() && detail == ReportDetail::Full {
+        // Added last, because what a person wrote is never translated.
+        let at = view.sections.iter().position(|s| s.title == word("Physical check")).map_or(0, |i| i + 1);
+        let blocks = vec![Block::Text(doc.notes.clone())];
+        view.sections.insert(at, Section { title: word("Notes of the inspector").into(), blocks });
+    }
+    view
+}
+
+fn translate(view: &mut View, language: Language) {
+    let t = |s: &mut String| *s = locale::text(language, s);
+    t(&mut view.privacy);
+    if let Some(v) = &mut view.verdict {
+        t(&mut v.title);
+        t(&mut v.score);
+    }
+    for section in &mut view.sections {
+        t(&mut section.title);
+        for block in &mut section.blocks {
+            match block {
+                Block::Heading(s) | Block::Text(s) => t(s),
+                Block::Fields(rows) => rows.iter_mut().for_each(|(label, value)| {
+                    t(label);
+                    t(value);
+                }),
+                Block::List(items) => items.iter_mut().for_each(t),
+                Block::Table { columns, rows } => {
+                    columns.iter_mut().for_each(t);
+                    // Several values in one cell stand on lines of their own.
+                    for cell in rows.iter_mut().flatten() {
+                        *cell = cell.split('\n').map(|l| locale::text(language, l)).collect::<Vec<_>>().join("\n");
+                    }
+                }
+                Block::Findings(all) => all.iter_mut().for_each(|f| {
+                    t(&mut f.status);
+                    t(&mut f.title);
+                    f.text = f.text.split('\n').map(|l| locale::text(language, l)).collect::<Vec<_>>().join("\n");
+                }),
+            }
+        }
+    }
+}
+
+fn full(doc: &InspectionDocument, preferences: &ReportPreferences) -> Vec<Section> {
+    let mut sections = vec![summary(doc)];
+    if let Some(a) = &doc.assessment {
+        sections.extend(glance(a));
+        sections.extend(assessment(a, doc.deal.as_ref()));
+    }
+    sections.push(diagnostics(doc));
+    sections.push(physical(doc));
+    if preferences.include_benchmarks {
+        sections.push(benchmarks(doc));
+    }
+    sections.extend(hardware(&doc.inventory, preferences.include_smart_attributes));
+    sections
+}
+
+/// One page, so long lists are cut and the report says so.
+fn short(doc: &InspectionDocument) -> Vec<Section> {
+    let mut sections = vec![summary(doc)];
+    let Some(a) = &doc.assessment else { return sections };
+    // The table of the seller's words needs room of its own.
+    let most = if a.claims.is_empty() { 4 } else { 3 };
+    sections.extend(glance(a));
+    if !a.risks.is_empty() {
+        let finding = |r: &Risk| {
+            let (tone, status) = status(r.status);
+            Finding { tone, status: status.into(), title: r.title.clone(), text: cut(&r.action, 150) }
+        };
+        let mut blocks = vec![Block::Findings(a.risks.iter().take(most).map(finding).collect())];
+        if a.risks.len() > most {
+            blocks.push(Block::Text(format!("{} more point(s) are in the full report.", a.risks.len() - most)));
+        }
+        sections.push(Section { title: "Look at these points".into(), blocks });
+    }
+    sections.extend(claims(a));
+    if !a.questions.is_empty() {
+        let list = a.questions.iter().take(most).map(|q| cut(q, 160)).collect();
+        sections.push(Section { title: "Ask the seller".into(), blocks: vec![Block::List(list)] });
+    }
+    sections
+}
+
+fn cut(text: &str, max: usize) -> String {
+    if text.chars().count() <= max {
+        return text.into();
+    }
+    format!("{}…", text.chars().take(max).collect::<String>().trim_end())
+}
+
+fn area_name(area: Area) -> &'static str {
+    match area {
+        Area::Storage => "Drive condition",
+        Area::Battery => "Battery condition",
+        Area::Stability => "Errors and stability",
+        Area::Physical => "Physical condition",
+        Area::Suitability => "Fit for the use",
+    }
+}
+
+/// Reports of version 0.1.0 have no plain results.
+fn glance(a: &Assessment) -> Option<Section> {
+    let finding = |x: &AreaScore| {
+        let (tone, status) = match x.status {
+            Status::Passed => (Tone::Good, "Good"),
+            Status::Warning => (Tone::Warn, "Careful"),
+            Status::Critical => (Tone::Bad, "Problem"),
+            _ => (Tone::Neutral, "Not known"),
+        };
+        Finding { tone, status: status.into(), title: area_name(x.area).into(), text: x.plain.clone() }
+    };
+    let all: Vec<_> = a.areas.iter().filter(|x| !x.plain.is_empty()).map(finding).collect();
+    (!all.is_empty()).then(|| Section { title: "At a glance".into(), blocks: vec![Block::Findings(all)] })
+}
+
+fn claims(a: &Assessment) -> Option<Section> {
+    let row = |c: &ClaimCheck| {
+        let part = match c.part {
+            UpgradePart::Memory => "Memory",
+            UpgradePart::Storage => "SSD",
+            UpgradePart::Graphics => "Graphics",
+            UpgradePart::Processor => "Processor",
+            UpgradePart::Battery => "Battery",
+        };
+        let result = match c.result {
+            ClaimResult::Matches => "Matches",
+            ClaimResult::Differs => "Different",
+            ClaimResult::Unknown => "Not known",
+        };
+        vec![part.into(), cut(&c.claimed, 40), cut(&c.found, 70), result.into()]
+    };
+    let table = Block::Table {
+        columns: columns(&["Part", "The seller says", "The computer reports", "Result"]),
+        rows: a.claims.iter().map(row).collect(),
+    };
+    (!a.claims.is_empty()).then(|| Section { title: "What the seller said".into(), blocks: vec![table] })
 }
 
 fn verdict(a: &Assessment) -> VerdictView {
@@ -164,7 +340,7 @@ fn verdict(a: &Assessment) -> VerdictView {
     };
     VerdictView {
         tone,
-        title,
+        title: title.into(),
         headline: a.headline.clone(),
         score: a.score.map_or("None".into(), |s| format!("{s} / 100")),
         judged: format!("{}%", a.coverage_percent),
@@ -208,27 +384,23 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
     if !a.risks.is_empty() {
         let finding = |r: &Risk| {
             let (tone, status) = status(r.status);
-            Finding { tone, status, title: r.title.clone(), text: r.text.clone() }
+            let text = [&r.text, &r.meaning, &r.action].into_iter().filter(|t| !t.is_empty());
+            let text = text.map(String::as_str).collect::<Vec<_>>().join("\n");
+            Finding { tone, status: status.into(), title: r.title.clone(), text }
         };
         let blocks = vec![Block::Findings(a.risks.iter().map(finding).collect())];
         out.push(Section { title: "Possible risks".into(), blocks });
     }
+    out.extend(claims(a));
     let mut blocks = vec![Block::Table {
-        columns: vec!["Area", "Share", "Judged", "Score", "Reasons for deductions"],
+        columns: columns(&["Area", "Share", "Judged", "Score", "Reasons for deductions"]),
         rows: a
             .areas
             .iter()
             .map(|x| {
-                let name = match x.area {
-                    Area::Storage => "Drive condition",
-                    Area::Battery => "Battery condition",
-                    Area::Stability => "Errors and stability",
-                    Area::Physical => "Physical condition",
-                    Area::Suitability => "Fit for the use",
-                };
                 let reasons: Vec<_> = x.deductions.iter().map(|d| format!("−{} {}", d.points, d.reason)).collect();
                 vec![
-                    name.into(),
+                    area_name(x.area).into(),
                     format!("{}%", x.weight),
                     format!("{:.0}%", x.evidence * 100.0),
                     x.score.map_or("Not judged".into(), |s| s.to_string()),
@@ -286,7 +458,7 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
                 vec![f.component.clone(), f.found.clone(), f.minimum.clone(), f.recommended.clone(), level.into()]
             });
             blocks.push(Block::Table {
-                columns: vec!["For this use", "Found", "At least", "Better", "Result"],
+                columns: columns(&["For this use", "Found", "At least", "Better", "Result"]),
                 rows: rows.collect(),
             });
         }
@@ -294,6 +466,10 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
     }
     if !a.missing.is_empty() {
         out.push(Section { title: "Not checked or not known".into(), blocks: vec![Block::List(a.missing.clone())] });
+    }
+    if !a.questions.is_empty() {
+        let blocks = vec![Block::List(a.questions.clone())];
+        out.push(Section { title: "Ask the seller".into(), blocks });
     }
     out.push(Section { title: "Before you pay".into(), blocks: vec![Block::List(a.checklist.clone())] });
     let upgrades = a.upgrades.iter().map(|u| {
@@ -312,7 +488,7 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
         };
         vec![part.into(), outlook.into(), u.summary.clone()]
     });
-    let table = Block::Table { columns: vec!["Part", "Upgrade", "Details"], rows: upgrades.collect() };
+    let table = Block::Table { columns: columns(&["Part", "Upgrade", "Details"]), rows: upgrades.collect() };
     out.push(Section { title: "Upgrade options".into(), blocks: vec![table] });
     out
 }
@@ -323,7 +499,7 @@ fn diagnostics(doc: &InspectionDocument) -> Section {
         let facts: Vec<_> = d.facts.iter().map(|f| format!("{}: {}", f.label, f.value)).collect();
         let facts = if facts.is_empty() { String::new() } else { format!("\n{}.", facts.join(", ")) };
         let text = format!("{}{facts}\nLimits: {}", d.summary, d.limitations);
-        Finding { tone, status, title: d.title.clone(), text }
+        Finding { tone, status: status.into(), title: d.title.clone(), text }
     });
     Section { title: "Diagnostics".into(), blocks: vec![Block::Findings(findings.collect())] }
 }
@@ -345,7 +521,7 @@ fn physical(doc: &InspectionDocument) -> Section {
         };
         vec![physical_title(id).into(), status.into(), basis.into(), check.map_or(String::new(), |c| c.note.clone())]
     });
-    let table = Block::Table { columns: vec!["Check", "Result", "Basis", "Note"], rows: rows.collect() };
+    let table = Block::Table { columns: columns(&["Check", "Result", "Basis", "Note"]), rows: rows.collect() };
     Section { title: "Physical check".into(), blocks: vec![table] }
 }
 
@@ -360,7 +536,7 @@ fn benchmarks(doc: &InspectionDocument) -> Section {
             })
         });
         vec![
-            Block::Table { columns: vec!["Test", "Result", "Settings", "Version"], rows: rows.collect() },
+            Block::Table { columns: columns(&["Test", "Result", "Settings", "Version"]), rows: rows.collect() },
             Block::Text("Compare results only when settings and version are the same.".into()),
         ]
     };
@@ -430,7 +606,7 @@ fn hardware(inv: &Inventory, attributes: bool) -> Vec<Section> {
                     ]
                 };
                 blocks.push(Block::Table {
-                    columns: vec!["Slot", "Size", "Type", "Speed set / rated", "Module", "Serial number"],
+                    columns: columns(&["Slot", "Size", "Type", "Speed set / rated", "Module", "Serial number"]),
                     rows: modules.iter().map(row).collect(),
                 });
             }
@@ -467,7 +643,7 @@ fn hardware(inv: &Inventory, attributes: bool) -> Vec<Section> {
                         ]
                     };
                     blocks.push(Block::Table {
-                        columns: vec!["Id", "SMART attribute", "Current", "Worst", "Threshold", "Raw"],
+                        columns: columns(&["Id", "SMART attribute", "Current", "Worst", "Threshold", "Raw"]),
                         rows: list.iter().map(row).collect(),
                     });
                 }
@@ -484,7 +660,7 @@ fn hardware(inv: &Inventory, attributes: bool) -> Vec<Section> {
             };
             blocks.push(Block::Heading("Volumes".into()));
             blocks.push(Block::Table {
-                columns: vec!["Volume", "Label", "File system", "Size", "Free"],
+                columns: columns(&["Volume", "Label", "File system", "Size", "Free"]),
                 rows: s.volumes.iter().map(row).collect(),
             });
             blocks
@@ -519,7 +695,7 @@ fn hardware(inv: &Inventory, attributes: bool) -> Vec<Section> {
                 ]
             };
             vec![Block::Table {
-                columns: vec!["Display", "Resolution", "Refresh rate", "Size", "Connection", "HDR"],
+                columns: columns(&["Display", "Resolution", "Refresh rate", "Size", "Connection", "HDR"]),
                 rows: all.iter().map(row).collect(),
             }]
         }),
@@ -534,7 +710,7 @@ fn hardware(inv: &Inventory, attributes: bool) -> Vec<Section> {
             vec![n.model.clone(), connected.into(), speed, text(&n.mac), addresses]
         };
         vec![Block::Table {
-            columns: vec!["Adapter", "Connected", "Speed", "MAC address", "IP addresses"],
+            columns: columns(&["Adapter", "Connected", "Speed", "MAC address", "IP addresses"]),
             rows: all.iter().map(row).collect(),
         }]
     }));
@@ -543,7 +719,7 @@ fn hardware(inv: &Inventory, attributes: bool) -> Vec<Section> {
             ("Edition", text(&o.edition)),
             ("Version", text(&o.version)),
             ("Build", text(&o.build)),
-            ("Installed on", show(&o.installed_at, |d| date(d))),
+            ("Installed on", show(&o.installed_at, |d| date(d, Language::En))),
         ])]
     }));
     out
@@ -586,7 +762,7 @@ mod tests {
     #[test]
     fn contains_what_the_specification_asks_for() {
         let doc = sample(fixtures::laptop());
-        let view = build(&doc, &ReportPreferences::default());
+        let view = build(doc.clone(), &ReportPreferences::default(), ReportDetail::Full, Language::En);
         let titles: Vec<_> = view.sections.iter().map(|s| s.title.as_str()).collect();
         for title in
             ["Summary", "Diagnostics", "Physical check", "Benchmarks", "Notes of the inspector", "Processor", "Storage"]
@@ -595,13 +771,17 @@ mod tests {
         }
         assert!(view.verdict.is_some() && !view.app_version.is_empty() && view.created.contains("20"));
         let without = ReportPreferences { include_benchmarks: false, ..Default::default() };
-        assert!(build(&doc, &without).sections.iter().all(|s| s.title != "Benchmarks"));
+        assert!(
+            build(doc, &without, ReportDetail::Full, Language::En).sections.iter().all(|s| s.title != "Benchmarks")
+        );
     }
 
     #[test]
     fn tables_are_rectangular_and_missing_values_are_named() {
         for inventory in [fixtures::laptop(), fixtures::desktop(), fixtures::minimal()] {
-            for section in build(&sample(inventory), &ReportPreferences::default()).sections {
+            for section in
+                build(sample(inventory), &ReportPreferences::default(), ReportDetail::Full, Language::En).sections
+            {
                 assert!(!section.blocks.is_empty(), "{}", section.title);
                 for block in section.blocks {
                     match block {

@@ -9,6 +9,8 @@ export interface Draft {
   notes: string;
   label: string;
   deal: Deal;
+  /** The open step of the guided check. */
+  step: number;
 }
 
 export const EMPTY_DRAFT: Draft = {
@@ -22,7 +24,9 @@ export const EMPTY_DRAFT: Draft = {
     reference_price: null,
     currency: "BDT",
     warranty_months: null,
+    claims: { processor: "", memory_gb: null, ssd_gb: null, graphics: "" },
   },
+  step: 0,
 };
 
 export const toInput = (draft: Draft): InspectionInput => ({
@@ -66,7 +70,9 @@ export async function loadDraft() {
   try {
     const saved = await api.getDraft();
     if (typeof saved === "object" && saved !== null) {
-      useDraft.setState({ draft: { ...EMPTY_DRAFT, ...(saved as Partial<Draft>) } });
+      const draft = saved as Partial<Draft>;
+      // A draft of an older version has no claims.
+      useDraft.setState({ draft: { ...EMPTY_DRAFT, ...draft, deal: { ...EMPTY_DRAFT.deal, ...draft.deal } } });
     }
   } catch (error) {
     notifyError(error);

@@ -34,6 +34,12 @@ model! {
     }
 }
 
+impl Status {
+    fn unknown() -> Self {
+        Self::Unknown
+    }
+}
+
 impl<T> Reading<T> {
     pub fn ok(value: T, source: &str) -> Self {
         Self::Available { value, source: source.into() }
@@ -394,6 +400,7 @@ kinds! {
     pub enum Usage { Office, Programming, WebDevelopment, AiMl, Gaming, VideoEditing, Education, Everyday }
     pub enum Verdict { NoConcernsFound, CheckConcerns, SeriousConcerns, NotEnoughInformation }
     pub enum Area { Storage, Battery, Stability, Physical, Suitability }
+    pub enum ClaimResult { Matches, Differs, Unknown }
     pub enum FitLevel { Recommended, Minimum, Below, Unknown }
     pub enum PriceLevel { NotAssessed, UnusuallyLow, Below, Near, Above }
     pub enum UpgradePart { Memory, Storage, Graphics, Processor, Battery }
@@ -492,6 +499,25 @@ model! {
         pub currency: String,
         /// `None` when not known; 0 when there is none.
         pub warranty_months: Option<u32>,
+        #[serde(default)]
+        pub claims: Claims,
+    }
+
+    /// What the seller says about the computer, as the user typed it.
+    #[derive(Default)]
+    #[serde(default)]
+    pub struct Claims {
+        pub processor: String,
+        pub memory_gb: Option<u32>,
+        pub ssd_gb: Option<u32>,
+        pub graphics: String,
+    }
+
+    pub struct ClaimCheck {
+        pub part: UpgradePart,
+        pub claimed: String,
+        pub found: String,
+        pub result: ClaimResult,
     }
 
     pub struct Assessment {
@@ -504,7 +530,13 @@ model! {
         pub coverage_percent: u32,
         pub areas: Vec<AreaScore>,
         pub fit: Vec<FitItem>,
+        /// Only what the user entered as told by the seller.
+        #[serde(default)]
+        pub claims: Vec<ClaimCheck>,
         pub risks: Vec<Risk>,
+        /// For the seller, based on the findings and on how the computer is sold.
+        #[serde(default)]
+        pub questions: Vec<String>,
         pub missing: Vec<String>,
         pub price: PriceAssessment,
         pub performance: Vec<String>,
@@ -521,6 +553,12 @@ model! {
         pub score: Option<u32>,
         pub deductions: Vec<Deduction>,
         pub basis: String,
+        /// The worst finding in this area; reports of version 0.1.0 do not have it.
+        #[serde(default = "Status::unknown")]
+        pub status: Status,
+        /// The result in one sentence without technical terms.
+        #[serde(default)]
+        pub plain: String,
     }
 
     pub struct Deduction {
@@ -540,6 +578,11 @@ model! {
         pub status: Status,
         pub title: String,
         pub text: String,
+        /// What it means in daily use, and what to do. Empty in reports of version 0.1.0.
+        #[serde(default)]
+        pub meaning: String,
+        #[serde(default)]
+        pub action: String,
     }
 
     pub struct PriceAssessment {

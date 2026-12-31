@@ -12,11 +12,11 @@
 )
 
 #set document(title: data.title, author: ())
-#set text(font: ("Noto Sans", "Noto Sans Bengali"), size: 9pt, fill: ink, lang: "en")
+#set text(font: ("Noto Sans", "Noto Sans Bengali"), size: 9pt, fill: ink, lang: data.language)
 #set par(leading: 0.6em, spacing: 0.7em)
 #set page(
   paper: "a4",
-  margin: (x: 18mm, top: 20mm, bottom: 20mm),
+  margin: if data.compact { (x: 18mm, top: 12mm, bottom: 14mm) } else { (x: 18mm, top: 20mm, bottom: 20mm) },
   header: context if counter(page).get().first() > 1 {
     set text(size: 8pt, fill: muted)
     grid(columns: (1fr, auto), data.title, data.created)
@@ -25,14 +25,14 @@
     set text(size: 8pt, fill: muted)
     grid(
       columns: (1fr, auto),
-      "Made offline with PC Inspect " + data.app_version,
-      [Page #counter(page).display() of #counter(page).final().first()],
+      data.labels.made_with + " " + data.app_version,
+      [#data.labels.page #counter(page).display() / #counter(page).final().first()],
     )
   },
 )
 
-#show heading.where(level: 1): it => block(above: 0pt, below: 8pt, text(size: 21pt, weight: "semibold", it.body))
-#show heading.where(level: 2): it => block(above: 18pt, below: 8pt, sticky: true, text(size: 12.5pt, weight: "semibold", fill: accent, it.body))
+#show heading.where(level: 1): it => block(above: 0pt, below: 8pt, text(size: if data.compact { 16pt } else { 21pt }, weight: "semibold", it.body))
+#show heading.where(level: 2): it => block(above: if data.compact { 11pt } else { 18pt }, below: if data.compact { 5pt } else { 8pt }, sticky: true, text(size: 12.5pt, weight: "semibold", fill: accent, it.body))
 #show heading.where(level: 3): it => block(above: 12pt, below: 6pt, sticky: true, text(size: 10pt, weight: "semibold", it.body))
 
 #let tag(tone, body) = box(
@@ -56,9 +56,12 @@
   )))
 )
 
+// Bengali letters take several bytes, so characters are counted and not bytes.
+#let letters(text) = text.clusters().len()
+
 // A column is as wide as its longest text demands, within limits.
 #let widths(content) = range(content.columns.len()).map(i => {
-  let longest = calc.max(content.columns.at(i).len(), ..content.rows.map(r => calc.min(r.at(i).len(), 46)))
+  let longest = calc.max(letters(content.columns.at(i)), ..content.rows.map(r => calc.min(letters(r.at(i)), 46)))
   calc.max(longest, 6) * 1fr
 })
 
@@ -80,7 +83,7 @@
   }
   if block-data.kind == "findings" {
     for f in content {
-      block(breakable: false, width: 100%, stroke: (bottom: 0.5pt + line-color), inset: (y: 5pt), spacing: 0pt, grid(
+      block(breakable: false, width: 100%, stroke: (bottom: 0.5pt + line-color), inset: (y: if data.compact { 3.5pt } else { 5pt }), spacing: 0pt, grid(
         columns: (62pt, 1fr),
         column-gutter: 8pt,
         tag(f.tone, f.status),
@@ -91,18 +94,18 @@
         },
       ))
     }
+    v(6pt, weak: true)
   }
 }
 
 #block(width: 100%, below: 16pt, stroke: (bottom: 2pt + accent), inset: (bottom: 10pt), {
-  text(fill: accent, weight: "semibold", "PC inspection report")
+  text(fill: accent, weight: "semibold", data.labels.report)
   v(9pt, weak: true)
   heading(level: 1, data.title)
   set text(fill: muted)
   if data.device != data.title { data.device; linebreak() }
   data.created
-  let by = (data.inspector, data.business).filter(s => s != "")
-  if by.len() > 0 { linebreak(); "Inspected by " + by.join(", ") }
+  if data.by != "" { linebreak(); data.by }
 })
 
 #if data.verdict != none {
@@ -117,7 +120,7 @@
         linebreak()
         verdict.headline
       },
-      ..(("Score", verdict.score), ("Judged", verdict.judged)).map(((label, value)) => align(right, {
+      ..((data.labels.score, verdict.score), (data.labels.judged, verdict.judged)).map(((label, value)) => align(right, {
         text(size: 8pt, fill: muted, label)
         linebreak()
         text(size: 13pt, weight: "semibold", value)
@@ -133,5 +136,5 @@
   for item in section.blocks { render(item) }
 }
 
-#v(14pt)
+#v(if data.compact { 6pt } else { 14pt })
 #text(size: 8pt, fill: muted, data.privacy)

@@ -2,19 +2,29 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { useEffect, useState } from "react";
 import { api } from "@/ipc/client";
 import { toInput, useDraft } from "./draft";
+import { useLanguage } from "./i18n";
 import { useSettings } from "./settings";
 
-const INVENTORY = ["inventory"];
+/** The core writes findings and reasons in the language of the interface, so each language has its own entry. */
+const useCoreLanguage = () => useLanguage((s) => s.language);
 
 /** Static hardware data: collected once per launch, refreshed only on request. */
 export function useInventory() {
-  return useQuery({ queryKey: INVENTORY, queryFn: () => api.inventory(false), staleTime: Infinity });
+  const language = useCoreLanguage();
+  return useQuery({
+    queryKey: ["inventory", language],
+    queryFn: () => api.inventory(false, language),
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  });
 }
 
 export function useRescan() {
   const client = useQueryClient();
+  const language = useCoreLanguage();
   return async () => {
-    client.setQueryData(INVENTORY, await api.inventory(true));
+    client.setQueryData(["inventory", language], await api.inventory(true, language));
+    client.removeQueries({ queryKey: ["inventory"], type: "inactive" });
     await client.invalidateQueries({ queryKey: ["evaluation"] });
   };
 }
@@ -35,12 +45,19 @@ export function useLive(enabled = true) {
 }
 
 export function useDiagnostics() {
-  return useQuery({ queryKey: ["evaluation", "diagnostics"], queryFn: api.runDiagnostics, staleTime: Infinity });
+  const language = useCoreLanguage();
+  return useQuery({
+    queryKey: ["evaluation", "diagnostics", language],
+    queryFn: () => api.runDiagnostics(language),
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  });
 }
 
 /** This computer with everything entered so far, including the assessment. Follows changes of the draft. */
 export function useCurrentDocument() {
   const { draft, loaded } = useDraft();
+  const language = useCoreLanguage();
   const [input, setInput] = useState(() => toInput(draft));
   // Waits for a pause in typing.
   useEffect(() => {
@@ -48,8 +65,8 @@ export function useCurrentDocument() {
     return () => clearTimeout(timer);
   }, [draft]);
   return useQuery({
-    queryKey: ["evaluation", "document", input],
-    queryFn: () => api.currentDocument(input),
+    queryKey: ["evaluation", "document", language, input],
+    queryFn: () => api.currentDocument(input, language),
     enabled: loaded,
     staleTime: Infinity,
     gcTime: 60_000,

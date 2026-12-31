@@ -23,6 +23,11 @@ fn platforms() -> Vec<Platform> {
     serde_json::from_str(include_str!("../data/platforms.json")).unwrap_or_default()
 }
 
+#[cfg(test)]
+pub(crate) fn platform_texts() -> Vec<String> {
+    platforms().into_iter().flat_map(|p| [p.processors, p.limits]).collect()
+}
+
 pub fn advise(inventory: &Inventory) -> Vec<UpgradeAdvice> {
     let form = inventory.system.get().and_then(|s| s.form_factor.val());
     let mut out =
