@@ -1,14 +1,16 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Database, Info, Lock, Palette } from "lucide-react";
 import { useState } from "react";
-import { ErrorState, Loading, PageTitle, Panel, SpecList } from "@/components/common";
+import { ErrorState, Loading, PageTitle, Panel, SpecList, Value } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, SwitchRow, Tabs } from "@/components/ui/controls";
 import { Confirm } from "@/components/ui/dialog";
 import { api } from "@/ipc/client";
 import type { Settings } from "@/ipc/model";
 import { pickFile, pickTarget, stamp } from "@/lib/files";
+import { celsius } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { useLive } from "@/lib/inventory";
 import licences from "@/lib/licences.json";
 import { notify, notifyError } from "@/lib/notifications";
 import { useSettings } from "@/lib/settings";
@@ -100,7 +102,65 @@ function General({ settings, update }: { settings: Settings; update: Update }) {
           </Field>
         </div>
       </Panel>
+      <CpuTemperature settings={settings} update={update} />
     </>
+  );
+}
+
+/** Off by default. Switching it on needs a confirmation, because it involves a driver of another project. */
+function CpuTemperature({ settings, update }: { settings: Settings; update: Update }) {
+  const t = useT();
+  const [asking, setAsking] = useState(false);
+  const [elevating, setElevating] = useState(false);
+  return (
+    <Panel title={t("Processor temperature")}>
+      <SwitchRow
+        label={t("Read it through the PawnIO driver")}
+        hint={t("Windows does not show the processor temperature itself. PC Inspect never installs a driver.")}
+        checked={settings.cpu_temperature}
+        onChange={(on) => (on ? setAsking(true) : update({ cpu_temperature: false }))}
+      />
+      {settings.cpu_temperature && <CpuTemperatureState onElevate={() => setElevating(true)} />}
+      <Confirm
+        open={asking}
+        onClose={() => setAsking(false)}
+        onConfirm={() => update({ cpu_temperature: true })}
+        title={t("Read the processor temperature?")}
+        description={t(
+          "This needs PawnIO, a free, signed driver of another project that works deep inside Windows. You install it yourself from pawnio.eu and can remove it in Windows Settings. Do not install it on a computer that is not yours without the owner's permission. Some games with anti-cheat may refuse to start while it is installed.",
+        )}
+        action={t("Turn on")}
+      />
+      <Confirm
+        open={elevating}
+        onClose={() => setElevating(false)}
+        onConfirm={() => void api.restartElevated().catch(notifyError)}
+        title={t("Restart as administrator?")}
+        description={t(
+          "PC Inspect closes and opens again with more rights, used to read the processor temperature and SATA drive health. Windows asks you to confirm.",
+        )}
+        action={t("Restart as administrator")}
+      />
+    </Panel>
+  );
+}
+
+function CpuTemperatureState({ onElevate }: { onElevate: () => void }) {
+  const t = useT();
+  const { data, error } = useLive();
+  if (error) return <ErrorState error={error} />;
+  if (!data) return <Loading text={t("Reading the sensor")} />;
+  const reading = data.cpu_temperature_c;
+  return (
+    <div className="mt-2 border-t pt-3">
+      <SpecList rows={[[t("Temperature now"), <Value key="t" reading={reading} format={celsius} />]]} />
+      {reading.state !== "available" && <p className="mt-2 text-[13px] text-muted">{reading.reason}</p>}
+      {reading.state === "needs_admin" && (
+        <Button className="mt-3" onClick={onElevate}>
+          {t("Restart as administrator")}
+        </Button>
+      )}
+    </div>
   );
 }
 

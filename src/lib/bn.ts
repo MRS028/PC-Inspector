@@ -19,8 +19,8 @@ export const bn = {
   "No match. Try a part name or a page.": "কিছু পাওয়া যায়নি। পার্টস বা পেজের নাম লিখে দেখুন।",
   Administrator: "অ্যাডমিনিস্ট্রেটর",
   "Standard access": "সাধারণ অ্যাক্সেস",
-  "Running without administrator rights. SATA drive health needs them; everything else works.":
-    "অ্যাডমিনিস্ট্রেটর অনুমতি ছাড়া চলছে। শুধু SATA ড্রাইভের হেলথ দেখতে এটি লাগে, বাকি সব কাজ করবে।",
+  "Running without administrator rights. SATA drive health and the optional processor temperature need them; everything else works.":
+    "অ্যাডমিনিস্ট্রেটর অনুমতি ছাড়া চলছে। শুধু SATA ড্রাইভের হেলথ ও ঐচ্ছিক প্রসেসরের তাপমাত্রা দেখতে এটি লাগে, বাকি সব কাজ করবে।",
   Notifications: "নোটিফিকেশন",
   "Nothing to report.": "নতুন কিছু নেই।",
   Clear: "মুছুন",
@@ -538,4 +538,16 @@ export const bn = {
   "Include in the file": "ফাইলে যা থাকবে",
   "These details can identify the computer or its owner. They are left out unless you switch them on.":
     "এসব তথ্য থেকে কম্পিউটার বা মালিককে চেনা যেতে পারে। আপনি চালু না করলে বাদ থাকে।",
+  "Processor temperature": "প্রসেসরের তাপমাত্রা",
+  "Read it through the PawnIO driver": "PawnIO ড্রাইভার দিয়ে পড়ুন",
+  "Windows does not show the processor temperature itself. PC Inspect never installs a driver.":
+    "Windows নিজে প্রসেসরের তাপমাত্রা দেখায় না। PC Inspect কখনো নিজে ড্রাইভার ইনস্টল করে না।",
+  "Read the processor temperature?": "প্রসেসরের তাপমাত্রা পড়বেন?",
+  "This needs PawnIO, a free, signed driver of another project that works deep inside Windows. You install it yourself from pawnio.eu and can remove it in Windows Settings. Do not install it on a computer that is not yours without the owner's permission. Some games with anti-cheat may refuse to start while it is installed.":
+    "এর জন্য PawnIO লাগবে। এটি অন্য একটি প্রজেক্টের বিনামূল্যের signed ড্রাইভার, যা Windows-এর গভীরে কাজ করে। আপনি নিজে pawnio.eu থেকে এটি ইনস্টল করবেন, আর Windows Settings থেকে মুছতে পারবেন। কম্পিউটারটি আপনার না হলে মালিকের অনুমতি ছাড়া ইনস্টল করবেন না। এটি ইনস্টল থাকলে anti-cheat আছে এমন কিছু গেম চালু নাও হতে পারে।",
+  "Turn on": "চালু করুন",
+  "PC Inspect closes and opens again with more rights, used to read the processor temperature and SATA drive health. Windows asks you to confirm.":
+    "PC Inspect বন্ধ হয়ে বেশি অনুমতি নিয়ে আবার চালু হবে। এই অনুমতি শুধু প্রসেসরের তাপমাত্রা ও SATA ড্রাইভের অবস্থা পড়তে লাগে। Windows আপনার সম্মতি চাইবে।",
+  "Reading the sensor": "সেন্সর পড়া হচ্ছে",
+  "Temperature now": "এখনকার তাপমাত্রা",
 } as const;

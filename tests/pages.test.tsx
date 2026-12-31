@@ -12,6 +12,7 @@ const settings: Settings = {
   language: "en",
   live_monitoring: false,
   refresh_ms: 2000,
+  cpu_temperature: false,
   show_identifiers: false,
   privacy: { include_serials: false, include_mac: false, include_ip: false, include_hostname: false },
   report: { business_name: "", inspector_name: "", include_benchmarks: true, include_smart_attributes: true },
@@ -192,5 +193,27 @@ describe("settings", () => {
   it("switches the language of the whole interface", async () => {
     start("/buying", inventory("laptop"), inspection(), { get_settings: { ...settings, language: "bn" } });
     expect(await screen.findByRole("heading", { level: 1, name: "কেনার সহায়ক" })).toBeTruthy();
+  });
+  it("reads the processor temperature only after a confirmation", async () => {
+    start("/settings", inventory("laptop"), inspection());
+    const row = await screen.findByRole("switch", { name: /PawnIO/ });
+    expect(row.getAttribute("aria-checked")).toBe("false");
+    await userEvent.click(row);
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(calls).not.toHaveBeenCalledWith("save_settings", expect.anything());
+    await userEvent.click(row);
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Turn on" }));
+    expect(calls).toHaveBeenCalledWith("save_settings", { settings: { ...settings, cpu_temperature: true } });
+  });
+  it("says why there is no processor temperature and offers the needed rights", async () => {
+    const reading = { state: "needs_admin", reason: "Only for administrators." };
+    start("/settings", inventory("laptop"), inspection(), {
+      get_settings: { ...settings, cpu_temperature: true },
+      live_sample: { ...live, cpu_temperature_c: reading },
+    });
+    expect(await screen.findByText("Only for administrators.")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Restart as administrator" }));
+    expect(calls).not.toHaveBeenCalledWith("restart_elevated", expect.anything());
   });
 });

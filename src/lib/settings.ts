@@ -17,7 +17,13 @@ export function useSettings() {
       client.setQueryData(KEY, next);
       return { previous };
     },
-    onSuccess: (saved) => client.setQueryData(KEY, saved),
+    onSuccess: async (saved, _next, context) => {
+      client.setQueryData(KEY, saved);
+      if (saved.cpu_temperature !== context.previous?.cpu_temperature) {
+        await client.invalidateQueries({ queryKey: ["live"] });
+        await client.invalidateQueries({ queryKey: ["evaluation"] });
+      }
+    },
     onError: (error, _next, context) => {
       client.setQueryData(KEY, context?.previous);
       notifyError(error);

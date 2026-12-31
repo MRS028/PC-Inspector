@@ -113,7 +113,11 @@ function AccessIndicator() {
   return data.elevated ? (
     <Tag icon={<ShieldCheck />} text={t("Administrator")} className="bg-accent-soft text-accent" />
   ) : (
-    <Tooltip text={t("Running without administrator rights. SATA drive health needs them; everything else works.")}>
+    <Tooltip
+      text={t(
+        "Running without administrator rights. SATA drive health and the optional processor temperature need them; everything else works.",
+      )}
+    >
       <span tabIndex={0}>
         <Tag icon={<ShieldOff />} text={t("Standard access")} />
       </span>
