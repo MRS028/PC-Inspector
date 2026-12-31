@@ -15,6 +15,9 @@ Core engine                       src-tauri/core (crate `inspect-core`, no Tauri
    |- parse         SMBIOS, EDID, NVMe, ATA SMART, CPU name parsers: pure functions
    |- diagnostics   rules over collected facts: pure
    |- assessment    buying assistant, scoring: pure
+   |- claims        what the seller said against the hardware: pure
+   |- explain       meaning, advice and question for each finding: pure
+   |- locale        Bengali texts of the core, from data/bn.json
    |- upgrade       upgrade advisor: pure
    |- compare       side-by-side comparison: pure
    |- benchmark     portable workloads
@@ -88,6 +91,15 @@ coverage: how much of the total weight could be evaluated at all.
 Static inventory is collected once per launch on worker threads, cached and refreshed on demand. One failing collector
 does not affect the others. Live values are sampled only while a screen that shows them is visible, at the configured
 interval, by cheap counters only.
+
+### ADR-10 English in storage, translation on display
+Status: accepted after 0.1.0.
+
+The core writes every text in English, and saved inspections and JSON reports stay in English. `locale` translates the
+finished sentence when it is shown or typeset, by matching it against the templates in `data/bn.json`. Rules stay free
+of language code, old reports appear in the chosen language, and a report from one computer can be read on another.
+Cost: a changed English sentence loses its translation. A test reads the source and fails when a text has none; at run
+time a text without a translation appears in English.
 
 ## Errors and logging
 Core errors are a `thiserror` enum; the IPC layer maps them to `{ code, message }`. Logs are local rolling files with

@@ -169,7 +169,9 @@ describe("easy check", () => {
   });
   it("moves on by itself after an answer, and a skipped part stays unchecked", async () => {
     start("/guide", inventory("laptop"), inspection(), at(2));
-    const [first, second, third] = PHYSICAL_ITEMS.flatMap((g) => g.items);
+    const [first, second, third] = ["keyboard", "dead_pixels", "charging_port"].map((id) =>
+      PHYSICAL_ITEMS.flatMap((g) => g.items).find((i) => i.id === id),
+    );
     await screen.findByRole("heading", { level: 3, name: first?.title });
     await userEvent.click(screen.getByRole("button", { name: "Good" }));
     await screen.findByRole("heading", { level: 3, name: second?.title });

@@ -127,23 +127,26 @@ export function QuestionList({ questions }: { questions: string[] }) {
   );
 }
 
-export function VerdictCard({ assessment: a, large }: { assessment: Assessment; large?: boolean }) {
+/** `simple` leaves out the score, which says little without the page that explains it. */
+export function VerdictCard({ assessment: a, simple }: { assessment: Assessment; simple?: boolean }) {
   const t = useT();
   const verdict = VERDICTS[a.verdict];
   return (
     <section className={cn("rounded-lg border bg-panel p-5", verdict.className)}>
       <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
         <div className="min-w-0 flex-1 basis-80">
-          <h2 className={cn("font-semibold tracking-tight", large ? "text-[26px] leading-tight" : "text-xl")}>
+          <h2 className={cn("font-semibold tracking-tight", simple ? "text-[26px] leading-tight" : "text-xl")}>
             {t(verdict.text)}
           </h2>
           <p className="mt-1 max-w-[60ch] text-base">{a.headline}</p>
         </div>
         <dl className="flex gap-8 text-right">
-          <div>
-            <dt className="text-[13px]">{t("Score")}</dt>
-            <dd className="text-2xl font-semibold tabular-nums">{a.score ?? "–"}</dd>
-          </div>
+          {!simple && (
+            <div>
+              <dt className="text-[13px]">{t("Score")}</dt>
+              <dd className="text-2xl font-semibold tabular-nums">{a.score ?? "–"}</dd>
+            </div>
+          )}
           <div>
             <dt className="text-[13px]">{t("Judged")}</dt>
             <dd className="text-2xl font-semibold tabular-nums">{a.coverage_percent}%</dd>

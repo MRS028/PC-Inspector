@@ -1,6 +1,6 @@
 # Assessment methodology
 
-Methodology version **1**. The rules live in `src-tauri/core/src/assessment.rs`; the number changes when they change.
+Methodology version **2**. The rules live in `src-tauri/core/src/assessment.rs`; the number changes when they change.
 There is no learned model and no hidden weight: the Buying assistant shows every deduction.
 
 ## Score
@@ -58,6 +58,24 @@ about the same, and 40% or more below is unusual and a reason to ask questions.
 ## Sold as new
 
 More than 50 power-on hours of a drive or more than 20 battery cycles contradict "new" and are listed as a finding.
+
+## What the seller said
+
+The user can enter the processor, memory, SSD size and graphics card that the seller named. `claims.rs` compares them
+with the hardware and answers "matches", "different" or "not known":
+
+- Names are compared by brand, series, generation and model number, so "i5 11th gen" matches an i5-1135G7. Only a
+  contradiction counts as different; a name that cannot be interpreted is "not known".
+- An SSD may show up to 10% less than advertised, because makers and programs count sizes differently.
+
+A difference is listed as a warning and therefore prevents the verdict "No concerns found". It does not change the
+score, which describes the condition of the computer and not the honesty of an offer.
+
+## Plain words
+
+Every finding has a fixed meaning, an advice and, where useful, a question for the seller (`explain.rs`). Each area
+also gets one sentence and the worst status of its findings. An area without evidence is shown as "Not known", never
+as good.
 
 ## Compatibility data
 

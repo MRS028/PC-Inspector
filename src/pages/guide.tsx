@@ -219,7 +219,20 @@ function AutomaticStep() {
   );
 }
 
-const ITEMS = PHYSICAL_ITEMS.flatMap((g) => g.items);
+/** Parts that are expensive to repair or used all day come first, because many people stop early. */
+const FIRST = [
+  "keyboard",
+  "dead_pixels",
+  "charging_port",
+  "usb_ports",
+  "hinges",
+  "touchpad",
+  "body",
+  "speakers",
+  "wifi",
+];
+const rank = (id: string) => (FIRST.includes(id) ? FIRST.indexOf(id) : FIRST.length);
+const ITEMS = PHYSICAL_ITEMS.flatMap((g) => g.items).sort((a, b) => rank(a.id) - rank(b.id));
 
 function TryStep({ onFinished }: { onFinished: () => void }) {
   const t = useT();
@@ -306,7 +319,7 @@ function ResultStep() {
     <WithAssessment>
       {(a) => (
         <div className="space-y-5">
-          <VerdictCard assessment={a} large />
+          <VerdictCard assessment={a} simple />
           <SaveOnePage />
           <Panel title={t("At a glance")}>
             <AreaList areas={a.areas} />
