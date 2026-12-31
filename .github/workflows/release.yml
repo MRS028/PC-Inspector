@@ -43,7 +43,16 @@ jobs:
           } | Set-Content SHA256SUMS.txt -Encoding ascii
           Move-Item SHA256SUMS.txt release
           Get-Content release/SHA256SUMS.txt
-      - name: Create draft release
-        run: gh release create "$env:GITHUB_REF_NAME" (Get-ChildItem release -File).FullName --draft --verify-tag --title "PC Inspect $env:GITHUB_REF_NAME" --notes-file release-notes.md
+      - name: Create a draft release, or fill the one that was made on the website together with the tag
+        run: |
+          $files = (Get-ChildItem release -File).FullName
+          gh release view "$env:GITHUB_REF_NAME" | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "$env:GITHUB_REF_NAME" $files
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            gh release edit "$env:GITHUB_REF_NAME" --notes-file release-notes.md
+          } else {
+            gh release create "$env:GITHUB_REF_NAME" $files --draft --verify-tag --title "PC Inspect $env:GITHUB_REF_NAME" --notes-file release-notes.md
+          }
         env:
           GH_TOKEN: ${{ github.token }}
