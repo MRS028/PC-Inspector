@@ -76,7 +76,9 @@ function General({ settings, update }: { settings: Settings; update: Update }) {
           </Field>
         </div>
         <p className="mt-3 text-[13px] text-muted">
-          {t("Technical details, diagnostic findings and reports are in English.")}
+          {t(
+            "Names of parts, benchmark results and error messages stay in English. You choose the language of a report when you export it.",
+          )}
         </p>
       </Panel>
       <Panel title={t("Hardware monitoring")}>

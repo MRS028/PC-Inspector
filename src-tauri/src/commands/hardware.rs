@@ -1,16 +1,17 @@
 use crate::state::{AppState, blocking};
 use inspect_core::Result;
-use inspect_core::diagnostics;
 use inspect_core::hardware::actions;
 use inspect_core::model::{DiagnosticResult, Inventory, LiveSample};
+use inspect_core::settings::Language;
+use inspect_core::{diagnostics, locale};
 use std::path::PathBuf;
 use tauri::{AppHandle, State};
 
-/// Collected once per launch; `refresh` forces a new collection.
+/// Collected once per launch; `refresh` forces a new collection. The reasons for missing values are in `language`.
 #[tauri::command]
-pub async fn get_inventory(state: State<'_, AppState>, refresh: bool) -> Result<Inventory> {
+pub async fn get_inventory(state: State<'_, AppState>, refresh: bool, language: Language) -> Result<Inventory> {
     let state = state.inner().clone();
-    blocking(move || Ok(state.inventory(refresh))).await
+    blocking(move || Ok(locale::inventory(language, state.inventory(refresh)))).await
 }
 
 #[tauri::command]
@@ -21,9 +22,13 @@ pub async fn live_sample(state: State<'_, AppState>) -> Result<LiveSample> {
 
 /// Diagnostics for the cached inventory and a fresh live sample.
 #[tauri::command]
-pub async fn run_diagnostics(state: State<'_, AppState>) -> Result<Vec<DiagnosticResult>> {
+pub async fn run_diagnostics(state: State<'_, AppState>, language: Language) -> Result<Vec<DiagnosticResult>> {
     let state = state.inner().clone();
-    blocking(move || Ok(diagnostics::evaluate(&state.inventory(false), Some(&state.warm_sample())))).await
+    blocking(move || {
+        let results = diagnostics::evaluate(&state.inventory(false), Some(&state.warm_sample()));
+        Ok(locale::diagnostics(language, results))
+    })
+    .await
 }
 
 #[tauri::command]

@@ -1,8 +1,8 @@
 use crate::state::{AppState, blocking};
 use inspect_core::model::{InspectionDocument, InspectionInput, InspectionSummary, UpgradeAdvice};
-use inspect_core::report::{self, ReportFormat};
-use inspect_core::settings::PrivacyOptions;
-use inspect_core::{CoreError, Result, upgrade};
+use inspect_core::report::{self, ReportDetail, ReportFormat};
+use inspect_core::settings::{Language, PrivacyOptions};
+use inspect_core::{CoreError, Result, locale, upgrade};
 use std::path::PathBuf;
 use tauri::State;
 
@@ -24,11 +24,15 @@ pub async fn delete_inspection(state: State<'_, AppState>, id: String) -> Result
     blocking(move || state.db().delete_inspection(&id)).await
 }
 
-/// This computer as a document, without saving it. Contains the assessment.
+/// This computer as a document for the screen, without saving it. Contains the assessment.
 #[tauri::command]
-pub async fn current_document(state: State<'_, AppState>, input: InspectionInput) -> Result<InspectionDocument> {
+pub async fn current_document(
+    state: State<'_, AppState>,
+    input: InspectionInput,
+    language: Language,
+) -> Result<InspectionDocument> {
     let state = state.inner().clone();
-    blocking(move || state.document(input)).await
+    blocking(move || Ok(locale::document(language, state.document(input)?))).await
 }
 
 #[tauri::command]
@@ -43,9 +47,9 @@ pub async fn save_inspection(state: State<'_, AppState>, input: InspectionInput)
 }
 
 #[tauri::command]
-pub async fn upgrade_advice(state: State<'_, AppState>) -> Result<Vec<UpgradeAdvice>> {
+pub async fn upgrade_advice(state: State<'_, AppState>, language: Language) -> Result<Vec<UpgradeAdvice>> {
     let state = state.inner().clone();
-    blocking(move || Ok(upgrade::advise(&state.inventory(false)))).await
+    blocking(move || Ok(locale::upgrades(language, upgrade::advise(&state.inventory(false))))).await
 }
 
 /// Writes a report. `privacy` is what the user confirmed for this file.
@@ -54,6 +58,8 @@ pub async fn export_report(
     state: State<'_, AppState>,
     id: String,
     format: ReportFormat,
+    detail: ReportDetail,
+    language: Language,
     privacy: PrivacyOptions,
     path: PathBuf,
 ) -> Result<()> {
@@ -63,7 +69,7 @@ pub async fn export_report(
             let db = state.db();
             (db.inspection(&id)?, db.settings()?)
         };
-        std::fs::write(path, report::export(document, format, &privacy, &settings.report)?)?;
+        std::fs::write(path, report::export(document, format, &privacy, &settings.report, detail, language)?)?;
         Ok(())
     })
     .await
@@ -71,14 +77,15 @@ pub async fn export_report(
 
 /// The report as HTML for viewing inside the program, with the default privacy options.
 #[tauri::command]
-pub async fn preview_report(state: State<'_, AppState>, id: String) -> Result<String> {
+pub async fn preview_report(state: State<'_, AppState>, id: String, language: Language) -> Result<String> {
     let state = state.inner().clone();
     blocking(move || {
         let (document, settings) = {
             let db = state.db();
             (db.inspection(&id)?, db.settings()?)
         };
-        let html = report::export(document, ReportFormat::Html, &settings.privacy, &settings.report)?;
+        let (privacy, preferences) = (&settings.privacy, &settings.report);
+        let html = report::export(document, ReportFormat::Html, privacy, preferences, ReportDetail::Full, language)?;
         String::from_utf8(html).map_err(|_| CoreError::Internal("The report is not valid text.".into()))
     })
     .await

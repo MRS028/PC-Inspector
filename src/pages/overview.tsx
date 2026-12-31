@@ -6,6 +6,7 @@ import { LiveChart } from "@/components/live-chart";
 import { CoverageBar, Meter } from "@/components/meter";
 import { Button } from "@/components/ui/button";
 import type { BatteryInfo, Inventory, LiveSample, Reading, StorageInfo } from "@/ipc/model";
+import { useDraft } from "@/lib/draft";
 import { bytes, celsius, decimalBytes, duration, megahertz, percent } from "@/lib/format";
 import { useHistory, useRecordHistory } from "@/lib/history";
 import { useT, type Text } from "@/lib/i18n";
@@ -23,6 +24,7 @@ export function OverviewPage() {
   return (
     <div className="space-y-5">
       <Identity inventory={inventory.data} live={live.data} />
+      <GuideInvitation />
       <Components inventory={inventory.data} />
       <Attention />
       {live.error ? <ErrorState error={live.error} /> : <LivePanels sample={live.data} />}
@@ -31,6 +33,22 @@ export function OverviewPage() {
         <BatteryPanel batteries={inventory.data.batteries} />
       </div>
     </div>
+  );
+}
+
+function GuideInvitation() {
+  const t = useT();
+  const step = useDraft((s) => s.draft.step);
+  return (
+    <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-accent/30 bg-accent-soft px-5 py-4">
+      <div>
+        <h2 className="text-base font-semibold">{t("Thinking of buying this computer?")}</h2>
+        <p className="text-muted">{t("Four short steps to see whether this computer is worth its price.")}</p>
+      </div>
+      <Button asChild variant="primary" className="h-11 px-5 text-base">
+        <Link to="/guide">{t(step > 0 ? "Continue the easy check" : "Start the easy check")}</Link>
+      </Button>
+    </section>
   );
 }
 

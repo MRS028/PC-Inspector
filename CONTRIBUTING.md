@@ -38,7 +38,7 @@ Thank you for helping. Bug reports from unusual hardware are especially useful.
 | Change the score | `core/src/assessment.rs`, raise `METHODOLOGY_VERSION`, and [docs/ASSESSMENT_METHODOLOGY.md](docs/ASSESSMENT_METHODOLOGY.md) |
 | Change a benchmark | `core/src/benchmark/`, raise `SUITE_VERSION`, and [docs/BENCHMARK_METHODOLOGY.md](docs/BENCHMARK_METHODOLOGY.md) |
 | Add a processor socket | `core/data/platforms.json` with a manufacturer page and the date you checked it |
-| Add text to the interface | the English text is the key; add the Bengali text in `src/lib/bn.ts` |
+| Add text to the interface | the English text is the key; add the Bengali text in `src/lib/bn.ts`. Texts of the core: `src-tauri/core/data/bn.json` |
 
 `core/` means `src-tauri/core/`.
 

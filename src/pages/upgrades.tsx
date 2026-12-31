@@ -3,7 +3,7 @@ import { BatteryCharging, CircuitBoard, Cpu, HardDrive, MemoryStick, Monitor } f
 import { ErrorState, Loading, PageTitle, Tag } from "@/components/common";
 import { api } from "@/ipc/client";
 import type { Outlook, UpgradeAdvice, UpgradePart } from "@/ipc/model";
-import { useT, type Text } from "@/lib/i18n";
+import { useLanguage, useT, type Text } from "@/lib/i18n";
 
 const PARTS: Record<UpgradePart, { title: Text; icon: typeof CircuitBoard }> = {
   memory: { title: "Memory", icon: MemoryStick },
@@ -21,9 +21,10 @@ const OUTLOOK: Record<Outlook, { text: Text; className: string }> = {
 
 export function UpgradesPage() {
   const t = useT();
+  const language = useLanguage((s) => s.language);
   const { data, error, refetch } = useQuery({
-    queryKey: ["evaluation", "upgrades"],
-    queryFn: api.upgradeAdvice,
+    queryKey: ["evaluation", "upgrades", language],
+    queryFn: () => api.upgradeAdvice(language),
     staleTime: Infinity,
   });
   return (

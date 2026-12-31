@@ -3,14 +3,14 @@ import { Download, Eye, FileInput, Save, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { EmptyState, ErrorState, Loading, PageTitle, Panel, Tag } from "@/components/common";
 import { Button } from "@/components/ui/button";
-import { Field, Input, SwitchRow } from "@/components/ui/controls";
+import { Field, Input, Select, SwitchRow } from "@/components/ui/controls";
 import { Confirm, Dialog } from "@/components/ui/dialog";
 import { api } from "@/ipc/client";
-import type { InspectionSummary, PrivacyOptions, ReportFormat } from "@/ipc/model";
+import type { InspectionSummary, Language, PrivacyOptions, ReportDetail, ReportFormat } from "@/ipc/model";
 import { toInput, useDraft } from "@/lib/draft";
 import { fileName, pickFile, pickTarget } from "@/lib/files";
 import { bytes, dateTime } from "@/lib/format";
-import { useT, type Text } from "@/lib/i18n";
+import { useLanguage, useT, type Text } from "@/lib/i18n";
 import { useCurrentDocument, useSavedInspections } from "@/lib/inventory";
 import { notify, notifyError } from "@/lib/notifications";
 import { useSettings } from "@/lib/settings";
@@ -18,7 +18,7 @@ import { useSettings } from "@/lib/settings";
 const FORMATS: { format: ReportFormat; name: string; about: Text }[] = [
   { format: "pdf", name: "PDF", about: "For printing and sending" },
   { format: "html", name: "HTML", about: "Opens in any browser, one file" },
-  { format: "json", name: "JSON", about: "For importing into PC Inspect on another computer" },
+  { format: "json", name: "JSON", about: "For importing into PC Inspect, always complete" },
 ];
 const PRIVACY: { key: keyof PrivacyOptions; label: Text }[] = [
   { key: "include_serials", label: "Serial numbers" },
@@ -165,9 +165,10 @@ export function ReportsPage() {
 
 function Viewer({ inspection, onClose }: { inspection: InspectionSummary; onClose: () => void }) {
   const t = useT();
+  const language = useLanguage((s) => s.language);
   const { data, error } = useQuery({
-    queryKey: ["preview", inspection.id],
-    queryFn: () => api.previewReport(inspection.id),
+    queryKey: ["preview", inspection.id, language],
+    queryFn: () => api.previewReport(inspection.id, language),
     gcTime: 0,
   });
   return (
@@ -185,6 +186,9 @@ function Viewer({ inspection, onClose }: { inspection: InspectionSummary; onClos
 function ExportDialog({ inspection, onClose }: { inspection: InspectionSummary; onClose: () => void }) {
   const t = useT();
   const { settings } = useSettings();
+  const interfaceLanguage = useLanguage((s) => s.language);
+  const [language, setLanguage] = useState<Language>(interfaceLanguage);
+  const [detail, setDetail] = useState<ReportDetail>("full");
   const [edited, setEdited] = useState<PrivacyOptions>();
   const [busy, setBusy] = useState<ReportFormat>();
   const privacy = edited ?? settings?.privacy;
@@ -196,7 +200,7 @@ function ExportDialog({ inspection, onClose }: { inspection: InspectionSummary; 
       const path = await pickTarget(target, name, format);
       if (!path) return;
       setBusy(format);
-      await api.exportReport(inspection.id, format, privacy, path);
+      await api.exportReport(inspection.id, { format, detail, language, privacy, path });
       notify("good", t("Report saved"), path);
       onClose();
     } catch (error) {
@@ -223,6 +227,30 @@ function ExportDialog({ inspection, onClose }: { inspection: InspectionSummary; 
           ))}
         </div>
       )}
+      <div className="mb-4 grid grid-cols-2 gap-3">
+        <Field label={t("Length")}>
+          <Select
+            label={t("Length")}
+            value={detail}
+            onChange={setDetail}
+            options={[
+              { value: "full", label: t("Complete report") },
+              { value: "summary", label: t("One page") },
+            ]}
+          />
+        </Field>
+        <Field label={t("Language")}>
+          <Select
+            label={t("Language")}
+            value={language}
+            onChange={setLanguage}
+            options={[
+              { value: "en", label: "English" },
+              { value: "bn", label: "বাংলা" },
+            ]}
+          />
+        </Field>
+      </div>
       <div className="grid grid-cols-3 gap-3">
         {FORMATS.map((f) => (
           <button

@@ -95,7 +95,7 @@ describe("compare", () => {
     expect(rows("a")?.[0]?.best).toEqual([false, true]);
   });
   it("keeps unknown values unknown", () => {
-    const groups = compare([inspection("document-minimal")]);
+    const groups = compare([inspection("current-minimal")]);
     for (const group of groups.filter((g) => g.title !== "Condition")) {
       for (const row of group.rows) expect(row.values, group.title).toEqual([undefined]);
     }

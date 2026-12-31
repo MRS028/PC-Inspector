@@ -3,7 +3,29 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+## [0.2.0] - 2026-12-31
+
+### Added
+
+- Easy check: the whole inspection in four short steps, written for people who buy a computer and do not repair them.
+- What each finding means, what to do about it, and which questions to ask the seller.
+- Comparison of what the seller said about processor, memory, SSD and graphics with what the computer reports.
+- One-page report next to the complete one. Reports as PDF and HTML in English or Bengali.
+- Findings, limits, reasons for missing values and advice in Bengali, and a language switch in the header.
+
+### Changed
+
+- Assessment methodology version 2: a difference from what the seller said is listed as a finding. The score formula is
+  the same.
+
+### Known limitations
+
+- Benchmark results, error messages and names of parts are in English.
+- Processor temperature is not available, because Windows offers no safe interface for it.
+- There is no graphics benchmark.
+- The files are not digitally signed.
+
+## [0.1.0] - 2026-12-31
 
 ### Added
 

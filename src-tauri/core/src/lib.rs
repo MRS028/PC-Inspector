@@ -5,13 +5,16 @@
 
 pub mod assessment;
 pub mod benchmark;
+pub mod claims;
 pub mod database;
 pub mod diagnostics;
 pub mod document;
 pub mod error;
+pub mod explain;
 #[cfg(test)]
 mod fixtures;
 pub mod hardware;
+pub mod locale;
 pub mod model;
 pub mod parse;
 pub mod report;

@@ -9,8 +9,10 @@ import type {
   InspectionInput,
   InspectionSummary,
   Inventory,
+  Language,
   LiveSample,
   PrivacyOptions,
+  ReportDetail,
   ReportFormat,
   Settings,
   UpgradeAdvice,
@@ -50,9 +52,9 @@ async function call<T>(command: string, args?: Record<string, unknown>): Promise
 
 export const api = {
   appInfo: () => call<AppInfo>("app_info"),
-  inventory: (refresh: boolean) => call<Inventory>("get_inventory", { refresh }),
+  inventory: (refresh: boolean, language: Language) => call<Inventory>("get_inventory", { refresh, language }),
   liveSample: () => call<LiveSample>("live_sample"),
-  runDiagnostics: () => call<DiagnosticResult[]>("run_diagnostics"),
+  runDiagnostics: (language: Language) => call<DiagnosticResult[]>("run_diagnostics", { language }),
   restartElevated: () => call<null>("restart_elevated"),
   openMemoryDiagnostic: () => call<null>("open_memory_diagnostic"),
   createBatteryReport: (path: string) => call<null>("create_battery_report", { path }),
@@ -70,12 +72,15 @@ export const api = {
   restoreDatabase: (path: string) => call<null>("restore_database", { path }),
   listInspections: () => call<InspectionSummary[]>("list_inspections"),
   getInspection: (id: string) => call<InspectionDocument>("get_inspection", { id }),
-  currentDocument: (input: InspectionInput) => call<InspectionDocument>("current_document", { input }),
+  currentDocument: (input: InspectionInput, language: Language) =>
+    call<InspectionDocument>("current_document", { input, language }),
   saveInspection: (input: InspectionInput) => call<string>("save_inspection", { input }),
-  upgradeAdvice: () => call<UpgradeAdvice[]>("upgrade_advice"),
-  exportReport: (id: string, format: ReportFormat, privacy: PrivacyOptions, path: string) =>
-    call<null>("export_report", { id, format, privacy, path }),
-  previewReport: (id: string) => call<string>("preview_report", { id }),
+  upgradeAdvice: (language: Language) => call<UpgradeAdvice[]>("upgrade_advice", { language }),
+  exportReport: (
+    id: string,
+    file: { format: ReportFormat; detail: ReportDetail; language: Language; privacy: PrivacyOptions; path: string },
+  ) => call<null>("export_report", { id, ...file }),
+  previewReport: (id: string, language: Language) => call<string>("preview_report", { id, language }),
   importReport: (path: string) => call<string>("import_report", { path }),
   deleteInspection: (id: string) => call<null>("delete_inspection", { id }),
 };

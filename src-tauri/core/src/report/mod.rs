@@ -7,7 +7,7 @@ mod view;
 
 use crate::error::Result;
 use crate::model::*;
-use crate::settings::{PrivacyOptions, ReportPreferences};
+use crate::settings::{Language, PrivacyOptions, ReportPreferences};
 use serde::{Deserialize, Serialize};
 #[cfg(test)]
 use ts_rs::TS;
@@ -20,18 +20,27 @@ kinds! {
     pub enum ReportFormat { Pdf, Html, Json }
 }
 
-/// The finished file. Identifiers are removed first, for every format.
+kinds! {
+    /// `Summary` is one page for people who only want the result.
+    pub enum ReportDetail { Summary, Full }
+}
+
+/// The finished file. Identifiers are removed first, for every format. JSON is for programs: always complete and
+/// in English.
 pub fn export(
     document: InspectionDocument,
     format: ReportFormat,
     privacy: &PrivacyOptions,
     preferences: &ReportPreferences,
+    detail: ReportDetail,
+    language: Language,
 ) -> Result<Vec<u8>> {
     let document = redact(document, privacy);
+    let view = |document| view::build(document, preferences, detail, language);
     match format {
         ReportFormat::Json => transfer::export(&document),
-        ReportFormat::Html => Ok(html::render(&view::build(&document, preferences)).into_bytes()),
-        ReportFormat::Pdf => pdf::render(&view::build(&document, preferences)),
+        ReportFormat::Html => Ok(html::render(&view(document)).into_bytes()),
+        ReportFormat::Pdf => pdf::render(&view(document)),
     }
 }
 
@@ -122,6 +131,7 @@ pub(crate) mod tests {
                 reference_price: Some(50_000.0),
                 currency: "BDT".into(),
                 warranty_months: Some(3),
+                claims: Claims::default(),
             }),
             physical: vec![PhysicalCheck {
                 id: "hinges".into(),
@@ -165,7 +175,15 @@ pub(crate) mod tests {
             assert!(raw.contains("SERIAL") && raw.contains("TEST-"), "the fixture must contain identifiers");
             let preferences = ReportPreferences::default();
             for format in [ReportFormat::Json, ReportFormat::Html] {
-                let file = export(doc.clone(), format, &PrivacyOptions::default(), &preferences).unwrap();
+                let file = export(
+                    doc.clone(),
+                    format,
+                    &PrivacyOptions::default(),
+                    &preferences,
+                    ReportDetail::Full,
+                    Language::En,
+                )
+                .unwrap();
                 let text = String::from_utf8(file).unwrap();
                 for secret in SECRETS {
                     assert!(!text.contains(secret), "{secret} is in the {format:?} report");

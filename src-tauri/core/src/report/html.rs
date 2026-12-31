@@ -39,33 +39,35 @@ pub fn render(view: &View) -> String {
     let mut out = String::new();
     put!(
         out,
-        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\
+        "<!doctype html><html lang=\"{}\"><head><meta charset=\"utf-8\">\
          <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\
          <meta name=\"viewport\" content=\"width=device-width\"><title>{}</title><style>{STYLE}</style></head><body><main>",
+        view.language,
         e(&view.title)
     );
     put!(
         out,
-        "<header><p class=\"brand\">PC inspection report</p><h1>{}</h1><p>{}</p><p>{}</p>",
+        "<header><p class=\"brand\">{}</p><h1>{}</h1><p>{}</p><p>{}</p>",
+        view.labels.report,
         e(&view.title),
         e(&view.device),
         e(&view.created)
     );
-    if !view.business.is_empty() || !view.inspector.is_empty() {
-        let by: Vec<_> =
-            [&view.inspector, &view.business].into_iter().filter(|s| !s.is_empty()).map(|s| e(s)).collect();
-        put!(out, "<p>Inspected by {}</p>", by.join(", "));
+    if !view.by.is_empty() {
+        put!(out, "<p>{}</p>", e(&view.by));
     }
     out.push_str("</header>");
     if let Some(v) = &view.verdict {
         put!(
             out,
-            "<section class=\"verdict {}\"><div><h2>{}</h2><p>{}</p></div><dl><div><dt>Score</dt><dd>{}</dd></div>\
-             <div><dt>Judged</dt><dd>{}</dd></div></dl><p class=\"small\">{}</p></section>",
+            "<section class=\"verdict {}\"><div><h2>{}</h2><p>{}</p></div><dl><div><dt>{}</dt><dd>{}</dd></div>\
+             <div><dt>{}</dt><dd>{}</dd></div></dl><p class=\"small\">{}</p></section>",
             class(v.tone),
-            e(v.title),
+            e(&v.title),
             e(&v.headline),
+            view.labels.score,
             e(&v.score),
+            view.labels.judged,
             e(&v.judged),
             e(&v.disclaimer)
         );
@@ -79,8 +81,9 @@ pub fn render(view: &View) -> String {
     }
     put!(
         out,
-        "<footer><p>{}</p><p>Made offline with PC Inspect {}</p></footer></main></body></html>",
+        "<footer><p>{}</p><p>{} {}</p></footer></main></body></html>",
         e(&view.privacy),
+        view.labels.made_with,
         e(&view.app_version)
     );
     out
@@ -127,7 +130,7 @@ fn render_block(out: &mut String, block: &Block) {
                     out,
                     "<li><span class=\"tag {}\">{}</span><div><strong>{}</strong><p>{}</p></div></li>",
                     class(f.tone),
-                    e(f.status),
+                    e(&f.status),
                     e(&f.title),
                     e(&f.text)
                 );
@@ -139,15 +142,15 @@ fn render_block(out: &mut String, block: &Block) {
 
 #[cfg(test)]
 mod tests {
-    use super::super::{tests::sample, view};
+    use super::super::{ReportDetail, tests::sample, view};
     use super::*;
     use crate::fixtures;
-    use crate::settings::ReportPreferences;
+    use crate::settings::{Language, ReportPreferences};
 
     #[test]
     fn text_is_escaped_and_nothing_is_loaded() {
         let preferences = ReportPreferences { business_name: "A \"<b>\" shop".into(), ..Default::default() };
-        let html = render(&view::build(&sample(fixtures::laptop()), &preferences));
+        let html = render(&view::build(sample(fixtures::laptop()), &preferences, ReportDetail::Full, Language::En));
         assert!(!html.contains("<script") && !html.contains("<b>"));
         assert!(html.contains("&lt;script&gt;") && html.contains("Shop &lt;laptop&gt; &amp; #1"));
         assert!(html.contains("বাংলা নোট"));

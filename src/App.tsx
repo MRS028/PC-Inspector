@@ -9,6 +9,7 @@ import { BenchmarksPage } from "@/pages/benchmarks";
 import { BuyingPage } from "@/pages/buying";
 import { ComparePage } from "@/pages/compare";
 import { DiagnosticsPage } from "@/pages/diagnostics";
+import { GuidePage } from "@/pages/guide";
 import { OverviewPage } from "@/pages/overview";
 import { HardwarePage } from "@/pages/hardware";
 import { PhysicalPage } from "@/pages/physical";
@@ -27,6 +28,7 @@ const createClient = () =>
 
 const pages: Record<string, React.ReactNode> = {
   "/": <OverviewPage />,
+  "/guide": <GuidePage />,
   "/hardware": <HardwarePage />,
   "/diagnostics": <DiagnosticsPage />,
   "/benchmarks": <BenchmarksPage />,

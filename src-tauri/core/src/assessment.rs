@@ -3,10 +3,11 @@
 //! The score is a weighted mean of areas. Each area starts at 100 and loses points only for listed reasons.
 //! What could not be checked reduces the coverage and never the score.
 
+use crate::explain::{CLAIM, FIT, LOW_PRICE, NEW_BUT_USED, NO_WARRANTY, PHYSICAL, SPEED_DROP, explain};
 use crate::model::*;
-use crate::upgrade;
+use crate::{claims, upgrade};
 
-pub const METHODOLOGY_VERSION: u32 = 1;
+pub const METHODOLOGY_VERSION: u32 = 2;
 const CRITICAL: u32 = 70;
 const WARNING: u32 = 25;
 const FAILED: u32 = 30;
@@ -99,18 +100,25 @@ pub fn assess(
     benchmarks: &[BenchmarkRun],
     input: &InspectionInput,
 ) -> Assessment {
-    let mut risks = risks(inventory, diagnostics, benchmarks, input);
+    let claims = input.deal.as_ref().map(|d| claims::check(inventory, &d.claims)).unwrap_or_default();
+    let mut found = findings(inventory, diagnostics, benchmarks, input);
     let fit = input.deal.as_ref().map(|d| fit(inventory, d.usage)).unwrap_or_default();
     let areas = areas(inventory, diagnostics, benchmarks, input, &fit);
     let (score, coverage_percent) = total(&areas);
-    for item in fit.iter().filter(|f| f.level == FitLevel::Below) {
-        risks.push(Risk {
-            status: Status::Warning,
-            title: format!("{} is below the minimum", item.component),
-            text: format!("Found: {}. The chosen use needs at least {}.", item.found, item.minimum),
-        });
-    }
-    risks.sort_by_key(|r| if r.status == Status::Critical { 0 } else { 1 });
+    found.extend(claims.iter().filter(|c| c.result == ClaimResult::Differs).map(|c| {
+        let text = format!("The seller says {}. The computer reports {}.", c.claimed, c.found);
+        Found {
+            question: Some(format!("You said {}, but the computer shows {}. Why?", c.claimed, c.found)),
+            ..Found::new(CLAIM, Status::Warning, format!("Not as described: {}", part_name(c.part)), text)
+        }
+    }));
+    found.extend(fit.iter().filter(|f| f.level == FitLevel::Below).map(|f| {
+        let text = format!("Found: {}. The chosen use needs at least {}.", f.found, f.minimum);
+        Found::new(FIT, Status::Warning, format!("{} is below the minimum", f.component), text)
+    }));
+    found.sort_by_key(|f| if f.risk.status == Status::Critical { 0 } else { 1 });
+    let questions = questions(inventory, input.deal.as_ref(), &found);
+    let risks: Vec<Risk> = found.into_iter().map(|f| f.risk).collect();
     let critical = risks.iter().filter(|r| r.status == Status::Critical).count();
     let warnings = risks.len() - critical;
     let (verdict, headline) = if critical > 0 {
@@ -132,6 +140,8 @@ pub fn assess(
         coverage_percent,
         areas,
         fit,
+        claims,
+        questions,
         missing: missing(inventory, diagnostics, benchmarks, input),
         price: price(input.deal.as_ref(), critical),
         performance: performance(benchmarks),
@@ -156,9 +166,12 @@ fn total(areas: &[AreaScore]) -> (Option<u32>, u32) {
     ((coverage >= ENOUGH).then(|| (points / known).round() as u32), coverage)
 }
 
-fn area(area: Area, weight: u32, evidence: f64, deductions: Vec<Deduction>, basis: String) -> AreaScore {
+fn area(area: Area, weight: u32, evidence: f64, deductions: Vec<Deduction>, basis: String, worst: Status) -> AreaScore {
     let lost: u32 = deductions.iter().map(|d| d.points).sum();
+    let status = if evidence > 0.0 { worst } else { Status::Unknown };
     AreaScore {
+        status,
+        plain: plain(area, status, evidence).into(),
         area,
         weight,
         evidence,
@@ -166,6 +179,46 @@ fn area(area: Area, weight: u32, evidence: f64, deductions: Vec<Deduction>, basi
         deductions,
         basis,
     }
+}
+
+/// The result of an area in one sentence. A clean result never sounds like more than what was checked.
+fn plain(area: Area, status: Status, evidence: f64) -> &'static str {
+    use Area::*;
+    match (area, status) {
+        (Storage, Status::Critical) => "A drive is failing or worn out. Files can be lost.",
+        (Storage, Status::Warning) => "A drive shows signs of wear or errors.",
+        (Storage, Status::Passed) if evidence < 1.0 => {
+            "Nothing bad recorded so far, but not every drive could be read."
+        }
+        (Storage, Status::Passed) => "The drives record no damage and no unusual wear.",
+        (Storage, _) => "The condition of the drives is not known.",
+        (Battery, Status::Critical) => "The battery is worn out. Count the price of a new one.",
+        (Battery, Status::Warning) => "The battery is weaker than when it was new.",
+        (Battery, Status::Passed) => "The battery still holds most of its original charge.",
+        (Battery, _) => "The condition of the battery is not known.",
+        (Stability, Status::Critical) => "A serious hardware fault is recorded.",
+        (Stability, Status::Warning) => "Windows or a test recorded something unusual.",
+        (Stability, Status::Passed) if evidence < 1.0 => "No errors in what was checked. Some tests are still open.",
+        (Stability, Status::Passed) => "No errors are recorded.",
+        (Stability, _) => "Errors and crashes could not be checked.",
+        (Physical, Status::Critical) => "An important part does not work.",
+        (Physical, Status::Warning) => "Something is wrong with the body, the screen or a port.",
+        (Physical, Status::Passed) if evidence < 1.0 => "Good so far, but you have not checked everything.",
+        (Physical, Status::Passed) => "You found no problem by looking and trying.",
+        (Physical, _) => "You have not looked at the outside yet.",
+        (Suitability, Status::Critical | Status::Warning) => "Too weak for the use you chose.",
+        (Suitability, Status::Passed) if evidence < 1.0 => "Enough as far as it could be read.",
+        (Suitability, Status::Passed) => "Strong enough for the use you chose.",
+        (Suitability, _) => "It is not known whether it is strong enough.",
+    }
+}
+
+fn worst(all: impl Iterator<Item = Status>) -> Status {
+    all.fold(Status::Passed, |worst, s| match (worst, s) {
+        (Status::Critical, _) | (_, Status::Critical) => Status::Critical,
+        (Status::Warning, _) | (_, Status::Warning) => Status::Warning,
+        _ => Status::Passed,
+    })
 }
 
 fn has_battery(inv: &Inventory) -> bool {
@@ -202,17 +255,26 @@ fn areas(
             })
             .collect();
         let evidence = if possible == 0 { 0.0 } else { known as f64 / possible as f64 };
-        area(which, weight, evidence, deductions, format!("{known} of {possible} checks gave a result"))
+        let worst = worst(all.iter().map(|d| d.status));
+        area(which, weight, evidence, deductions, format!("{known} of {possible} checks gave a result"), worst)
     };
     let mut out = vec![measured(Area::Storage, 25)];
     if has_battery(inv) {
-        out.push(measured(Area::Battery, 15));
+        let mut battery = measured(Area::Battery, 15);
+        if battery.status == Status::Warning && inv.batteries.get().is_some_and(Vec::is_empty) {
+            battery.plain = "No battery was found.".into();
+        }
+        out.push(battery);
     }
     let mut stability = measured(Area::Stability, 20);
     if let Some(held) = held(benchmarks).filter(|h| *h < HELD) {
         let reason = format!("Under constant load the processor kept {held:.0}% of its speed.");
         stability.deductions.push(Deduction { points: WARNING, reason });
         stability.score = stability.score.map(|s| s.saturating_sub(WARNING));
+        if stability.status == Status::Passed {
+            stability.status = Status::Warning;
+            stability.plain = plain(Area::Stability, Status::Warning, stability.evidence).into();
+        }
     }
     out.push(stability);
     out.push(physical(&input.physical));
@@ -233,9 +295,20 @@ fn areas(
             })
             .collect();
         let basis = format!("{known} of {} parts compared with the chosen use", fit.len());
-        out.push(area(Area::Suitability, 15, known as f64 / fit.len() as f64, deductions, basis));
+        let below = fit.iter().any(|f| f.level == FitLevel::Below);
+        let worst = if below { Status::Warning } else { Status::Passed };
+        out.push(area(Area::Suitability, 15, known as f64 / fit.len() as f64, deductions, basis, worst));
     }
     out
+}
+
+/// How serious a result of the physical check is; `None` when it is not a problem.
+fn physical_status(check: &PhysicalCheck) -> Option<Status> {
+    match check.status {
+        PhysicalStatus::Failed if ESSENTIAL.contains(&check.id.as_str()) => Some(Status::Critical),
+        PhysicalStatus::Failed | PhysicalStatus::Concern => Some(Status::Warning),
+        _ => None,
+    }
 }
 
 fn physical(checks: &[PhysicalCheck]) -> AreaScore {
@@ -258,7 +331,8 @@ fn physical(checks: &[PhysicalCheck]) -> AreaScore {
         })
         .collect();
     let evidence = if possible == 0 { 0.0 } else { known as f64 / possible as f64 };
-    area(Area::Physical, 25, evidence, deductions, format!("{known} of {possible} checks done"))
+    let worst = worst(checks.iter().filter_map(|c| physical_status(c)));
+    area(Area::Physical, 25, evidence, deductions, format!("{known} of {possible} checks done"), worst)
 }
 
 fn fit(inv: &Inventory, usage: Usage) -> Vec<FitItem> {
@@ -302,7 +376,7 @@ fn fit(inv: &Inventory, usage: Usage) -> Vec<FitItem> {
 }
 
 /// In decimal gigabytes, as printed on the drive; 0 when all drives are known and none is an SSD.
-fn largest_ssd(inv: &Inventory) -> Option<u64> {
+pub(crate) fn largest_ssd(inv: &Inventory) -> Option<u64> {
     let drives = &inv.storage.get()?.drives;
     let ssd = |d: &&Drive| matches!(d.kind.val(), Some(DriveKind::NvmeSsd | DriveKind::SataSsd | DriveKind::Ssd));
     let largest = drives.iter().filter(ssd).filter_map(|d| d.capacity_bytes.val()).max();
@@ -318,35 +392,92 @@ fn held(benchmarks: &[BenchmarkRun]) -> Option<f64> {
     Some(run.metrics.iter().find(|m| m.id == "held")?.value)
 }
 
-fn risks(
+/// A risk together with the question that it raises.
+struct Found {
+    risk: Risk,
+    question: Option<String>,
+}
+
+impl Found {
+    fn new(id: &str, status: Status, title: impl Into<String>, text: String) -> Self {
+        let e = explain(id, status);
+        Self {
+            risk: Risk { status, title: title.into(), text, meaning: e.meaning.into(), action: e.action.into() },
+            question: (!e.question.is_empty()).then(|| e.question.into()),
+        }
+    }
+}
+
+/// Questions about the findings first, then those that are always worth asking.
+fn questions(inv: &Inventory, deal: Option<&Deal>, found: &[Found]) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    let mut add = |text: String| {
+        if !out.contains(&text) {
+            out.push(text);
+        }
+    };
+    found.iter().filter_map(|f| f.question.clone()).for_each(&mut add);
+    let general: &[&str] = match deal.map_or(Condition::Used, |d| d.condition) {
+        Condition::Used => &[
+            "How long have you used it, and why are you selling it?",
+            "Was it ever opened or repaired? Which parts were changed?",
+            "Do you still have the invoice or the box?",
+            "Can I bring it back within a few days if a fault appears?",
+        ],
+        Condition::Refurbished => &[
+            "Who refurbished it, and which parts were replaced?",
+            "Is there a written warranty, and who honours it?",
+            "Can I bring it back within a few days if a fault appears?",
+        ],
+        Condition::New => &[
+            "Is the box still sealed, and does the warranty start today?",
+            "Where do I take it for a warranty repair?",
+        ],
+    };
+    general.iter().for_each(|q| add((*q).into()));
+    if has_battery(inv) {
+        add("Is this the original charger, and is it part of the sale?".into());
+    }
+    out
+}
+
+fn part_name(part: UpgradePart) -> &'static str {
+    match part {
+        UpgradePart::Memory => "Memory",
+        UpgradePart::Storage => "SSD",
+        UpgradePart::Graphics => "Graphics",
+        UpgradePart::Processor => "Processor",
+        UpgradePart::Battery => "Battery",
+    }
+}
+
+fn findings(
     inv: &Inventory,
     diagnostics: &[DiagnosticResult],
     benchmarks: &[BenchmarkRun],
     input: &InspectionInput,
-) -> Vec<Risk> {
-    let risk = |status, title: &str, text: String| Risk { status, title: title.into(), text };
+) -> Vec<Found> {
     let momentary = |id: &str| id.starts_with("storage.space") || id.ends_with(".usage");
-    let mut out: Vec<Risk> = diagnostics
+    let mut out: Vec<Found> = diagnostics
         .iter()
         .filter(|d| matches!(d.status, Status::Critical | Status::Warning) && !momentary(&d.id))
-        .map(|d| risk(d.status, &d.title, d.summary.clone()))
+        .map(|d| Found::new(&d.id, d.status, d.title.clone(), d.summary.clone()))
         .collect();
     for c in &input.physical {
-        let status = match c.status {
-            PhysicalStatus::Failed if ESSENTIAL.contains(&c.id.as_str()) => Status::Critical,
-            PhysicalStatus::Failed => Status::Warning,
-            PhysicalStatus::Concern => Status::Warning,
-            _ => continue,
-        };
+        let Some(status) = physical_status(c) else { continue };
         let note = c.note.trim();
         let text = if note.is_empty() { "Noted in the physical check.".into() } else { note.to_owned() };
-        out.push(risk(status, physical_title(&c.id), text));
+        let part = physical_title(&c.id);
+        out.push(Found {
+            question: Some(format!("What happened to this part: {part}? Was it repaired before?")),
+            ..Found::new(PHYSICAL, status, part, text)
+        });
     }
     if let Some(held) = held(benchmarks).filter(|h| *h < HELD) {
         let text = format!(
             "The processor kept {held:.0}% of its speed under constant load. Dust or old thermal paste are common reasons."
         );
-        out.push(risk(Status::Warning, "Speed drops under load", text));
+        out.push(Found::new(SPEED_DROP, Status::Warning, "Speed drops under load", text));
     }
     let Some(deal) = &input.deal else { return out };
     if deal.condition == Condition::New {
@@ -355,23 +486,23 @@ fn risks(
                 let name = d.model.get().map_or("A drive", |m| m.as_str());
                 let text =
                     format!("{name} has run for {hours} hours. A new computer has only a few. Ask the seller why.");
-                out.push(risk(Status::Warning, "Sold as new, but the drive was used", text));
+                out.push(Found::new(NEW_BUT_USED, Status::Warning, "Sold as new, but the drive was used", text));
             }
         }
         for b in inv.batteries.get().into_iter().flatten() {
             if let Some(cycles) = b.cycle_count.val().filter(|c| *c > 20) {
                 let text =
                     format!("The battery has {cycles} charge cycles. A new one has only a few. Ask the seller why.");
-                out.push(risk(Status::Warning, "Sold as new, but the battery was used", text));
+                out.push(Found::new(NEW_BUT_USED, Status::Warning, "Sold as new, but the battery was used", text));
             }
         }
         if deal.warranty_months == Some(0) {
             let text = "New computers normally have a warranty. Ask for the invoice.".into();
-            out.push(risk(Status::Warning, "New without warranty", text));
+            out.push(Found::new(NO_WARRANTY, Status::Warning, "New without warranty", text));
         }
     }
     if let PriceAssessment { level: PriceLevel::UnusuallyLow, text, .. } = price(Some(deal), 0) {
-        out.push(risk(Status::Warning, "Unusually low price", text));
+        out.push(Found::new(LOW_PRICE, Status::Warning, "Unusually low price", text));
     }
     out
 }
@@ -431,7 +562,7 @@ fn price(deal: Option<&Deal>, critical: usize) -> PriceAssessment {
         (PriceLevel::Above, format!("{difference:.0}% above your reference price."))
     };
     if critical > 0 {
-        text.push_str(" The reference is for a working computer, so take the cost of repairs off first.");
+        text = format!("{text} The reference is for a working computer, so take the cost of repairs off first.");
     }
     PriceAssessment { level, difference_percent: Some(difference), text }
 }
@@ -489,6 +620,7 @@ mod tests {
             reference_price: Some(52_000.0),
             currency: "BDT".into(),
             warranty_months: Some(0),
+            claims: Claims::default(),
         }
     }
     fn checks(status: PhysicalStatus) -> Vec<PhysicalCheck> {
@@ -583,6 +715,53 @@ mod tests {
         let a = go(&fixtures::laptop(), &input(Some(new), vec![]));
         assert!(a.risks.iter().any(|r| r.title.contains("battery was used")), "{:?}", a.risks);
         assert!(a.risks.iter().any(|r| r.title == "New without warranty"));
+    }
+
+    #[test]
+    fn every_risk_is_explained_in_plain_words() {
+        let mut physical = checks(PhysicalStatus::Failed);
+        physical[0].status = PhysicalStatus::Concern;
+        let mut offer = Deal { condition: Condition::New, price: Some(1.0), ..deal(Usage::AiMl) };
+        offer.claims = Claims { memory_gb: Some(256), ..Default::default() };
+        for inv in [fixtures::laptop(), fixtures::desktop(), fixtures::minimal()] {
+            let a = go(&inv, &input(Some(offer.clone()), physical.clone()));
+            assert!(!a.risks.is_empty());
+            for r in &a.risks {
+                assert!(!r.meaning.is_empty() && !r.action.is_empty(), "{r:?}");
+            }
+            let mut unique = a.questions.clone();
+            unique.sort();
+            unique.dedup();
+            assert_eq!(unique.len(), a.questions.len(), "no question is asked twice");
+        }
+    }
+
+    #[test]
+    fn false_claims_are_shown_and_asked_about() {
+        let mut offer = deal(Usage::Office);
+        offer.claims = Claims { processor: "i7 11th gen".into(), memory_gb: Some(16), ..Default::default() };
+        let a = go(&fixtures::laptop(), &input(Some(offer), checks(PhysicalStatus::Passed)));
+        assert_eq!(a.claims.iter().map(|c| c.result).collect::<Vec<_>>(), [ClaimResult::Differs, ClaimResult::Matches]);
+        assert!(a.risks.iter().any(|r| r.title == "Not as described: Processor"));
+        assert!(a.questions.iter().any(|q| q.contains("i7 11th gen") && q.contains("i5-1135G7")), "{:?}", a.questions);
+        assert_ne!(a.verdict, Verdict::NoConcernsFound);
+    }
+
+    #[test]
+    fn areas_say_the_same_as_their_findings() {
+        let a = go(&fixtures::laptop(), &input(Some(deal(Usage::Office)), vec![]));
+        let of = |area| a.areas.iter().find(|x| x.area == area).unwrap();
+        assert_eq!(of(Area::Battery).status, Status::Warning);
+        assert_eq!(of(Area::Physical).status, Status::Unknown);
+        assert!(of(Area::Physical).plain.contains("not looked"));
+        for area in &a.areas {
+            assert_eq!(
+                area.status == Status::Passed,
+                area.evidence > 0.0 && area.deductions.iter().all(|d| d.points <= 10)
+            );
+        }
+        let nothing = go(&fixtures::minimal(), &InspectionInput::default());
+        assert!(nothing.areas.iter().all(|x| x.status != Status::Passed), "unknown is never shown as good");
     }
 
     #[test]

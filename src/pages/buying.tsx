@@ -1,42 +1,15 @@
 import { Link } from "react-router";
-import { ErrorState, Loading, PageTitle, Panel, StatusBadge, Tag } from "@/components/common";
+import { ErrorState, Loading, PageTitle, Panel, Tag } from "@/components/common";
+import { ClaimFields, ConditionField, PriceFields, USAGES, useDeal } from "@/components/offer";
+import { AREAS, ClaimTable, QuestionList, RiskList, VerdictCard } from "@/components/result";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/controls";
-import type { Area, AreaScore, Assessment, Condition, Deal, FitLevel, Usage, Verdict } from "@/ipc/model";
-import { cn } from "@/lib/cn";
+import type { AreaScore, Assessment, FitLevel } from "@/ipc/model";
 import { useDraft } from "@/lib/draft";
 import { percent } from "@/lib/format";
 import { useT, type Text } from "@/lib/i18n";
 import { useCurrentDocument } from "@/lib/inventory";
 
-const USAGES: [Usage, Text][] = [
-  ["everyday", "Everyday use"],
-  ["education", "General education"],
-  ["office", "Office and productivity"],
-  ["web_development", "Web development"],
-  ["programming", "Programming"],
-  ["gaming", "Gaming"],
-  ["video_editing", "Video editing"],
-  ["ai_ml", "AI and machine learning"],
-];
-const CONDITIONS: [Condition, Text][] = [
-  ["used", "Used"],
-  ["refurbished", "Refurbished"],
-  ["new", "New"],
-];
-const AREAS: Record<Area, Text> = {
-  storage: "Drive condition",
-  battery: "Battery condition",
-  stability: "Errors and stability",
-  physical: "Physical condition",
-  suitability: "Fit for the use",
-};
-export const VERDICTS: Record<Verdict, { text: Text; className: string }> = {
-  no_concerns_found: { text: "No concerns found", className: "border-good/40 bg-good-soft" },
-  check_concerns: { text: "Check these points", className: "border-warn/40 bg-warn-soft" },
-  serious_concerns: { text: "Serious concerns", className: "border-bad/40 bg-bad-soft" },
-  not_enough_information: { text: "Not enough information", className: "" },
-};
 const FIT: Record<FitLevel, { text: Text; className: string }> = {
   recommended: { text: "Good", className: "bg-good-soft text-good" },
   minimum: { text: "Enough", className: "bg-warn-soft text-warn" },
@@ -75,99 +48,53 @@ export function BuyingPage() {
 function DealForm() {
   const t = useT();
   const { draft, change } = useDraft();
-  const { deal } = draft;
-  const set = (part: Partial<Deal>) => change({ deal: { ...deal, ...part } });
-  const number = (key: "price" | "reference_price" | "warranty_months", max: number) => ({
-    type: "number",
-    min: 0,
-    max,
-    value: deal[key] ?? "",
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.valueAsNumber;
-      set({ [key]: Number.isFinite(value) && value >= 0 ? Math.min(value, max) : null });
-    },
-  });
+  const { deal, set } = useDeal();
   return (
-    <Panel title={t("The offer")}>
-      <div className="space-y-4">
-        <Field label={t("Name of this inspection")}>
-          <Input value={draft.label} maxLength={120} onChange={(e) => change({ label: e.target.value })} />
-        </Field>
-        <Field label={t("Intended use")}>
-          <Select
-            label={t("Intended use")}
-            value={deal.usage}
-            onChange={(usage) => set({ usage })}
-            options={USAGES.map(([value, label]) => ({ value, label: t(label) }))}
-          />
-        </Field>
-        <Field label={t("Sold as")}>
-          <Select
-            label={t("Sold as")}
-            value={deal.condition}
-            onChange={(condition) => set({ condition })}
-            options={CONDITIONS.map(([value, label]) => ({ value, label: t(label) }))}
-          />
-        </Field>
-        <div className="grid grid-cols-[1fr_5rem] gap-3">
-          <Field label={t("Asking price")}>
-            <Input {...number("price", 1e12)} />
+    <div className="space-y-5">
+      <Panel title={t("The offer")}>
+        <div className="space-y-4">
+          <Field label={t("Name of this inspection")}>
+            <Input value={draft.label} maxLength={120} onChange={(e) => change({ label: e.target.value })} />
           </Field>
-          <Field label={t("Currency")}>
-            <Input value={deal.currency} maxLength={8} onChange={(e) => set({ currency: e.target.value })} />
+          <Field label={t("Intended use")}>
+            <Select
+              label={t("Intended use")}
+              value={deal.usage}
+              onChange={(usage) => set({ usage })}
+              options={USAGES.map(([value, label]) => ({ value, label: t(label) }))}
+            />
+          </Field>
+          <ConditionField />
+          <PriceFields />
+          <Field label={t("Notes about this computer")}>
+            <Textarea value={draft.notes} maxLength={5000} onChange={(e) => change({ notes: e.target.value })} />
           </Field>
         </div>
-        <Field label={t("Usual local price")} hint={t("What the same model in the same condition costs near you.")}>
-          <Input {...number("reference_price", 1e12)} />
-        </Field>
-        <Field label={t("Warranty in months")} hint={t("0 for none. Leave empty if you do not know.")}>
-          <Input {...number("warranty_months", 240)} />
-        </Field>
-        <Field label={t("Notes about this computer")}>
-          <Textarea value={draft.notes} maxLength={5000} onChange={(e) => change({ notes: e.target.value })} />
-        </Field>
-      </div>
-    </Panel>
+      </Panel>
+      <Panel title={t("What did the seller say?")}>
+        <div className="space-y-4">
+          <ClaimFields />
+        </div>
+      </Panel>
+    </div>
   );
 }
 
 function Result({ assessment: a }: { assessment: Assessment }) {
   const t = useT();
-  const verdict = VERDICTS[a.verdict];
   return (
     <>
-      <section className={cn("rounded-lg border bg-panel p-5", verdict.className)}>
-        <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-          <div className="min-w-0">
-            <h2 className="text-xl font-semibold tracking-tight">{t(verdict.text)}</h2>
-            <p className="mt-1 max-w-[60ch] text-base">{a.headline}</p>
-          </div>
-          <dl className="flex gap-8 text-right">
-            <div>
-              <dt className="text-[13px]">{t("Score")}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{a.score ?? "–"}</dd>
-            </div>
-            <div>
-              <dt className="text-[13px]">{t("Judged")}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{percent(a.coverage_percent)}</dd>
-            </div>
-          </dl>
-        </div>
-        <p className="mt-4 max-w-[85ch] text-[13px]">{a.disclaimer}</p>
-      </section>
+      <VerdictCard assessment={a} />
+
+      {a.claims.length > 0 && (
+        <Panel title={t("What the seller said")}>
+          <ClaimTable claims={a.claims} />
+        </Panel>
+      )}
 
       {a.risks.length > 0 && (
         <Panel title={t("Possible risks")}>
-          <ul className="divide-y [&>li]:py-2.5 [&>li]:first:pt-0 [&>li]:last:pb-0">
-            {a.risks.map((r, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <StatusBadge status={r.status} />
-                <p className="selectable min-w-0">
-                  <span className="font-medium">{r.title}.</span> <span className="text-muted">{r.text}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
+          <RiskList risks={a.risks} />
         </Panel>
       )}
 
@@ -236,6 +163,10 @@ function Result({ assessment: a }: { assessment: Assessment }) {
         </Panel>
       )}
 
+      <Panel title={t("Ask the seller")}>
+        <QuestionList questions={a.questions} />
+      </Panel>
+
       <Panel title={t("Before you pay")}>
         <ol className="list-decimal space-y-1.5 pl-5 marker:text-muted">
           {a.checklist.map((c) => (
@@ -253,7 +184,8 @@ function AreaRow({ area: a }: { area: AreaScore }) {
     <li>
       <div className="flex items-baseline justify-between gap-4">
         <span className="font-medium">
-          {t(AREAS[a.area])} <span className="font-normal text-muted">{t("{n}% of the score", { n: a.weight })}</span>
+          {t(AREAS[a.area].title)}{" "}
+          <span className="font-normal text-muted">{t("{n}% of the score", { n: a.weight })}</span>
         </span>
         <span className="font-semibold tabular-nums">{a.score ?? t("Not judged")}</span>
       </div>

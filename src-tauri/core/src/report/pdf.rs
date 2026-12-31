@@ -58,6 +58,11 @@ fn failed(errors: impl IntoIterator<Item = SourceDiagnostic>) -> CoreError {
 }
 
 pub fn render(view: &View) -> Result<Vec<u8>> {
+    pages(view).map(|(file, _)| file)
+}
+
+/// The file and its number of pages.
+fn pages(view: &View) -> Result<(Vec<u8>, usize)> {
     let id = |name: &str| {
         VirtualPath::new(name)
             .map(|path| RootedPath::new(VirtualRoot::Project, path).intern())
@@ -81,24 +86,75 @@ pub fn render(view: &View) -> Result<Vec<u8>> {
     let file = typst_pdf::pdf(&document, &options).map_err(failed);
     // Typst keeps intermediate results for repeated runs. Reports are rare, so the memory is returned.
     comemo::evict(0);
-    file
+    Ok((file?, document.pages().len()))
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::{tests::sample, view};
+    use super::super::{ReportDetail, tests::sample, view};
     use crate::fixtures;
-    use crate::settings::ReportPreferences;
+    use crate::settings::{Language, ReportPreferences};
 
     #[test]
     fn makes_a_pdf_for_every_kind_of_computer() {
         for (name, inventory) in
             [("laptop", fixtures::laptop()), ("desktop", fixtures::desktop()), ("minimal", fixtures::minimal())]
         {
-            let pdf = super::render(&view::build(&sample(inventory), &ReportPreferences::default())).unwrap();
-            assert!(pdf.starts_with(b"%PDF-1.") && pdf.len() > 10_000);
-            if let Ok(dir) = std::env::var("REPORT_DIR") {
-                std::fs::write(format!("{dir}/{name}.pdf"), pdf).unwrap();
+            for (language, code) in [(Language::En, "en"), (Language::Bn, "bn")] {
+                for detail in [ReportDetail::Summary, ReportDetail::Full] {
+                    let preferences = ReportPreferences { business_name: "Shop".into(), ..Default::default() };
+                    let view = view::build(sample(inventory.clone()), &preferences, detail, language);
+                    let (pdf, pages) = super::pages(&view).unwrap();
+                    assert!(pdf.starts_with(b"%PDF-1.") && pdf.len() > 10_000);
+                    assert!(detail == ReportDetail::Full || pages == 1, "{name} {code}: {pages} pages");
+                    if let Ok(dir) = std::env::var("REPORT_DIR") {
+                        std::fs::write(format!("{dir}/{name}-{code}-{detail:?}.pdf"), pdf).unwrap();
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_short_report_stays_on_one_page() {
+        use crate::model::*;
+        let physical = crate::assessment::PHYSICAL_ITEMS.map(|(id, _)| PhysicalCheck {
+            id: id.into(),
+            status: PhysicalStatus::Failed,
+            basis: CheckBasis::UserConfirmed,
+            note: "A long note about this part ".repeat(10),
+            at: String::new(),
+        });
+        let deal = Deal {
+            condition: Condition::New,
+            usage: Usage::AiMl,
+            price: Some(1.0),
+            reference_price: Some(99_000.0),
+            currency: "BDT".into(),
+            warranty_months: Some(0),
+            claims: Claims {
+                processor: "Intel Core i9 14900HX 14th generation, the fastest one there is, really".into(),
+                memory_gb: Some(64),
+                ssd_gb: Some(4000),
+                graphics: "NVIDIA GeForce RTX 4090 Laptop GPU with 16 GB of its own memory".into(),
+            },
+        };
+        for inventory in [fixtures::laptop(), fixtures::desktop()] {
+            let results = crate::diagnostics::evaluate(&inventory, None);
+            let input = InspectionInput {
+                label: "A long name for this inspection, as long as the field allows. ".repeat(2),
+                deal: Some(deal.clone()),
+                physical: physical.to_vec(),
+                notes: "x".repeat(5000),
+            };
+            let doc = crate::document::build(inventory, results, vec![], input).unwrap();
+            for language in [Language::En, Language::Bn] {
+                let view = view::build(doc.clone(), &ReportPreferences::default(), ReportDetail::Summary, language);
+                let (pdf, pages) = super::pages(&view).unwrap();
+                if let Ok(dir) = std::env::var("REPORT_DIR") {
+                    std::fs::write(format!("{dir}/longest-{}.pdf", view.language), pdf).unwrap();
+                }
+                assert_eq!(pages, 1);
             }
         }
     }

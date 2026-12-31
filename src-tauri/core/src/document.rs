@@ -31,6 +31,9 @@ pub fn check_input(mut input: InspectionInput) -> Result<InspectionInput> {
     }
     if let Some(deal) = &mut input.deal {
         deal.currency = trim(&deal.currency, 8);
+        for text in [&mut deal.claims.processor, &mut deal.claims.graphics] {
+            *text = trim(text, 80);
+        }
         for price in [deal.price, deal.reference_price].into_iter().flatten() {
             if !price.is_finite() || !(0.0..=1e12).contains(&price) {
                 return Err(CoreError::InvalidInput("A price must be a positive number.".into()));
@@ -113,6 +116,7 @@ mod tests {
             reference_price: None,
             currency: "BDT ".into(),
             warranty_months: None,
+            claims: Claims::default(),
         };
         let input =
             |deal| InspectionInput {
