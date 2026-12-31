@@ -405,6 +405,11 @@
     "licence": "OFL-1.1"
   },
   {
+    "name": "PawnIO modules IntelMSR and AMDFamily17 (source: github.com/namazso/PawnIO.Modules)",
+    "version": "",
+    "licence": "LGPL-2.1"
+  },
+  {
     "name": "adler2",
     "version": "2.0.1",
     "licence": "0BSD OR MIT OR Apache-2.0"

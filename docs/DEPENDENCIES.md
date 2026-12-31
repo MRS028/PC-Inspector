@@ -34,6 +34,13 @@ Versions were checked against crates.io and npm on 2026-12-30. Exact versions ar
 
 TypeScript is held at 6.0 because typescript-eslint 8.79 supports `<6.1`.
 
+## Included files
+
+| File | Purpose | Licence |
+|---|---|---|
+| Noto Sans, Noto Sans Bengali | report fonts | OFL-1.1 |
+| PawnIO modules `IntelMSR.bin`, `AMDFamily17.bin` | read the processor temperature, see ADR-9 | LGPL-2.1 |
+
 ## Licence implications
 
 - All of the above are compatible with distributing PC Inspect under MIT. Apache-2.0 and OFL notices must be kept;
@@ -43,6 +50,9 @@ TypeScript is held at 6.0 because typescript-eslint 8.79 supports `<6.1`.
 - A few packages of Tauri's HTML handling (for example `cssparser` and `selectors`) are under MPL-2.0. They are used
   unmodified, and their source is on crates.io.
 - Fonts embedded in PDF files are Noto Sans and Noto Sans Bengali (OFL-1.1), which permits embedding.
-- **LibreHardwareMonitor** (MPL-2.0) is not used, bundled or linked. See ADR-4.
+- The PawnIO modules are unmodified. Their origin, checksums and source are in `src-tauri/core/assets/pawnio`. The PawnIO
+  driver (GPL-2.0) is not included.
+- **LibreHardwareMonitor** (MPL-2.0) is not used, bundled or linked. The two PawnIO modules were copied from its package.
+  See ADR-4.
 - **WebView2 Runtime** is a proprietary Microsoft component, part of Windows 11 and current Windows 10. The offline
   installer variant redistributes Microsoft's installer under its licence.

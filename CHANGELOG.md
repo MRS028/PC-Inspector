@@ -3,6 +3,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Optional processor temperature. Off by default; it uses the separate PawnIO driver, which you install yourself. PC
+  Inspect still contains and installs no driver. Intel with a package sensor, and AMD Ryzen or newer.
+
 ## [0.1.0] - Unreleased
 
 ### Added

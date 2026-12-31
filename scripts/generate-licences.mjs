@@ -52,6 +52,12 @@ const assets = [
     licence: "OFL-1.1",
     folder: join(root, "src-tauri", "core", "assets", "fonts"),
   },
+  {
+    name: "PawnIO modules IntelMSR and AMDFamily17 (source: github.com/namazso/PawnIO.Modules)",
+    version: "",
+    licence: "LGPL-2.1",
+    folder: join(root, "src-tauri", "core", "assets", "pawnio"),
+  },
 ];
 const byName = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 const list = [...new Map([...npm, ...rust, ...assets].map((l) => [`${l.name}@${l.version}`, l])).values()].sort(byName);

@@ -10,7 +10,7 @@ Thank you for helping. Bug reports from unusual hardware are especially useful.
 3. **Careful words.** A finding says what the evidence shows. It never promises that hardware is healthy or that a
    purchase is safe.
 4. **No identifiers in logs**, tests, issues or pull requests.
-5. **No kernel driver and no destructive disk access.** Raw devices are opened for queries only.
+5. **No bundled kernel driver and no destructive disk access.** Raw devices are opened for queries only.
 6. New dependencies need a reason, a compatible licence and an entry in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ## Workflow

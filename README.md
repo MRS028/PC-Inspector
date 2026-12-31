@@ -22,10 +22,11 @@ measures its speed, guides you through a physical check, and writes a report.
 - **Offline.** No account, telemetry, update check or any other connection.
 - **No invented values.** What cannot be read is shown as missing, with the reason.
 - **Private.** Reports leave out serial numbers, addresses, the computer name and drive labels unless you add them.
-- **No driver.** Starts without administrator rights.
+- **Installs no driver.** Starts without administrator rights.
 
-It cannot replace a physical inspection or professional testing, and no result is a guarantee. In particular, Windows
-offers no safe way to read the processor temperature. See [all limitations](docs/HARDWARE_LIMITATIONS.md).
+It cannot replace a physical inspection or professional testing, and no result is a guarantee. Windows itself does
+not offer the processor temperature; it can be read through
+[a separate driver that you install](docs/INSTALLATION.md#processor-temperature-optional). See [all limitations](docs/HARDWARE_LIMITATIONS.md).
 
 ![Overview](docs/images/overview.png)
 

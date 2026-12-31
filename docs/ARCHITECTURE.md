@@ -63,8 +63,9 @@ Functions missing on some Windows builds are resolved at run time so the applica
 ### ADR-4 No bundled kernel driver
 Reading CPU package temperature needs ring 0 access. WinRing0, the driver used by many tools, exposes unrestricted
 hardware access, has known CVEs (CVE-2020-14979, CVE-2021-41285) and is flagged by Microsoft Defender. Installing a
-kernel driver on a seller's computer is not acceptable for this product. CPU temperature is therefore reported as not supported, with this explanation. ACPI
-thermal zones, which need no driver, are shown separately under their own name.
+kernel driver on a seller's computer is not acceptable for this product. CPU temperature is therefore not read by
+default. ADR-9 adds a way that the user can choose. ACPI thermal zones, which need no driver, are shown separately
+under their own name.
 
 Reading the values of a running LibreHardwareMonitor was evaluated and rejected: its WMI provider was removed in
 version 0.9.5, and versions that still have it (0.9.4 and older) install the flagged driver.
@@ -88,6 +89,26 @@ coverage: how much of the total weight could be evaluated at all.
 Static inventory is collected once per launch on worker threads, cached and refreshed on demand. One failing collector
 does not affect the others. Live values are sampled only while a screen that shows them is visible, at the configured
 interval, by cheap counters only.
+
+### ADR-9 Processor temperature through a driver the user installed
+Status: accepted after 0.1.0; refines ADR-4, which still holds: PC Inspect contains, downloads, installs and starts no
+driver.
+
+[PawnIO](https://pawnio.eu) replaced WinRing0 in LibreHardwareMonitor and Fan Control. It runs only small modules
+signed by its author, and each module offers a few fixed functions instead of free hardware access. When the user has
+installed it and switched the setting on, PC Inspect loads one module and reads two registers (Intel: 0x1A2 and 0x1B1)
+or one (AMD: SMN 0x59800).
+
+- **Off by default.** Switching it on shows what the driver is and warns about computers that belong to others.
+- **Read only.** The AMD module also has a function that writes some registers. PC Inspect never calls it.
+- **Administrator rights** are needed, because the driver answers only administrators by default. PC Inspect asks
+  before it restarts with them.
+- **Licences.** The driver is GPL-2.0 with an exception for programs that use it through its device interface. The two
+  modules are LGPL-2.1, included unmodified with their licence and origin in `src-tauri/core/assets/pawnio`.
+- **Remaining risks.** Any kernel driver adds attack surface to the computer. Versions before 2.1.0 were blocked by
+  the FACEIT anti-cheat, and other anti-cheat software may object too. Users should install the newest version.
+- **Not covered.** AMD processors before Ryzen, Intel processors without a package sensor, and computers with several
+  processors, where only one of them is read.
 
 ## Errors and logging
 Core errors are a `thiserror` enum; the IPC layer maps them to `{ code, message }`. Logs are local rolling files with

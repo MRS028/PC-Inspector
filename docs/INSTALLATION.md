@@ -27,8 +27,21 @@ The result must be the same as in `SHA256SUMS.txt`. If it is not, delete the fil
 
 ## Administrator rights
 
-PC Inspect starts without them. Only the health data of SATA drives needs them; the Diagnostics page offers a restart
-and explains why.
+PC Inspect starts without them. Only the health data of SATA drives and the optional processor temperature need them;
+the program offers a restart and explains why.
+
+## Processor temperature (optional)
+
+Windows does not offer this value, so it is off by default. To see it on your own computer:
+
+1. Download PawnIO from [pawnio.eu](https://pawnio.eu) and install the official, signed edition. It is a separate
+   project; PC Inspect neither contains nor downloads the driver. Use version 2.2.0 or newer.
+2. In PC Inspect open Settings, **Processor temperature**, and turn it on.
+3. Restart PC Inspect as administrator when it offers this.
+
+It works with Intel processors that have a package sensor and with AMD Ryzen or newer. Do not install a driver on a
+computer that is not yours without the owner's permission. Some games with anti-cheat may refuse to start while it is
+installed. Remove PawnIO in Windows Settings when you no longer need it.
 
 ## Data and removal
 

@@ -13,6 +13,7 @@ Unsupported or Unknown. Data that could not be read is never Passed.
 | Drive temperature | SSD 70 °C, hard disk 55 °C | | project convention, below common limits |
 | Drive: verdict only, no counters | result is Unknown | | a verdict alone is not evidence of health |
 | Graphics temperature | 90 °C | | project convention |
+| Processor temperature, when switched on | 95 °C | | project convention; some processors are designed to reach it under full load |
 | Battery capacity left | below 80% | below 60% | 80% is the usual warranty limit; 60% is a project convention |
 | Laptop without a battery | yes | | |
 | Memory below rated speed | more than 50 MT/s | | firmware table |

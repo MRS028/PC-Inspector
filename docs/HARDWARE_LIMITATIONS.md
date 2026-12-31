@@ -2,7 +2,7 @@
 
 | Information | Interface used | Limitation |
 |---|---|---|
-| CPU temperature | none | No documented user-mode API. See ADR-4. ACPI thermal zones are shown separately and labelled as such, because they are often static or measure another location |
+| CPU temperature | PawnIO driver, optional | No documented user-mode API. Off by default; needs a driver the user installs and administrator rights, see ADR-9. Intel with a package sensor and AMD Ryzen or newer only. ACPI thermal zones are shown separately and labelled as such, because they are often static or measure another location |
 | CPU TDP | none | Not exposed by CPUID or SMBIOS. Reported as not supported rather than guessed |
 | CPU current clock | PDH `% Processor Performance` x base clock | An average over all cores for the sampling interval |
 | CPU throttling | PDH `Performance Limit Flags` | Shows firmware / OS imposed limits. Not populated on all systems |
