@@ -3,7 +3,7 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-31
 
 ### Added
 
@@ -18,7 +18,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Assessment methodology version 2: a difference from what the seller said is listed as a finding. The score formula is
   the same.
 
-## [0.1.0] - Unreleased
+### Known limitations
+
+- Benchmark results, error messages and names of parts are in English.
+- Processor temperature is not available, because Windows offers no safe interface for it.
+- There is no graphics benchmark.
+- The files are not digitally signed.
+
+## [0.1.0] - 2026-12-31
 
 ### Added
 

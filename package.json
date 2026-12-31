@@ -1,6 +1,6 @@
 {
   "name": "pc-inspect",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline PC hardware inspection and buying assistant for Windows",
   "license": "MIT",
   "private": true,
