@@ -30,7 +30,7 @@ The files are **not digitally signed**. SmartScreen can show "Windows protected 
 unknown. This is expected. Download only from the Releases page of this repository, and compare the checksum:
 
 ```powershell
-Get-FileHash .\PC-Inspect-0.2.0-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\PC-Inspect-0.3.0-x64-setup.exe -Algorithm SHA256
 ```
 
 The result must be the same as in `SHA256SUMS.txt`. If it is not, delete the file.
