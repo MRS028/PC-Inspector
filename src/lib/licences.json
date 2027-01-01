@@ -655,6 +655,11 @@
     "licence": "Apache-2.0 OR MIT"
   },
   {
+    "name": "constant_time_eq",
+    "version": "0.6.2",
+    "licence": "CC0-1.0 OR MIT-0 OR Apache-2.0"
+  },
+  {
     "name": "cookie",
     "version": "0.18.4",
     "licence": "MIT OR Apache-2.0"
@@ -2325,6 +2330,11 @@
     "licence": "MIT"
   },
   {
+    "name": "typed-path",
+    "version": "0.13.0",
+    "licence": "MIT OR Apache-2.0"
+  },
+  {
     "name": "typeid",
     "version": "1.0.3",
     "licence": "MIT OR Apache-2.0"
@@ -2770,6 +2780,16 @@
     "licence": "Unicode-3.0"
   },
   {
+    "name": "zeroize",
+    "version": "1.9.2",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "zeroize_derive",
+    "version": "1.5.0",
+    "licence": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "zerotrie",
     "version": "0.2.5",
     "licence": "Unicode-3.0"
@@ -2783,6 +2803,11 @@
     "name": "zerovec-derive",
     "version": "0.11.7",
     "licence": "Unicode-3.0"
+  },
+  {
+    "name": "zip",
+    "version": "9.10.1",
+    "licence": "MIT"
   },
   {
     "name": "zlib-rs",

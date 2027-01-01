@@ -1,12 +1,13 @@
 import { mockIPC, clearMocks } from "@tauri-apps/api/mocks";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
-import type { InspectionDocument, InspectionInput, Inventory, LiveSample, Settings } from "@/ipc/model";
+import type { InspectionDocument, InspectionInput, Inventory, LiveSample, Settings, UpdateInfo } from "@/ipc/model";
 import { EMPTY_DRAFT, useDraft } from "@/lib/draft";
 import { useNotifications } from "@/lib/notifications";
 import { PHYSICAL_ITEMS } from "@/lib/physical";
+import { useInstall } from "@/lib/updates";
 import { inspection, inventory, missing } from "./data";
 
 const settings: Settings = {
@@ -15,6 +16,7 @@ const settings: Settings = {
   live_monitoring: false,
   refresh_ms: 2000,
   show_identifiers: false,
+  check_updates: true,
   privacy: { include_serials: false, include_mac: false, include_ip: false, include_hostname: false },
   report: { business_name: "", inspector_name: "", include_benchmarks: true, include_smart_attributes: true },
 };
@@ -252,6 +254,66 @@ describe("reports", () => {
     await userEvent.click(await screen.findByRole("button", { name: "View" }));
     const frame = await screen.findByTitle("Report");
     expect(frame.getAttribute("sandbox")).toBe("");
+  });
+});
+
+describe("updates", () => {
+  const release: UpdateInfo = {
+    version: "9.1.0",
+    published_at: "2027-01-01T00:00:00Z",
+    notes: "### Added\n\n- A long line\n  that goes on",
+    size_bytes: 21_000_000,
+  };
+  const checks = () => calls.mock.calls.filter(([c]) => c === "check_update").length;
+  const connect = (online: boolean) => {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
+    act(() => void window.dispatchEvent(new Event(online ? "online" : "offline")));
+  };
+  const button = () => screen.findByRole("button", { name: "Update" });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    useInstall.setState({ progress: null, error: null });
+  });
+
+  it("activates the button when a connection appears and installs after a confirmation", async () => {
+    connect(false);
+    start("/", inventory("laptop"), inspection(), { check_update: release });
+    expect(await button()).toHaveProperty("disabled", true);
+    await screen.findByText(/ThinkPad T14/);
+    expect(checks()).toBe(0);
+    connect(true);
+    await waitFor(async () => expect(await button()).toHaveProperty("disabled", false));
+    await userEvent.click(await button());
+    const dialog = await screen.findByRole("dialog", { name: "Version 9.1.0 is available" });
+    expect(within(dialog).getByText("A long line that goes on")).toBeTruthy();
+    expect(calls.mock.calls.some(([c]) => c === "install_update")).toBe(false);
+    await userEvent.click(within(dialog).getByRole("button", { name: "Update now" }));
+    expect(calls.mock.calls.some(([c]) => c === "install_update")).toBe(true);
+  });
+  it("keeps the button off without a newer version, and stays quiet when GitHub cannot be reached", async () => {
+    start("/", inventory("laptop"), inspection(), { check_update: new Error("GitHub could not be reached.") });
+    await waitFor(() => expect(checks()).toBe(1));
+    expect(await button()).toHaveProperty("disabled", true);
+    expect(screen.queryByText("GitHub could not be reached.")).toBeNull();
+  });
+  it("shows why an update failed and allows another try", async () => {
+    start("/", inventory("laptop"), inspection(), {
+      check_update: release,
+      install_update: new Error("The download does not match."),
+    });
+    await waitFor(async () => expect(await button()).toHaveProperty("disabled", false));
+    await userEvent.click(await button());
+    await userEvent.click(await screen.findByRole("button", { name: "Update now" }));
+    expect(await screen.findByText("The download does not match.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Update now" })).toBeTruthy();
+  });
+  it("asks nobody when it is switched off, except by hand", async () => {
+    start("/settings", inventory("laptop"), inspection(), { get_settings: { ...settings, check_updates: false } });
+    await userEvent.click(await screen.findByRole("tab", { name: "About" }));
+    expect(checks()).toBe(0);
+    await userEvent.click(await screen.findByRole("button", { name: "Check now" }));
+    expect(await screen.findByText("No newer version has been found.")).toBeTruthy();
+    expect(checks()).toBe(1);
   });
 });
 

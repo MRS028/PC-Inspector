@@ -19,7 +19,7 @@ import { SettingsPage } from "@/pages/settings";
 
 const createClient = () =>
   new QueryClient({
-    // Everything is local, so the browser's idea of being online must never pause a query.
+    // Everything but the update check is local, so the browser's idea of being online must never pause a query.
     defaultOptions: {
       queries: { networkMode: "always", retry: false, refetchOnWindowFocus: false },
       mutations: { networkMode: "always" },
