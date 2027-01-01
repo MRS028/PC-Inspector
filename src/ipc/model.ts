@@ -28,7 +28,15 @@ coverage_percent: number, areas: Array<AreaScore>, fit: Array<FitItem>,
 /**
  * Only what the user entered as told by the seller.
  */
-claims: Array<ClaimCheck>, risks: Array<Risk>, 
+claims: Array<ClaimCheck>, 
+/**
+ * Every measured or recorded value next to what it should be.
+ */
+results: Array<TestResult>, 
+/**
+ * How well the computer suits each kind of use, without any input.
+ */
+uses: Array<UseFit>, risks: Array<Risk>, 
 /**
  * For the seller, based on the findings and on how the computer is sold.
  */
@@ -255,6 +263,12 @@ export type StorageInfo = { drives: Array<Drive>, volumes: Array<Volume>, };
 
 export type SystemInfo = { manufacturer: Reading<string>, model: Reading<string>, family: Reading<string>, form_factor: Reading<FormFactor>, serial: Reading<string>, hostname: Reading<string>, };
 
+export type TestResult = { id: string, title: string, found: string, expected: string, 
+/**
+ * Not tested, unknown, or the result of the comparison.
+ */
+status: Status, };
+
 export type Theme = "system" | "light" | "dark";
 
 export type ThermalZone = { name: string, celsius: number, };
@@ -270,6 +284,16 @@ cautions: Array<string>, };
 export type UpgradePart = "memory" | "storage" | "graphics" | "processor" | "battery";
 
 export type Usage = "office" | "programming" | "web_development" | "ai_ml" | "gaming" | "video_editing" | "education" | "everyday";
+
+export type UseFit = { usage: Usage, 
+/**
+ * The weakest part decides.
+ */
+level: FitLevel, 
+/**
+ * The parts that are not at the recommended level.
+ */
+limits: Array<FitItem>, };
 
 export type Verdict = "no_concerns_found" | "check_concerns" | "serious_concerns" | "not_enough_information";
 

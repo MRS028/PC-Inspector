@@ -533,6 +533,12 @@ model! {
         /// Only what the user entered as told by the seller.
         #[serde(default)]
         pub claims: Vec<ClaimCheck>,
+        /// Every measured or recorded value next to what it should be.
+        #[serde(default)]
+        pub results: Vec<TestResult>,
+        /// How well the computer suits each kind of use, without any input.
+        #[serde(default)]
+        pub uses: Vec<UseFit>,
         pub risks: Vec<Risk>,
         /// For the seller, based on the findings and on how the computer is sold.
         #[serde(default)]
@@ -572,6 +578,23 @@ model! {
         pub found: String,
         pub minimum: String,
         pub recommended: String,
+    }
+
+    pub struct TestResult {
+        pub id: String,
+        pub title: String,
+        pub found: String,
+        pub expected: String,
+        /// Not tested, unknown, or the result of the comparison.
+        pub status: Status,
+    }
+
+    pub struct UseFit {
+        pub usage: Usage,
+        /// The weakest part decides.
+        pub level: FitLevel,
+        /// The parts that are not at the recommended level.
+        pub limits: Vec<FitItem>,
     }
 
     pub struct Risk {

@@ -3,11 +3,14 @@
 //! The score is a weighted mean of areas. Each area starts at 100 and loses points only for listed reasons.
 //! What could not be checked reduces the coverage and never the score.
 
-use crate::explain::{CLAIM, FIT, LOW_PRICE, NEW_BUT_USED, NO_WARRANTY, PHYSICAL, SPEED_DROP, explain};
+use crate::explain::{
+    CLAIM, FIT, LOW_PRICE, NEW_BUT_USED, NO_WARRANTY, PHYSICAL, SLOW_DRIVE, SLOW_MEMORY, SPEED_DROP, explain,
+};
 use crate::model::*;
+use crate::results::{self, HELD};
 use crate::{claims, upgrade};
 
-pub const METHODOLOGY_VERSION: u32 = 2;
+pub const METHODOLOGY_VERSION: u32 = 3;
 const CRITICAL: u32 = 70;
 const WARNING: u32 = 25;
 const FAILED: u32 = 30;
@@ -16,8 +19,6 @@ const BELOW_MINIMUM: u32 = 30;
 const BELOW_RECOMMENDED: u32 = 10;
 /// Below this share of evidence no score is given.
 const ENOUGH: u32 = 50;
-/// Lowest share of its speed that a processor should hold under constant load.
-const HELD: f64 = 85.0;
 
 pub const DISCLAIMER: &str = "This assessment covers what software can read and what you entered. It cannot replace a \
 complete physical inspection or professional hardware testing, and it is never a guarantee.";
@@ -116,6 +117,8 @@ pub fn assess(
         let text = format!("Found: {}. The chosen use needs at least {}.", f.found, f.minimum);
         Found::new(FIT, Status::Warning, format!("{} is below the minimum", f.component), text)
     }));
+    let results = results::compare(inventory, benchmarks);
+    found.extend(slow(&results));
     found.sort_by_key(|f| if f.risk.status == Status::Critical { 0 } else { 1 });
     let questions = questions(inventory, input.deal.as_ref(), &found);
     let risks: Vec<Risk> = found.into_iter().map(|f| f.risk).collect();
@@ -141,6 +144,8 @@ pub fn assess(
         areas,
         fit,
         claims,
+        results,
+        uses: uses(inventory),
         questions,
         missing: missing(inventory, diagnostics, benchmarks, input),
         price: price(input.deal.as_ref(), critical),
@@ -373,6 +378,45 @@ fn fit(inv: &Inventory, usage: Usage) -> Vec<FitItem> {
         out.push(item("Dedicated graphics memory", memory, needs.graphics_gb, "GB"));
     }
     out
+}
+
+const USAGES: [Usage; 8] = [
+    Usage::Everyday,
+    Usage::Education,
+    Usage::Office,
+    Usage::WebDevelopment,
+    Usage::Programming,
+    Usage::Gaming,
+    Usage::VideoEditing,
+    Usage::AiMl,
+];
+
+/// All kinds of use at once, so nobody has to choose one first.
+fn uses(inv: &Inventory) -> Vec<UseFit> {
+    let one = |usage| {
+        let parts = fit(inv, usage);
+        let any = |level| parts.iter().any(|p| p.level == level);
+        // One part that is too weak is enough to say no, even when another part is not known.
+        let level = [FitLevel::Below, FitLevel::Unknown, FitLevel::Minimum].into_iter().find(|l| any(*l));
+        UseFit {
+            usage,
+            level: level.unwrap_or(FitLevel::Recommended),
+            limits: parts.into_iter().filter(|p| p.level != FitLevel::Recommended).collect(),
+        }
+    };
+    USAGES.into_iter().map(one).collect()
+}
+
+/// Speed tests below the normal range. The processor under load is a finding of its own, because it costs points.
+fn slow(all: &[TestResult]) -> Vec<Found> {
+    let of = |ids: &[&str], rule, title: &str| {
+        let r = all.iter().find(|r| ids.contains(&r.id.as_str()) && r.status == Status::Warning)?;
+        let text = format!("Measured: {}. Normal is {}.", r.found, r.expected);
+        Some(Found::new(rule, Status::Warning, title, text))
+    };
+    let drive = of(&[results::FILES, results::ACCESS], SLOW_DRIVE, "The drive is slower than normal");
+    let memory = of(&[results::MEMORY], SLOW_MEMORY, "The memory is slower than normal");
+    drive.into_iter().chain(memory).collect()
 }
 
 /// In decimal gigabytes, as printed on the drive; 0 when all drives are known and none is an SSD.
@@ -692,6 +736,47 @@ mod tests {
         assert_eq!(level(Usage::AiMl, "Memory"), Some(FitLevel::Below));
         assert_eq!(level(Usage::Office, "Dedicated graphics memory"), None);
         assert!(fit(&fixtures::minimal(), Usage::Gaming).iter().all(|f| f.level == FitLevel::Unknown));
+    }
+
+    #[test]
+    fn every_use_is_judged_without_input() {
+        let a = go(&fixtures::laptop(), &InspectionInput::default());
+        assert_eq!(a.uses.len(), 8);
+        let of = |usage| a.uses.iter().find(|u| u.usage == usage).unwrap();
+        assert_eq!((of(Usage::Everyday).level, of(Usage::Everyday).limits.len()), (FitLevel::Recommended, 0));
+        assert_eq!(of(Usage::Gaming).level, FitLevel::Below);
+        assert!(of(Usage::Gaming).limits.iter().any(|p| p.component == "Dedicated graphics memory"));
+        let nothing = go(&fixtures::minimal(), &InspectionInput::default());
+        assert!(nothing.uses.iter().all(|u| u.level == FitLevel::Unknown));
+    }
+
+    #[test]
+    fn a_slow_drive_is_a_finding_and_costs_no_points() {
+        let inv = fixtures::laptop();
+        let run = |value| BenchmarkRun {
+            id: String::new(),
+            at: String::new(),
+            suite_version: 1,
+            kind: BenchmarkKind::StorageSequential,
+            config: "512 MiB file on C:, 3 s per test".into(),
+            metrics: vec![Metric {
+                id: "storage_read".into(),
+                label: "Sequential read".into(),
+                value,
+                unit: "MB/s".into(),
+                higher_is_better: true,
+            }],
+            elapsed_ms: 1,
+            temperature_start_c: None,
+            temperature_end_c: None,
+            cpu_model: None,
+        };
+        let of = |value| assess(&inv, &diagnostics::evaluate(&inv, None), &[run(value)], &InspectionInput::default());
+        let (slow, fast) = (of(90.0), of(2000.0));
+        let found = |a: &Assessment| a.risks.iter().any(|r| r.title.contains("slower than normal"));
+        assert!(found(&slow) && !found(&fast));
+        assert!(slow.risks.iter().all(|r| !r.meaning.is_empty() && !r.action.is_empty()));
+        assert_eq!(slow.score, fast.score);
     }
 
     #[test]

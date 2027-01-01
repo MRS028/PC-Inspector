@@ -239,6 +239,7 @@ fn full(doc: &InspectionDocument, preferences: &ReportPreferences) -> Vec<Sectio
     let mut sections = vec![summary(doc)];
     if let Some(a) = &doc.assessment {
         sections.extend(glance(a));
+        sections.extend(measured(a));
         sections.extend(assessment(a, doc.deal.as_ref()));
     }
     sections.push(diagnostics(doc));
@@ -306,6 +307,61 @@ fn glance(a: &Assessment) -> Option<Section> {
     };
     let all: Vec<_> = a.areas.iter().filter(|x| !x.plain.is_empty()).map(finding).collect();
     (!all.is_empty()).then(|| Section { title: "At a glance".into(), blocks: vec![Block::Findings(all)] })
+}
+
+fn usage_name(usage: Usage) -> &'static str {
+    match usage {
+        Usage::Office => "Office and productivity",
+        Usage::Programming => "Programming",
+        Usage::WebDevelopment => "Web development",
+        Usage::AiMl => "AI and machine learning",
+        Usage::Gaming => "Gaming",
+        Usage::VideoEditing => "Video editing",
+        Usage::Education => "General education",
+        Usage::Everyday => "Everyday use",
+    }
+}
+
+fn level_name(level: FitLevel) -> &'static str {
+    match level {
+        FitLevel::Recommended => "Good",
+        FitLevel::Minimum => "Enough",
+        FitLevel::Below => "Too little",
+        FitLevel::Unknown => "Not known",
+    }
+}
+
+/// Reports of older versions have neither of these.
+fn measured(a: &Assessment) -> Vec<Section> {
+    let mut out = vec![];
+    if !a.results.is_empty() {
+        let row = |r: &TestResult| {
+            let result = match r.status {
+                Status::Passed => "Good",
+                Status::Warning => "Careful",
+                Status::Critical => "Problem",
+                Status::NotTested => "Not tested",
+                _ => "Not known",
+            };
+            vec![r.title.clone(), r.found.clone(), r.expected.clone(), result.into()]
+        };
+        let table = Block::Table {
+            columns: columns(&["Test", "This computer", "Should be", "Result"]),
+            rows: a.results.iter().map(row).collect(),
+        };
+        out.push(Section { title: "Test results".into(), blocks: vec![table] });
+    }
+    if !a.uses.is_empty() {
+        let row = |u: &UseFit| {
+            let limits: Vec<_> = u.limits.iter().map(|l| format!("{}: {}", l.component, l.found)).collect();
+            let limits = if limits.is_empty() { "None".into() } else { limits.join("\n") };
+            vec![usage_name(u.usage).into(), level_name(u.level).into(), limits]
+        };
+        let table =
+            Block::Table { columns: columns(&["Use", "Result", "Limited by"]), rows: a.uses.iter().map(row).collect() };
+        out.push(Section { title: "What it is good for".into(), blocks: vec![table] });
+    }
+    out
 }
 
 fn claims(a: &Assessment) -> Option<Section> {
@@ -417,16 +473,6 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
     out.push(Section { title: "How the score is made".into(), blocks });
     if let Some(deal) = deal {
         let money = |v: Option<f64>| v.map_or("Not entered".into(), |v| format!("{v:.0} {}", deal.currency));
-        let usage = match deal.usage {
-            Usage::Office => "Office and productivity",
-            Usage::Programming => "Programming",
-            Usage::WebDevelopment => "Web development",
-            Usage::AiMl => "AI and machine learning",
-            Usage::Gaming => "Gaming",
-            Usage::VideoEditing => "Video editing",
-            Usage::Education => "General education",
-            Usage::Everyday => "Everyday use",
-        };
         let condition = match deal.condition {
             Condition::New => "New",
             Condition::Used => "Used",
@@ -440,7 +486,7 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
         let mut blocks = vec![
             fields([
                 ("Sold as", condition.into()),
-                ("Intended use", usage.into()),
+                ("Intended use", usage_name(deal.usage).into()),
                 ("Asking price", money(deal.price)),
                 ("Usual local price", money(deal.reference_price)),
                 ("Warranty", warranty),
@@ -449,13 +495,13 @@ fn assessment(a: &Assessment, deal: Option<&Deal>) -> Vec<Section> {
         ];
         if !a.fit.is_empty() {
             let rows = a.fit.iter().map(|f| {
-                let level = match f.level {
-                    FitLevel::Recommended => "Good",
-                    FitLevel::Minimum => "Enough",
-                    FitLevel::Below => "Too little",
-                    FitLevel::Unknown => "Not known",
-                };
-                vec![f.component.clone(), f.found.clone(), f.minimum.clone(), f.recommended.clone(), level.into()]
+                vec![
+                    f.component.clone(),
+                    f.found.clone(),
+                    f.minimum.clone(),
+                    f.recommended.clone(),
+                    level_name(f.level).into(),
+                ]
             });
             blocks.push(Block::Table {
                 columns: columns(&["For this use", "Found", "At least", "Better", "Result"]),

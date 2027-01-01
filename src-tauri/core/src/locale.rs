@@ -144,6 +144,12 @@ fn assessment(language: Language, a: &mut Assessment) {
         [&mut f.component, &mut f.found, &mut f.minimum, &mut f.recommended].into_iter().for_each(t);
     }
     a.claims.iter_mut().for_each(|c| t(&mut c.found));
+    for r in &mut a.results {
+        [&mut r.title, &mut r.found, &mut r.expected].into_iter().for_each(t);
+    }
+    for f in a.uses.iter_mut().flat_map(|u| &mut u.limits) {
+        [&mut f.component, &mut f.found, &mut f.minimum, &mut f.recommended].into_iter().for_each(t);
+    }
     for r in &mut a.risks {
         [&mut r.title, &mut r.text, &mut r.meaning, &mut r.action].into_iter().for_each(t);
     }
@@ -198,12 +204,16 @@ mod tests {
     use std::path::Path;
 
     /// Names, units and formats that are the same in Bangla, and texts that are never shown on their own.
-    const SAME: [&str; 20] = [
+    const SAME: [&str; 23] = [
         "Basic Display",
         "Basic Render",
         "GB",
         "KB",
         "MT/s",
+        "MB/s",
+        "IOPS",
+        // Part of the configuration of a speed test.
+        " on",
         "LPDDR",
         "M.2 socket 2",
         "M.2 socket 3",
@@ -267,7 +277,7 @@ mod tests {
         let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
         let read = |path: &Path| fs::read_to_string(path).unwrap().replace("\r\n", "\n");
         let mut missing = vec![];
-        for file in ["diagnostics", "assessment", "explain", "claims", "upgrade", "report/view"] {
+        for file in ["diagnostics", "assessment", "explain", "claims", "results", "upgrade", "report/view"] {
             for text in literals(&read(&folder.join(format!("{file}.rs")))) {
                 let letters = text.replace("{}", "").chars().filter(char::is_ascii_alphabetic).count();
                 let shown = text.contains(' ') || text.starts_with(|c: char| c.is_ascii_uppercase());
@@ -317,6 +327,8 @@ mod tests {
             "নজর দেওয়া দরকার: 12টি নষ্ট সেক্টর বদলানো হয়েছে, 50000 ঘণ্টা চলেছে।"
         );
         assert_eq!(bn("Drive health: Samsung SSD 980"), "ড্রাইভের হেলথ: Samsung SSD 980");
+        assert_eq!(bn("1000 MB/s or more"), "1000 MB/s বা বেশি");
+        assert_eq!(bn("Unexpected shutdowns in 30 days"), "গত 30 দিনে হঠাৎ বন্ধ হওয়া");
         assert_eq!(bn("Something nobody translated"), "Something nobody translated");
         assert_eq!(bn("A {0} from outside"), "A {0} from outside");
         assert_eq!(text(Language::En, "Memory"), "Memory");

@@ -1,5 +1,5 @@
 {
-  "app_version": "0.1.0",
+  "app_version": "0.3.0",
   "assessment": {
     "areas": [
       {
@@ -46,7 +46,7 @@
     "disclaimer": "This assessment covers what software can read and what you entered. It cannot replace a complete physical inspection or professional hardware testing, and it is never a guarantee.",
     "fit": [],
     "headline": "Only 0% could be judged so far. Complete the missing checks first.",
-    "methodology_version": 2,
+    "methodology_version": 3,
     "missing": [
       "Memory test: No stored result of Windows Memory Diagnostic. Start it here; the computer restarts and the test takes 10 minutes or more.",
       "Physical check not done: Dead pixels, Screen colours, Screen uniformity, Keyboard, Touchpad, Speakers, Microphone, Webcam, Audio jack, USB ports, HDMI and DisplayPort, Charging port, Wi-Fi, Bluetooth, Body, Hinges, Fan noise.",
@@ -65,6 +65,36 @@
       "Was it ever opened or repaired? Which parts were changed?",
       "Do you still have the invoice or the box?",
       "Can I bring it back within a few days if a fault appears?"
+    ],
+    "results": [
+      {
+        "expected": "85% or more",
+        "found": "Not tested",
+        "id": "cpu.held",
+        "status": "not_tested",
+        "title": "Processor speed kept under load"
+      },
+      {
+        "expected": "Not known",
+        "found": "Not tested",
+        "id": "memory.read",
+        "status": "not_tested",
+        "title": "Memory reading speed"
+      },
+      {
+        "expected": "Not known",
+        "found": "Not tested",
+        "id": "storage.read",
+        "status": "not_tested",
+        "title": "Drive speed, large files"
+      },
+      {
+        "expected": "Not known",
+        "found": "Not tested",
+        "id": "storage.random_read",
+        "status": "not_tested",
+        "title": "Drive speed, small files"
+      }
     ],
     "risks": [],
     "score": null,
@@ -105,14 +135,253 @@
         "summary": "The firmware does not name the processor socket."
       }
     ],
+    "uses": [
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "2 cores",
+            "recommended": "4 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "8 GB",
+            "recommended": "8 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "120 GB",
+            "recommended": "240 GB"
+          }
+        ],
+        "usage": "everyday"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "2 cores",
+            "recommended": "4 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "8 GB",
+            "recommended": "8 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "120 GB",
+            "recommended": "240 GB"
+          }
+        ],
+        "usage": "education"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "2 cores",
+            "recommended": "4 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "8 GB",
+            "recommended": "16 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "120 GB",
+            "recommended": "240 GB"
+          }
+        ],
+        "usage": "office"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "4 cores",
+            "recommended": "6 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "8 GB",
+            "recommended": "16 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "240 GB",
+            "recommended": "480 GB"
+          }
+        ],
+        "usage": "web_development"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "4 cores",
+            "recommended": "8 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "16 GB",
+            "recommended": "32 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "240 GB",
+            "recommended": "480 GB"
+          }
+        ],
+        "usage": "programming"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "4 cores",
+            "recommended": "6 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "16 GB",
+            "recommended": "32 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "480 GB",
+            "recommended": "960 GB"
+          },
+          {
+            "component": "Dedicated graphics memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "6 GB",
+            "recommended": "8 GB"
+          }
+        ],
+        "usage": "gaming"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "6 cores",
+            "recommended": "8 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "16 GB",
+            "recommended": "32 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "480 GB",
+            "recommended": "960 GB"
+          },
+          {
+            "component": "Dedicated graphics memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "4 GB",
+            "recommended": "8 GB"
+          }
+        ],
+        "usage": "video_editing"
+      },
+      {
+        "level": "unknown",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "6 cores",
+            "recommended": "8 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "32 GB",
+            "recommended": "64 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "480 GB",
+            "recommended": "960 GB"
+          },
+          {
+            "component": "Dedicated graphics memory",
+            "found": "Unavailable",
+            "level": "unknown",
+            "minimum": "8 GB",
+            "recommended": "16 GB"
+          }
+        ],
+        "usage": "ai_ml"
+      }
+    ],
     "verdict": "not_enough_information"
   },
   "benchmarks": [],
-  "created_at": "2026-12-31T03:32:10+00:00",
+  "created_at": "2027-01-01T12:20:13+00:00",
   "deal": null,
   "diagnostics": [
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "cpu",
       "facts": [],
       "id": "cpu.identity",
@@ -122,7 +391,7 @@
       "title": "Processor identification"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "gpu",
       "facts": [],
       "id": "gpu.identity",
@@ -132,7 +401,7 @@
       "title": "Graphics identification"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "memory",
       "facts": [],
       "id": "memory.configuration",
@@ -142,7 +411,7 @@
       "title": "Memory configuration"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "memory",
       "facts": [],
       "id": "memory.test",
@@ -152,7 +421,7 @@
       "title": "Memory test"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "storage",
       "facts": [],
       "id": "storage.health",
@@ -162,7 +431,7 @@
       "title": "Drive health"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "battery",
       "facts": [],
       "id": "battery.capacity",
@@ -172,7 +441,7 @@
       "title": "Battery capacity"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "system",
       "facts": [],
       "id": "system.devices",
@@ -183,7 +452,7 @@
     }
   ],
   "format": "pc-inspect/inspection",
-  "id": "fd4cb4d6-b1aa-4b52-a4e3-88faa074f473",
+  "id": "f03ee42d-e02e-42a5-9a3d-11ff5eb25ed3",
   "inventory": {
     "batteries": {
       "reason": "Hardware can only be inspected on Windows.",

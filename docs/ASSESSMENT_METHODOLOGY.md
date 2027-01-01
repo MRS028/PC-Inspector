@@ -1,6 +1,6 @@
 # Assessment methodology
 
-Methodology version **2**. The rules live in `src-tauri/core/src/assessment.rs`; the number changes when they change.
+Methodology version **3**. The rules live in `src-tauri/core/src/assessment.rs`; the number changes when they change.
 There is no learned model and no hidden weight: the Buying assistant shows every deduction.
 
 ## Score
@@ -49,6 +49,25 @@ No verdict says that a purchase is safe.
 | AI and machine learning | 6 / 8 | 32 / 64 | 480 / 960 | 8 / 16 |
 
 These values are conventions of this project. They do not consider the generation of a processor or a graphics card.
+
+The easy check judges all eight uses at once. The weakest part decides the result of a use.
+
+## Test results
+
+`results.rs` puts each value next to the value it should have. The limits of recorded values are those of
+[DIAGNOSTIC_RULES.md](DIAGNOSTIC_RULES.md). The limits of the speed tests are:
+
+| Test | Should be |
+|---|---|
+| Processor speed kept under 10 seconds of load | 85% or more |
+| Memory reading speed | 40% of the peak of one module (configured MT/s × 8 bytes) or more |
+| Drive, large files | NVMe SSD 1000 MB/s, SATA SSD 250 MB/s, hard disk 60 MB/s or more |
+| Drive, small files | SSD 2500, hard disk 40 accesses per second or more |
+
+These limits are conventions of this project for the tests in [BENCHMARK_METHODOLOGY.md](BENCHMARK_METHODOLOGY.md), not
+promises of a manufacturer. They are low on purpose, so a power saving mode does not look like a fault. The kind of drive
+comes from the drive that held the test file; a drive of unknown kind is not judged. A slow drive or memory is listed as a
+warning and costs no points. A test that was not run is shown as "Not tested", never as good.
 
 ## Price
 

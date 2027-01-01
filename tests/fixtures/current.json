@@ -1,5 +1,5 @@
 {
-  "app_version": "0.1.0",
+  "app_version": "0.3.0",
   "assessment": {
     "areas": [
       {
@@ -135,7 +135,7 @@
       }
     ],
     "headline": "4 point(s) to check or to use when you agree on a price.",
-    "methodology_version": 2,
+    "methodology_version": 3,
     "missing": [
       "Memory test: No stored result of Windows Memory Diagnostic. Start it here; the computer restarts and the test takes 10 minutes or more.",
       "Charging: Running on battery. Connect the charger to test charging.",
@@ -158,6 +158,92 @@
       "Do you still have the invoice or the box?",
       "Can I bring it back within a few days if a fault appears?",
       "Is this the original charger, and is it part of the sale?"
+    ],
+    "results": [
+      {
+        "expected": "80% or more",
+        "found": "76%",
+        "id": "battery.0.capacity",
+        "status": "warning",
+        "title": "Battery capacity left"
+      },
+      {
+        "expected": "No damage",
+        "found": "No damage",
+        "id": "storage.0.health",
+        "status": "passed",
+        "title": "Drive health: SAMSUNG MZVLB512HBJQ-000L7"
+      },
+      {
+        "expected": "Below 80%",
+        "found": "14%",
+        "id": "storage.0.life",
+        "status": "passed",
+        "title": "Drive life used: SAMSUNG MZVLB512HBJQ-000L7"
+      },
+      {
+        "expected": "Below 70 °C",
+        "found": "41 °C",
+        "id": "storage.0.temperature",
+        "status": "passed",
+        "title": "Drive temperature: SAMSUNG MZVLB512HBJQ-000L7"
+      },
+      {
+        "expected": "85% or more",
+        "found": "Not tested",
+        "id": "cpu.held",
+        "status": "not_tested",
+        "title": "Processor speed kept under load"
+      },
+      {
+        "expected": "10240 MB/s or more",
+        "found": "Not tested",
+        "id": "memory.read",
+        "status": "not_tested",
+        "title": "Memory reading speed"
+      },
+      {
+        "expected": "1000 MB/s or more",
+        "found": "Not tested",
+        "id": "storage.read",
+        "status": "not_tested",
+        "title": "Drive speed, large files"
+      },
+      {
+        "expected": "2500 IOPS or more",
+        "found": "Not tested",
+        "id": "storage.random_read",
+        "status": "not_tested",
+        "title": "Drive speed, small files"
+      },
+      {
+        "expected": "0",
+        "found": "0",
+        "id": "events.hardware",
+        "status": "passed",
+        "title": "Hardware errors in 30 days"
+      },
+      {
+        "expected": "0",
+        "found": "0",
+        "id": "events.disk",
+        "status": "passed",
+        "title": "Drive errors in 30 days"
+      },
+      {
+        "expected": "2 or fewer",
+        "found": "1",
+        "id": "events.shutdowns",
+        "status": "passed",
+        "title": "Unexpected shutdowns in 30 days"
+      },
+      {
+        "expected": "0",
+        "found": "0",
+        "id": "system.devices",
+        "status": "passed",
+        "title": "Devices with a problem"
+      }
     ],
     "risks": [
       {
@@ -276,10 +362,162 @@
         "summary": "The battery holds 76% of its original charge. A new battery restores the running time."
       }
     ],
+    "uses": [
+      {
+        "level": "recommended",
+        "limits": [],
+        "usage": "everyday"
+      },
+      {
+        "level": "recommended",
+        "limits": [],
+        "usage": "education"
+      },
+      {
+        "level": "recommended",
+        "limits": [],
+        "usage": "office"
+      },
+      {
+        "level": "minimum",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "4 cores",
+            "level": "minimum",
+            "minimum": "4 cores",
+            "recommended": "6 cores"
+          }
+        ],
+        "usage": "web_development"
+      },
+      {
+        "level": "minimum",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "4 cores",
+            "level": "minimum",
+            "minimum": "4 cores",
+            "recommended": "8 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "16 GB",
+            "level": "minimum",
+            "minimum": "16 GB",
+            "recommended": "32 GB"
+          }
+        ],
+        "usage": "programming"
+      },
+      {
+        "level": "below",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "4 cores",
+            "level": "minimum",
+            "minimum": "4 cores",
+            "recommended": "6 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "16 GB",
+            "level": "minimum",
+            "minimum": "16 GB",
+            "recommended": "32 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "512 GB",
+            "level": "minimum",
+            "minimum": "480 GB",
+            "recommended": "960 GB"
+          },
+          {
+            "component": "Dedicated graphics memory",
+            "found": "0 GB",
+            "level": "below",
+            "minimum": "6 GB",
+            "recommended": "8 GB"
+          }
+        ],
+        "usage": "gaming"
+      },
+      {
+        "level": "below",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "4 cores",
+            "level": "below",
+            "minimum": "6 cores",
+            "recommended": "8 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "16 GB",
+            "level": "minimum",
+            "minimum": "16 GB",
+            "recommended": "32 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "512 GB",
+            "level": "minimum",
+            "minimum": "480 GB",
+            "recommended": "960 GB"
+          },
+          {
+            "component": "Dedicated graphics memory",
+            "found": "0 GB",
+            "level": "below",
+            "minimum": "4 GB",
+            "recommended": "8 GB"
+          }
+        ],
+        "usage": "video_editing"
+      },
+      {
+        "level": "below",
+        "limits": [
+          {
+            "component": "Processor cores",
+            "found": "4 cores",
+            "level": "below",
+            "minimum": "6 cores",
+            "recommended": "8 cores"
+          },
+          {
+            "component": "Memory",
+            "found": "16 GB",
+            "level": "below",
+            "minimum": "32 GB",
+            "recommended": "64 GB"
+          },
+          {
+            "component": "Largest SSD",
+            "found": "512 GB",
+            "level": "minimum",
+            "minimum": "480 GB",
+            "recommended": "960 GB"
+          },
+          {
+            "component": "Dedicated graphics memory",
+            "found": "0 GB",
+            "level": "below",
+            "minimum": "8 GB",
+            "recommended": "16 GB"
+          }
+        ],
+        "usage": "ai_ml"
+      }
+    ],
     "verdict": "check_concerns"
   },
   "benchmarks": [],
-  "created_at": "2026-12-31T03:32:10+00:00",
+  "created_at": "2027-01-01T12:20:13+00:00",
   "deal": {
     "claims": {
       "graphics": "Iris Xe",
@@ -296,7 +534,7 @@
   },
   "diagnostics": [
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "cpu",
       "facts": [
         {
@@ -319,7 +557,7 @@
       "title": "Processor identification"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "gpu",
       "facts": [
         {
@@ -342,7 +580,7 @@
       "title": "Graphics identification: Intel(R) Iris(R) Xe Graphics"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "memory",
       "facts": [
         {
@@ -357,7 +595,7 @@
       "title": "Memory configuration"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "memory",
       "facts": [],
       "id": "memory.test",
@@ -367,7 +605,7 @@
       "title": "Memory test"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "storage",
       "facts": [
         {
@@ -398,7 +636,7 @@
       "title": "Drive health: SAMSUNG MZVLB512HBJQ-000L7"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "storage",
       "facts": [],
       "id": "storage.events",
@@ -408,7 +646,7 @@
       "title": "Recorded drive errors"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "battery",
       "facts": [
         {
@@ -431,7 +669,7 @@
       "title": "Battery capacity"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "battery",
       "facts": [
         {
@@ -446,7 +684,7 @@
       "title": "Charging"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "system",
       "facts": [],
       "id": "system.hardware_errors",
@@ -456,7 +694,7 @@
       "title": "Recorded hardware errors"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "system",
       "facts": [],
       "id": "system.shutdowns",
@@ -466,7 +704,7 @@
       "title": "Unexpected shutdowns"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "system",
       "facts": [],
       "id": "system.devices",
@@ -476,7 +714,7 @@
       "title": "Devices and drivers"
     },
     {
-      "at": "2026-12-31T03:32:10+00:00",
+      "at": "2027-01-01T12:20:13+00:00",
       "category": "system",
       "facts": [],
       "id": "system.security",
@@ -487,7 +725,7 @@
     }
   ],
   "format": "pc-inspect/inspection",
-  "id": "7c140c8e-0938-4412-bfab-668bdf3951e4",
+  "id": "e1620d78-7d3d-47b9-ad6d-2ee5c2f5bd4b",
   "inventory": {
     "batteries": {
       "source": "Test fixture",

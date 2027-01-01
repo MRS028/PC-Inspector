@@ -18,6 +18,7 @@ pub mod locale;
 pub mod model;
 pub mod parse;
 pub mod report;
+pub mod results;
 pub mod settings;
 pub mod update;
 pub mod upgrade;

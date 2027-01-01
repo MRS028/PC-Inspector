@@ -18,6 +18,8 @@ pub const PHYSICAL: &str = "physical.";
 pub const CLAIM: &str = "claim.";
 pub const FIT: &str = "fit.";
 pub const SPEED_DROP: &str = "benchmark.held";
+pub const SLOW_DRIVE: &str = "benchmark.drive";
+pub const SLOW_MEMORY: &str = "benchmark.memory";
 pub const NEW_BUT_USED: &str = "deal.new_but_used";
 pub const NO_WARRANTY: &str = "deal.no_warranty";
 pub const LOW_PRICE: &str = "deal.low_price";
@@ -120,6 +122,16 @@ pub fn explain(id: &str, status: Status) -> Explanation {
             "The computer gets slower when it works hard, for example in games or long video calls.",
             "Ask for cleaning and new thermal paste, then measure again.",
             HOT.question,
+        ),
+        SLOW_DRIVE => e(
+            "Windows and programs start slowly, and copying files takes long.",
+            "Connect the charger, close other programs and test again. If it stays slow, ask for a lower price.",
+            "The drive is slow in the test. Is it the original drive?",
+        ),
+        SLOW_MEMORY => e(
+            "The computer can be slower than others with the same parts.",
+            "Connect the charger, close other programs and test again. If it stays slow, ask a technician.",
+            "Was memory (RAM) added or changed later?",
         ),
         NEW_BUT_USED => e(
             "Somebody has already used this computer, or a part comes from another one.",
