@@ -3,7 +3,7 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.0] - 2027-01-01
 
 ### Added
 
@@ -16,6 +16,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - PC Inspect now makes one kind of connection: to GitHub, for updates. Nothing about the computer is sent, and everything
   else works without internet as before.
+
+### Known limitations
+
+- Versions 0.1.0 and 0.2.0 have no update button. Install this version over them by hand once.
+- Benchmark results, error messages and names of parts are in English.
+- Processor temperature is not available, because Windows offers no safe interface for it.
+- There is no graphics benchmark.
+- The files are not digitally signed.
 
 ## [0.2.0] - 2026-12-31
 
