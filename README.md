@@ -9,8 +9,9 @@ measures its speed, guides you through a physical check, and writes a report.
 
 ## What it does
 
-- **Easy check**: four short steps for buyers. Says in plain words what each finding means, what to do, what to ask the
-  seller, and whether the computer is what the seller said.
+- **Easy check**: one click tests the computer and puts every result next to the normal value. Shows what the computer is
+  good for and what is inside, and says in plain words what each finding means and what to ask the seller. Nothing to
+  type in.
 - **Hardware**: processor, graphics, memory modules, motherboard, drives, displays, battery, network, Windows.
 - **Diagnostics**: SMART and NVMe health, battery wear, recorded hardware errors, device problems, memory settings.
 - **Physical check**: 17 points, with tools for screen, keyboard, touchpad, sound, camera and wireless.
@@ -18,7 +19,7 @@ measures its speed, guides you through a physical check, and writes a report.
 - **Buying assistant**: risks, missing information, price and fit for your use, with a score whose every point is explained.
 - **Compare** up to 4 computers, and an **upgrade advisor** that cites its evidence.
 - **Reports** as PDF, HTML and JSON, complete or on one page. English and Bengali interface and reports.
-- **Update button** that becomes active when there is an internet connection and a newer release.
+- **Update button** that appears only when there is an internet connection and a newer release.
 
 ## What it promises
 

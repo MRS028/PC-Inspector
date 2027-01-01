@@ -3,6 +3,33 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2027-01-01
+
+### Added
+
+- Easy check: one click tests processor, memory and drive in about a minute. Every result stands next to the value that is
+  normal, with a clear mark: good, careful or problem.
+- Easy check: what the computer is good for, from everyday use to gaming and AI, without choosing anything first.
+- Easy check: the details of all parts on the same page, with a link to everything that is known about each part.
+- A drive or memory that is much slower than normal is listed as a finding.
+- Test results and suitable uses in the complete report.
+
+### Changed
+
+- The easy check asks for nothing. Trying the parts by hand is optional, and what the seller said and the price are
+  entered in the Buying assistant.
+- The update button is visible only when a newer version can be installed.
+- Assessment methodology version 3. The score formula is the same.
+- A benchmark that cannot run no longer stops the ones after it.
+
+### Known limitations
+
+- The speed limits are low on purpose and find only clear problems. They do not rank computers.
+- Benchmark names and error messages are in English.
+- Processor temperature is not available, because Windows offers no safe interface for it.
+- There is no graphics benchmark.
+- The files are not digitally signed.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added

@@ -16,7 +16,7 @@ WebView2, which current Windows already has.
 
 ## Updates
 
-The **Update** button at the top becomes active when the computer is online and a newer version has been released. It shows
+The **Update** button appears at the top when the computer is online and a newer version has been released. It shows
 what is new, downloads about 20 MB, checks the checksum, and starts the new version. Settings and saved inspections
 stay. The program can only replace itself in a folder where you may write, so not on a write-protected USB stick.
 
@@ -30,7 +30,7 @@ The files are **not digitally signed**. SmartScreen can show "Windows protected 
 unknown. This is expected. Download only from the Releases page of this repository, and compare the checksum:
 
 ```powershell
-Get-FileHash .\PC-Inspect-0.3.0-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\PC-Inspect-0.4.0-x64-setup.exe -Algorithm SHA256
 ```
 
 The result must be the same as in `SHA256SUMS.txt`. If it is not, delete the file.

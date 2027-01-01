@@ -25,7 +25,7 @@ workflow** and choose the tag. This works for tags made after this option was ad
 
 ## The update button
 
-The program reads `update.json` from the release that GitHub marks as **Latest**. The button therefore becomes active for
+The program reads `update.json` from the release that GitHub marks as **Latest**. The button therefore appears for
 users when that release is public and the workflow has added its files. A pre-release is never offered. To take a faulty
 version back, delete its `update.json` or the release; who has it already needs a newer version. Do not rename the
 repository or the files: programs in use look for exactly these names.
