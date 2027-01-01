@@ -241,7 +241,11 @@ export type Risk = { status: Status, title: string, text: string,
  */
 meaning: string, action: string, };
 
-export type Settings = { theme: Theme, language: Language, live_monitoring: boolean, refresh_ms: number, show_identifiers: boolean, privacy: PrivacyOptions, report: ReportPreferences, };
+export type Settings = { theme: Theme, language: Language, live_monitoring: boolean, refresh_ms: number, show_identifiers: boolean, 
+/**
+ * Asks GitHub for a newer version while the program is open.
+ */
+check_updates: boolean, privacy: PrivacyOptions, report: ReportPreferences, };
 
 export type SmartAttribute = { id: number, name: string, current: number, worst: number, threshold: number | null, raw: number, };
 
@@ -254,6 +258,8 @@ export type SystemInfo = { manufacturer: Reading<string>, model: Reading<string>
 export type Theme = "system" | "light" | "dark";
 
 export type ThermalZone = { name: string, celsius: number, };
+
+export type UpdateInfo = { version: string, published_at: string, notes: string, size_bytes: number, };
 
 export type UpgradeAdvice = { part: UpgradePart, outlook: Outlook, summary: string, evidence: Array<Evidence>, 
 /**

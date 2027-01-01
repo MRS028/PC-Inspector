@@ -5,6 +5,7 @@ import { ErrorState, Loading, PageTitle, Panel, SpecList } from "@/components/co
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, SwitchRow, Tabs } from "@/components/ui/controls";
 import { Confirm } from "@/components/ui/dialog";
+import { UpdateDialog } from "@/components/update";
 import { api } from "@/ipc/client";
 import type { Settings } from "@/ipc/model";
 import { pickFile, pickTarget, stamp } from "@/lib/files";
@@ -12,6 +13,7 @@ import { useT } from "@/lib/i18n";
 import licences from "@/lib/licences.json";
 import { notify, notifyError } from "@/lib/notifications";
 import { useSettings } from "@/lib/settings";
+import { useUpdateCheck } from "@/lib/updates";
 
 type Update = (change: Partial<Settings>) => void;
 
@@ -38,7 +40,7 @@ export function SettingsPage() {
           {tab === "general" && <General settings={settings} update={update} />}
           {tab === "privacy" && <Privacy settings={settings} update={update} />}
           {tab === "data" && <Data />}
-          {tab === "about" && <About />}
+          {tab === "about" && <About settings={settings} update={update} />}
         </div>
       </Tabs>
     </>
@@ -243,7 +245,7 @@ function Data() {
   );
 }
 
-function About() {
+function About({ settings, update }: { settings: Settings; update: Update }) {
   const t = useT();
   const info = useQuery({ queryKey: ["app-info"], queryFn: api.appInfo, staleTime: Infinity });
   return (
@@ -256,10 +258,13 @@ function About() {
           ]}
         />
         <p className="mt-3 max-w-[62ch] text-muted">
-          {t("PC Inspect works without internet access and never sends data anywhere.")}{" "}
+          {t(
+            "PC Inspect works without internet access. It uses a connection only for updates, and never sends your data.",
+          )}{" "}
           {t("Software inspection cannot replace a complete physical inspection or professional hardware testing.")}
         </p>
       </Panel>
+      <Updates settings={settings} update={update} />
       <Panel title={t("Open-source licences")}>
         <ul className="max-h-96 divide-y overflow-y-auto">
           {licences.map((l) => (
@@ -273,5 +278,42 @@ function About() {
         </ul>
       </Panel>
     </>
+  );
+}
+
+function Updates({ settings, update }: { settings: Settings; update: Update }) {
+  const t = useT();
+  const { data, error, isFetching, isFetched, online, refetch } = useUpdateCheck();
+  const [open, setOpen] = useState(false);
+  return (
+    <Panel title={t("Updates")}>
+      <SwitchRow
+        label={t("Check for a new version automatically")}
+        hint={t("Asks GitHub when there is an internet connection. Nothing about this computer is sent.")}
+        checked={settings.check_updates}
+        onChange={(check_updates) => update({ check_updates })}
+      />
+      <div className="mt-3 flex items-center gap-3">
+        {data ? (
+          <Button variant="primary" onClick={() => setOpen(true)}>
+            {t("Version {version} is available", { version: data.version })}
+          </Button>
+        ) : (
+          <Button disabled={!online || isFetching} onClick={() => void refetch()}>
+            {t("Check now")}
+          </Button>
+        )}
+        <span className="min-w-0 break-words text-muted" role={error ? "alert" : undefined}>
+          {!online
+            ? t("No internet connection.")
+            : isFetching
+              ? t("Checking")
+              : error
+                ? error.message
+                : isFetched && !data && t("No newer version has been found.")}
+        </span>
+      </div>
+      <UpdateDialog open={open} onClose={() => setOpen(false)} />
+    </Panel>
   );
 }

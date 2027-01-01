@@ -16,6 +16,8 @@ model! {
         pub live_monitoring: bool,
         pub refresh_ms: u32,
         pub show_identifiers: bool,
+        /// Asks GitHub for a newer version while the program is open.
+        pub check_updates: bool,
         pub privacy: PrivacyOptions,
         pub report: ReportPreferences,
     }
@@ -47,6 +49,7 @@ impl Default for Settings {
             live_monitoring: true,
             refresh_ms: 2000,
             show_identifiers: false,
+            check_updates: true,
             privacy: PrivacyOptions::default(),
             report: ReportPreferences::default(),
         }

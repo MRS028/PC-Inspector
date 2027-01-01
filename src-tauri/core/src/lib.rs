@@ -19,6 +19,7 @@ pub mod model;
 pub mod parse;
 pub mod report;
 pub mod settings;
+pub mod update;
 pub mod upgrade;
 
 pub use error::{CoreError, Result};

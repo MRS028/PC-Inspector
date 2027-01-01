@@ -22,6 +22,7 @@ pub fn run() {
             logging::init(&data_dir.join("logs"));
             tracing::info!(version = inspect_core::APP_VERSION, "starting");
             let db = Database::open(&data_dir.join("pc-inspect.db"))?;
+            inspect_core::update::finish(std::env::current_exe()?);
             app.manage(AppState::new(db, data_dir));
             Ok(())
         })
@@ -53,6 +54,9 @@ pub fn run() {
             commands::inspections::export_report,
             commands::inspections::preview_report,
             commands::inspections::import_report,
+            commands::updates::check_update,
+            commands::updates::install_update,
+            commands::updates::cancel_update,
         ])
         .run(tauri::generate_context!());
     if let Err(error) = result {

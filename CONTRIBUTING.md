@@ -6,7 +6,8 @@ Thank you for helping. Bug reports from unusual hardware are especially useful.
 
 1. **No invented data.** A value that cannot be read is a `Reading` with a reason. Never use 0, an empty text or a
    guess in its place.
-2. **No network access.** No HTTP client, telemetry, remote font or remote script. A test searches the interface for it.
+2. **No network access, except for updates.** Only `core/src/update` may connect, and only to the releases of this
+   repository. No telemetry, remote font or remote script. A test searches the interface for it.
 3. **Careful words.** A finding says what the evidence shows. It never promises that hardware is healthy or that a
    purchase is safe.
 4. **No identifiers in logs**, tests, issues or pull requests.

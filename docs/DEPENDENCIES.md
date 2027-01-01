@@ -14,6 +14,8 @@ Versions were checked against crates.io and npm on 2026-12-30. Exact versions ar
 | raw-cpuid | CPUID decoding | MIT |
 | rusqlite (bundled SQLite) | database | MIT; SQLite is public domain |
 | typst, typst-layout, typst-pdf | PDF typesetting | Apache-2.0 |
+| sha2 | checksum of an update | MIT or Apache-2.0 |
+| zip (deflate only) | opens the package of an update | MIT |
 | comemo | frees the memory of the typesetter | MIT or Apache-2.0 |
 | serde, serde_json, thiserror, uuid | data, errors, ids | MIT or Apache-2.0 |
 | chrono, tracing, tracing-subscriber, tracing-appender | time, logging | MIT (chrono also Apache-2.0) |

@@ -1,6 +1,6 @@
 # PC Inspect
 
-An offline Windows program that helps you judge a computer before you buy it. It reads the hardware, checks its health,
+A Windows program that works offline and helps you judge a computer before you buy it. It reads the hardware, checks its health,
 measures its speed, guides you through a physical check, and writes a report.
 
 ![Buying assistant](docs/images/buying.png)
@@ -18,10 +18,12 @@ measures its speed, guides you through a physical check, and writes a report.
 - **Buying assistant**: risks, missing information, price and fit for your use, with a score whose every point is explained.
 - **Compare** up to 4 computers, and an **upgrade advisor** that cites its evidence.
 - **Reports** as PDF, HTML and JSON, complete or on one page. English and Bengali interface and reports.
+- **Update button** that becomes active when there is an internet connection and a newer release.
 
 ## What it promises
 
-- **Offline.** No account, telemetry, update check or any other connection.
+- **Works offline.** No account and no telemetry. The only connection is the update check, which asks GitHub for the newest
+  version and sends nothing about the computer. It can be switched off.
 - **No invented values.** What cannot be read is shown as missing, with the reason.
 - **Private.** Reports leave out serial numbers, addresses, the computer name and drive labels unless you add them.
 - **No driver.** Starts without administrator rights.

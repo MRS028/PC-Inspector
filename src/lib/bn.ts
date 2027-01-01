@@ -143,8 +143,31 @@ export const bn = {
   "Stored on this computer": "এই কম্পিউটারে যেখানে আছে",
   Version: "ভার্সন",
   Licence: "লাইসেন্স",
-  "PC Inspect works without internet access and never sends data anywhere.":
-    "PC Inspect ইন্টারনেট ছাড়াই চলে এবং কোথাও কোনো ডেটা পাঠায় না।",
+  "PC Inspect works without internet access. It uses a connection only for updates, and never sends your data.":
+    "PC Inspect ইন্টারনেট ছাড়াই চলে। শুধু আপডেটের জন্য ইন্টারনেট ব্যবহার করে, আপনার কোনো ডেটা পাঠায় না।",
+  Update: "আপডেট",
+  Updates: "আপডেট",
+  "Update now": "এখনই আপডেট করুন",
+  Later: "পরে",
+  "Version {version} is available": "নতুন ভার্সন {version} এসেছে",
+  "No internet connection. The button becomes active when there is a newer version.":
+    "ইন্টারনেট সংযোগ নেই। নতুন ভার্সন পাওয়া গেলে বাটনটি চালু হবে।",
+  "No newer version has been found. The button becomes active when there is one.":
+    "নতুন কোনো ভার্সন পাওয়া যায়নি। নতুন ভার্সন এলে বাটনটি চালু হবে।",
+  "Automatic update check is off. You can check in Settings.":
+    "আপডেট নিজে থেকে দেখা বন্ধ আছে। সেটিংস থেকে দেখে নিতে পারেন।",
+  "PC Inspect downloads the new version from GitHub and restarts. Your settings and inspections stay.":
+    "PC Inspect GitHub থেকে নতুন ভার্সন নামিয়ে নিজে আবার চালু হবে। আপনার সেটিংস ও সেভ করা পরীক্ষা থাকবে।",
+  "Downloading: {n}%": "ডাউনলোড হচ্ছে: {n}%",
+  "Download progress": "ডাউনলোডের অগ্রগতি",
+  "Installing. PC Inspect will restart.": "ইনস্টল হচ্ছে। PC Inspect আবার চালু হবে।",
+  "No internet connection.": "ইন্টারনেট সংযোগ নেই।",
+  "Check for a new version automatically": "নতুন ভার্সন এসেছে কি না নিজে থেকে দেখুক",
+  "Asks GitHub when there is an internet connection. Nothing about this computer is sent.":
+    "ইন্টারনেট থাকলে GitHub-এ দেখে নেয়। এই কম্পিউটারের কোনো তথ্য পাঠানো হয় না।",
+  "Check now": "এখন দেখুন",
+  Checking: "দেখা হচ্ছে",
+  "No newer version has been found.": "নতুন কোনো ভার্সন পাওয়া যায়নি।",
   "Software inspection cannot replace a complete physical inspection or professional hardware testing.":
     "সফটওয়্যার দিয়ে পরীক্ষা কখনোই সম্পূর্ণ বাহ্যিক পরীক্ষা বা পেশাদার হার্ডওয়্যার টেস্টের বিকল্প নয়।",
   "Open-source licences": "ওপেন সোর্স লাইসেন্স",

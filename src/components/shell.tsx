@@ -26,6 +26,7 @@ import { Tag } from "./common";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipProvider } from "./ui/controls";
 import { Dialog } from "./ui/dialog";
+import { UpdateButton } from "./update";
 
 export function Shell() {
   const { settings } = useSettings();
@@ -109,6 +110,7 @@ function Header() {
         <kbd className="ml-auto font-sans text-xs">Ctrl K</kbd>
       </button>
       <div className="flex items-center gap-2">
+        <UpdateButton />
         <LanguageSwitch />
         <AccessIndicator />
         <NotificationMenu />

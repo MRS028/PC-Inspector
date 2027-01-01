@@ -1,6 +1,7 @@
 use inspect_core::database::Database;
 use inspect_core::hardware::{self, Monitor};
 use inspect_core::model::{InspectionDocument, InspectionInput, Inventory, LiveSample};
+use inspect_core::update::Release;
 use inspect_core::{CoreError, Result, diagnostics, document};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -15,6 +16,8 @@ struct Inner {
     inventory: Mutex<Option<Inventory>>,
     monitor: Mutex<Monitor>,
     benchmark: Mutex<Option<Arc<AtomicBool>>>,
+    release: Mutex<Option<Release>>,
+    update: Mutex<Arc<AtomicBool>>,
 }
 
 /// Held while a benchmark runs. Dropping it, also after an error, allows the next one.
@@ -41,6 +44,8 @@ impl AppState {
             inventory: Mutex::default(),
             monitor: Mutex::default(),
             benchmark: Mutex::default(),
+            release: Mutex::default(),
+            update: Mutex::default(),
         }))
     }
     pub fn db(&self) -> MutexGuard<'_, Database> {
@@ -73,6 +78,24 @@ impl AppState {
         if let Some(cancel) = &*lock(&self.0.benchmark) {
             cancel.store(true, Ordering::Relaxed);
         }
+    }
+    pub fn set_release(&self, release: Option<Release>) {
+        *lock(&self.0.release) = release;
+    }
+    /// The release to install and the switch that stops its download.
+    pub fn start_update(&self) -> Result<(Release, Arc<AtomicBool>)> {
+        if lock(&self.0.benchmark).is_some() {
+            return Err(CoreError::InvalidInput("A benchmark is running. Update after it has finished.".into()));
+        }
+        let release = lock(&self.0.release)
+            .clone()
+            .ok_or_else(|| CoreError::NotFound("There is no newer version to install.".into()))?;
+        let cancel = Arc::new(AtomicBool::new(false));
+        *lock(&self.0.update) = cancel.clone();
+        Ok((release, cancel))
+    }
+    pub fn cancel_update(&self) {
+        lock(&self.0.update).store(true, Ordering::Relaxed);
     }
     /// A sample that includes rates. The first sample after a start has nothing to compare with.
     pub fn warm_sample(&self) -> LiveSample {

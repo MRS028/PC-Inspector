@@ -3,6 +3,20 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Update button in the header. It becomes active when there is an internet connection and a newer release. One click
+  downloads the new version (about 20 MB), checks it, replaces the program and starts it again. Works for the installed
+  and the portable program.
+- Settings, About: switch for the automatic check, and a button to check now.
+
+### Changed
+
+- PC Inspect now makes one kind of connection: to GitHub, for updates. Nothing about the computer is sent, and everything
+  else works without internet as before.
+
 ## [0.2.0] - 2026-12-31
 
 ### Added
