@@ -22,6 +22,7 @@ Core engine                       src-tauri/core (crate `inspect-core`, no Tauri
    |- compare       side-by-side comparison: pure
    |- benchmark     portable workloads
    |- report        privacy filter, JSON, HTML, PDF
+   |- update        newest release, download, replacing the program: the only network access
    `- storage_db    SQLite
 ```
 
@@ -100,6 +101,23 @@ finished sentence when it is shown or typeset, by matching it against the templa
 of language code, old reports appear in the chosen language, and a report from one computer can be read on another.
 Cost: a changed English sentence loses its translation. A test reads the source and fails when a text has none; at run
 time a text without a translation appears in English.
+
+### ADR-11 Updates with the portable package
+Status: accepted after 0.2.0. Replaces the earlier rule that the program never connects.
+
+The Release workflow adds `update.json` (version, notes, size, SHA-256) to each release. The program reads it from the
+fixed address of the newest release, which has no hourly limit like the GitHub API. It then downloads the portable zip,
+compares the checksum, renames the running program file to `.old`, puts the new one in its place and restarts. The old
+file is deleted at the next start.
+
+- The installer is not used: it is about 300 MB because it carries WebView2, and the zip is about 20 MB. The program file
+  is the same in both. For an installed copy the version in the Windows list of programs is corrected too. A later version
+  that needs more files beside the program has to extend `update::install`.
+- WinHTTP, part of Windows, makes the connection, so there is no HTTP library to ship, and the proxy settings and
+  certificates of the computer apply.
+- The Tauri updater was considered. It adds a signature by a separate key, but it runs the large installer, does not
+  serve the portable program, and a lost key ends updates for every installed copy. Without it, an update is as
+  trustworthy as the GitHub repository, like a download by hand.
 
 ## Errors and logging
 Core errors are a `thiserror` enum; the IPC layer maps them to `{ code, message }`. Logs are local rolling files with

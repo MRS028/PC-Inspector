@@ -8,7 +8,7 @@
 - Visual Studio Build Tools with **Desktop development with C++**
 - WebView2 Runtime, already part of current Windows
 
-The first build downloads packages and the tools for the installer. The finished program never uses the network.
+The first build downloads packages and the tools for the installer. The finished program uses the network only for updates.
 
 ## Commands
 
@@ -65,4 +65,5 @@ Windows.
 |---|---|
 | `cargo run -p inspect-core --example probe` | everything that can be read, as JSON |
 | `cargo run -p inspect-core --example evaluate -- inventory.json` | diagnostics, assessment and upgrades for a saved inventory |
+| `cargo run -p inspect-core --example update -- copy-of-program.exe` | finds, downloads and installs the newest release into that file (Windows) |
 | `cargo run -p inspect-core --example report -- document.json folder` | all report formats |

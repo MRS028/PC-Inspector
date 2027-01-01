@@ -6,5 +6,6 @@ Start "PC Inspect.exe". Nothing is installed.
   not start, use the installer, which contains WebView2 and works without internet.
 - Settings and saved inspections are stored in %LOCALAPPDATA%\io.github.pcinspect.desktop on the computer on which the
   program runs, not beside the program. Delete that folder to remove all traces.
+- The Update button replaces "PC Inspect.exe" in this folder when a newer version is available.
 - Export a report before you leave the computer.
 - The program is not digitally signed. Compare the SHA-256 checksum of the zip file with SHA256SUMS.txt.

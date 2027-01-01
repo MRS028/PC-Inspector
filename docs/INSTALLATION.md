@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Windows 11 x64, or Windows 10 x64 version 1809 or newer. No internet connection is needed at any time.
+Windows 11 x64, or Windows 10 x64 version 1809 or newer. No internet connection is needed, except for updates.
 
 ## Installer
 
@@ -13,6 +13,16 @@ WebView2 Runtime for computers that do not have it; installing that part can ask
 
 Unpack `PC-Inspect-<version>-x64-portable.zip`, for example to a USB stick, and start `PC Inspect.exe`. It needs
 WebView2, which current Windows already has.
+
+## Updates
+
+The **Update** button at the top becomes active when the computer is online and a newer version has been released. It shows
+what is new, downloads about 20 MB, checks the checksum, and starts the new version. Settings and saved inspections
+stay. The program can only replace itself in a folder where you may write, so not on a write-protected USB stick.
+
+Versions up to 0.2.0 have no such button. Install the next version over them by hand once.
+
+The automatic check can be switched off under Settings, About.
 
 ## Unsigned program
 
