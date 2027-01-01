@@ -15,6 +15,7 @@ import type {
   ReportDetail,
   ReportFormat,
   Settings,
+  UpdateInfo,
   UpgradeAdvice,
 } from "./model";
 
@@ -82,5 +83,8 @@ export const api = {
   ) => call<null>("export_report", { id, ...file }),
   previewReport: (id: string, language: Language) => call<string>("preview_report", { id, language }),
   importReport: (path: string) => call<string>("import_report", { path }),
+  checkUpdate: () => call<UpdateInfo | null>("check_update"),
+  installUpdate: (onProgress: Channel<number>) => call<null>("install_update", { onProgress }),
+  cancelUpdate: () => call<null>("cancel_update"),
   deleteInspection: (id: string) => call<null>("delete_inspection", { id }),
 };

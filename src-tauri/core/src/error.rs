@@ -18,6 +18,8 @@ pub enum CoreError {
     NotFound(String),
     #[error("{0}")]
     Unsupported(String),
+    #[error("{0}")]
+    Network(String),
     #[error("The operation was cancelled.")]
     Cancelled,
     #[error("{0}")]
@@ -34,6 +36,7 @@ impl CoreError {
             Self::Import(_) => "import",
             Self::NotFound(_) => "not_found",
             Self::Unsupported(_) => "unsupported",
+            Self::Network(_) => "network",
             Self::Cancelled => "cancelled",
             Self::Internal(_) => "internal",
         }
