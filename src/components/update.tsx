@@ -5,36 +5,20 @@ import { useT } from "@/lib/i18n";
 import { cancelUpdate, installUpdate, useInstall, useUpdateCheck } from "@/lib/updates";
 import { Meter } from "./meter";
 import { Button } from "./ui/button";
-import { Tooltip } from "./ui/controls";
 import { Dialog } from "./ui/dialog";
 
-/** Always in the header. It becomes active when a newer version can be installed. */
+/** In the header only while a newer version can be installed. */
 export function UpdateButton() {
   const t = useT();
-  const { data, online, automatic } = useUpdateCheck();
+  const { data, online } = useUpdateCheck();
   const [open, setOpen] = useState(false);
-  const active = data && online;
-  const reason = !automatic
-    ? t("Automatic update check is off. You can check in Settings.")
-    : !online
-      ? t("No internet connection. The button becomes active when there is a newer version.")
-      : t("No newer version has been found. The button becomes active when there is one.");
   return (
     <>
-      {active ? (
+      {data && online && (
         <Button variant="primary" onClick={() => setOpen(true)}>
           <CircleArrowUp />
           {t("Update")}
         </Button>
-      ) : (
-        <Tooltip text={reason}>
-          <span tabIndex={0}>
-            <Button variant="ghost" disabled>
-              <CircleArrowUp />
-              {t("Update")}
-            </Button>
-          </span>
-        </Tooltip>
       )}
       <UpdateDialog open={open} onClose={() => setOpen(false)} />
     </>
