@@ -3,7 +3,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
-import type { InspectionDocument, InspectionInput, Inventory, LiveSample, Settings, UpdateInfo } from "@/ipc/model";
+import type { InspectionDocument, Inventory, LiveSample, Settings, UpdateInfo } from "@/ipc/model";
 import { EMPTY_DRAFT, useDraft } from "@/lib/draft";
 import { useNotifications } from "@/lib/notifications";
 import { PHYSICAL_ITEMS } from "@/lib/physical";
@@ -153,24 +153,57 @@ describe("buying assistant", () => {
 });
 
 describe("easy check", () => {
-  const at = (step: number) => ({ get_draft: { ...EMPTY_DRAFT, step } });
+  const ran = () => calls.mock.calls.filter(([c]) => c === "run_benchmark").map(([, a]) => a as RunArguments);
+  interface RunArguments {
+    kind: string;
+    config: { seconds: number };
+  }
 
-  it("sends the use and the claims of the seller", async () => {
-    start("/guide", inventory("laptop"), inspection());
-    await userEvent.click(await screen.findByRole("button", { name: "Gaming" }));
-    await userEvent.type(screen.getByLabelText("Processor"), "i7");
-    await userEvent.type(screen.getByLabelText("Memory (RAM) in GB"), "16");
-    await userEvent.click(screen.getByRole("button", { name: "Next step" }));
-    expect(await screen.findByRole("heading", { level: 2, name: "Automatic check" })).toBeTruthy();
-    await waitFor(() => {
-      const last = calls.mock.calls.filter(([c]) => c === "current_document").at(-1);
-      const { deal } = (last?.[1] as { input: InspectionInput }).input;
-      expect(deal?.usage).toBe("gaming");
-      expect(deal?.claims).toEqual({ processor: "i7", memory_gb: 16, ssd_gb: null, graphics: "" });
-    });
+  it("shows results, uses and details without asking for anything", async () => {
+    const document = inspection();
+    start("/guide", inventory("laptop"), document);
+    await screen.findByRole("heading", { level: 2, name: "Test results" });
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+    const row = screen.getByRole("row", { name: /^Battery capacity left/ });
+    expect(row.textContent).toContain("80% or more");
+    expect(within(row).getByText("Careful")).toBeTruthy();
+    // Speed tests are open until somebody runs them, and never shown as good.
+    expect(
+      within(screen.getByRole("row", { name: /^Drive speed, large files/ })).getAllByText("Not tested"),
+    ).toHaveLength(2);
+    expect(screen.getByText("Video editing").closest("li")?.textContent).toContain("Dedicated graphics memory");
+    expect(screen.getByRole("link", { name: "All details: Processor" }).getAttribute("href")).toBe(
+      "#/hardware?part=cpu",
+    );
+    expect(screen.getByText("SAMSUNG MZVLB512HBJQ-000L7")).toBeTruthy();
+    expect(screen.getAllByText("What to do:").length).toBeGreaterThan(0);
+    expect(screen.getByText(document.assessment?.questions[0] ?? "missing")).toBeTruthy();
+    expect(ran()).toHaveLength(0);
   });
-  it("moves on by itself after an answer, and a skipped part stays unchecked", async () => {
-    start("/guide", inventory("laptop"), inspection(), at(2));
+  it("reads the hardware again and measures with one click", async () => {
+    start("/guide", inventory("laptop"), inspection());
+    const button = await screen.findByRole("button", { name: "Start the test" });
+    await waitFor(() => expect(button).toHaveProperty("disabled", false));
+    await userEvent.click(button);
+    await waitFor(() => expect(ran()).toHaveLength(4));
+    expect(calls).toHaveBeenCalledWith("get_inventory", { refresh: true, language: "en" });
+    expect(ran().map((r) => r.kind)).toEqual(["cpu_multi", "memory", "storage_sequential", "storage_random"]);
+    // A shorter run would not show whether the processor keeps its speed.
+    expect(ran()[0]?.config.seconds).toBe(10);
+    expect(await screen.findByRole("button", { name: "Start the test" })).toBeTruthy();
+  });
+  it("reports a test that cannot run and goes on with the others", async () => {
+    start("/guide", inventory("laptop"), inspection(), { run_benchmark: new Error("Only 1 GiB is free.") });
+    const button = await screen.findByRole("button", { name: "Start the test" });
+    await waitFor(() => expect(button).toHaveProperty("disabled", false));
+    await userEvent.click(button);
+    await waitFor(() => expect(ran()).toHaveLength(4));
+    expect((await screen.findAllByText("Only 1 GiB is free.")).length).toBeGreaterThan(0);
+  });
+  it("offers the parts to try by hand, moves on after an answer and leaves a skipped part unchecked", async () => {
+    start("/guide", inventory("laptop"), inspection());
+    await userEvent.click(await screen.findByRole("button", { name: "Try the parts" }));
     const [first, second, third] = ["keyboard", "dead_pixels", "charging_port"].map((id) =>
       PHYSICAL_ITEMS.flatMap((g) => g.items).find((i) => i.id === id),
     );
@@ -183,17 +216,9 @@ describe("easy check", () => {
     expect(checks[first?.id ?? ""]?.status).toBe("passed");
     expect(checks[second?.id ?? ""]).toBeUndefined();
   });
-  it("ends with advice, wrong claims and questions, and saves one page without identifiers", async () => {
-    const document = inspection();
-    start("/guide", inventory("laptop"), document, {
-      ...at(3),
-      save_inspection: "7",
-      "plugin:dialog|save": "C:\\one.pdf",
-    });
-    expect((await screen.findAllByText("Different")).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("What to do:").length).toBeGreaterThan(0);
-    expect(screen.getByText(document.assessment?.questions[0] ?? "missing")).toBeTruthy();
-    await userEvent.click(screen.getByRole("button", { name: "Save one page (PDF)" }));
+  it("saves one page without identifiers", async () => {
+    start("/guide", inventory("laptop"), inspection(), { save_inspection: "7", "plugin:dialog|save": "C:\\one.pdf" });
+    await userEvent.click(await screen.findByRole("button", { name: "Save one page (PDF)" }));
     await waitFor(() =>
       expect(calls).toHaveBeenCalledWith("export_report", {
         id: "7",
@@ -206,7 +231,7 @@ describe("easy check", () => {
     );
   });
   it("saves nothing when the file dialog is closed", async () => {
-    start("/guide", inventory("laptop"), inspection(), at(3));
+    start("/guide", inventory("laptop"), inspection());
     await userEvent.click(await screen.findByRole("button", { name: "Save one page (PDF)" }));
     await waitFor(() => expect(calls.mock.calls.some(([c]) => c === "plugin:dialog|save")).toBe(true));
     expect(calls.mock.calls.some(([c]) => c === "save_inspection")).toBe(false);
@@ -269,20 +294,20 @@ describe("updates", () => {
     vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
     act(() => void window.dispatchEvent(new Event(online ? "online" : "offline")));
   };
+  const hidden = () => screen.queryByRole("button", { name: "Update" }) === null;
   const button = () => screen.findByRole("button", { name: "Update" });
   afterEach(() => {
     vi.restoreAllMocks();
     useInstall.setState({ progress: null, error: null });
   });
 
-  it("activates the button when a connection appears and installs after a confirmation", async () => {
+  it("shows the button when a connection appears and installs after a confirmation", async () => {
     connect(false);
     start("/", inventory("laptop"), inspection(), { check_update: release });
-    expect(await button()).toHaveProperty("disabled", true);
     await screen.findByText(/ThinkPad T14/);
+    expect(hidden()).toBe(true);
     expect(checks()).toBe(0);
     connect(true);
-    await waitFor(async () => expect(await button()).toHaveProperty("disabled", false));
     await userEvent.click(await button());
     const dialog = await screen.findByRole("dialog", { name: "Version 9.1.0 is available" });
     expect(within(dialog).getByText("A long line that goes on")).toBeTruthy();
@@ -290,10 +315,16 @@ describe("updates", () => {
     await userEvent.click(within(dialog).getByRole("button", { name: "Update now" }));
     expect(calls.mock.calls.some(([c]) => c === "install_update")).toBe(true);
   });
-  it("keeps the button off without a newer version, and stays quiet when GitHub cannot be reached", async () => {
+  it("has no button without a newer version", async () => {
+    start("/", inventory("laptop"), inspection());
+    await waitFor(() => expect(checks()).toBe(1));
+    await screen.findByText(/ThinkPad T14/);
+    expect(hidden()).toBe(true);
+  });
+  it("has no button and stays quiet when GitHub cannot be reached", async () => {
     start("/", inventory("laptop"), inspection(), { check_update: new Error("GitHub could not be reached.") });
     await waitFor(() => expect(checks()).toBe(1));
-    expect(await button()).toHaveProperty("disabled", true);
+    expect(hidden()).toBe(true);
     expect(screen.queryByText("GitHub could not be reached.")).toBeNull();
   });
   it("shows why an update failed and allows another try", async () => {
@@ -301,7 +332,6 @@ describe("updates", () => {
       check_update: release,
       install_update: new Error("The download does not match."),
     });
-    await waitFor(async () => expect(await button()).toHaveProperty("disabled", false));
     await userEvent.click(await button());
     await userEvent.click(await screen.findByRole("button", { name: "Update now" }));
     expect(await screen.findByText("The download does not match.")).toBeTruthy();

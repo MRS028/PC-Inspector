@@ -6,7 +6,6 @@ import { LiveChart } from "@/components/live-chart";
 import { CoverageBar, Meter } from "@/components/meter";
 import { Button } from "@/components/ui/button";
 import type { BatteryInfo, Inventory, LiveSample, Reading, StorageInfo } from "@/ipc/model";
-import { useDraft } from "@/lib/draft";
 import { bytes, celsius, decimalBytes, duration, megahertz, percent } from "@/lib/format";
 import { useHistory, useRecordHistory } from "@/lib/history";
 import { useT, type Text } from "@/lib/i18n";
@@ -38,15 +37,14 @@ export function OverviewPage() {
 
 function GuideInvitation() {
   const t = useT();
-  const step = useDraft((s) => s.draft.step);
   return (
     <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-accent/30 bg-accent-soft px-5 py-4">
       <div>
         <h2 className="text-base font-semibold">{t("Thinking of buying this computer?")}</h2>
-        <p className="text-muted">{t("Four short steps to see whether this computer is worth its price.")}</p>
+        <p className="text-muted">{t("One click tests this computer and compares the results with what is normal.")}</p>
       </div>
       <Button asChild variant="primary" className="h-11 px-5 text-base">
-        <Link to="/guide">{t(step > 0 ? "Continue the easy check" : "Start the easy check")}</Link>
+        <Link to="/guide">{t("Start the easy check")}</Link>
       </Button>
     </section>
   );

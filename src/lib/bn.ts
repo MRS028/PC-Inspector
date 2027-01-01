@@ -1,25 +1,29 @@
 /** Bangla translations. Keys are the exact English texts used in the interface. */
 export const bn = {
   "Easy check": "সহজ যাচাই",
-  "Four short steps to see whether this computer is worth its price.":
-    "চারটি ছোট ধাপে দেখুন কম্পিউটারটি দামের যোগ্য কি না।",
-  "Your need": "আপনার দরকার",
-  "Automatic check": "অটো পরীক্ষা",
-  "Look and try": "হাতে দেখা",
-  "Say what the computer is for and what the seller told you. You can leave out what you do not know.":
-    "কী কাজে লাগবে আর বিক্রেতা কী বলেছেন তা লিখুন। যা জানেন না তা খালি রাখতে পারেন।",
-  "PC Inspect has read the computer itself. You do not have to do anything here.":
-    "PC Inspect নিজেই কম্পিউটার পড়ে নিয়েছে। এখানে আপনার কিছু করতে হবে না।",
-  "Software cannot feel a loose hinge. Try each part and press what you found.":
-    "ঢিলা কব্জা সফটওয়্যার বুঝতে পারে না। প্রতিটি অংশ নিজে দেখুন, যা পেলেন তাতে চাপ দিন।",
-  "What was found, what it means for you, and what to ask before you pay.":
-    "কী পাওয়া গেল, আপনার জন্য তার মানে কী, আর টাকা দেওয়ার আগে কী জিজ্ঞেস করবেন।",
-  Back: "পেছনে",
-  "Next step": "পরের ধাপ",
-  "Show the result": "ফলাফল দেখুন",
-  "What will you use it for?": "কী কাজে ব্যবহার করবেন?",
+  "One click tests this computer and compares the results with what is normal.":
+    "এক ক্লিকে এই কম্পিউটার টেস্ট হবে, আর ফলাফল স্বাভাবিক মানের সাথে মিলিয়ে দেখানো হবে।",
+  "Test this computer with one click": "এক ক্লিকে এই কম্পিউটার টেস্ট করুন",
+  "Start the test": "টেস্ট শুরু করুন",
+  "Test again": "আবার টেস্ট করুন",
+  "Testing this computer": "কম্পিউটার টেস্ট হচ্ছে",
+  "Last tested: {time}": "শেষ টেস্ট: {time}",
+  "Takes about a minute. The computer gets warm, and temporary files are written and deleted. Your own files are not touched. Connect the charger first.":
+    "প্রায় এক মিনিট লাগে। কম্পিউটার গরম হবে, অস্থায়ী ফাইল লেখা হবে আর মুছে যাবে। আপনার নিজের ফাইলে হাত দেওয়া হয় না। আগে চার্জার লাগিয়ে নিন।",
+  "Test results": "টেস্টের ফলাফল",
+  Test: "টেস্ট",
+  "Should be": "যা হওয়া উচিত",
+  "Too weak": "দুর্বল",
+  "What it is good for": "কোন কাজের জন্য ভালো",
+  "Inside this computer": "এই কম্পিউটারের ভেতরে যা আছে",
+  "All details": "সব তথ্য",
+  "Try by hand (optional)": "হাতে দেখা (ইচ্ছা হলে)",
+  "Try the parts": "অংশগুলো দেখুন",
+  "Software cannot feel a loose hinge or see a scratch. Try the keyboard, screen and ports if you have time.":
+    "ঢিলা কব্জা বা দাগ সফটওয়্যার বুঝতে পারে না। সময় থাকলে কিবোর্ড, স্ক্রিন আর পোর্টগুলো নিজে দেখে নিন।",
+  "Want to check the price or what the seller said?": "দাম বা বিক্রেতার কথা মিলিয়ে দেখতে চান?",
+  "Open the buying assistant": "কেনার সহায়ক খুলুন",
   "What did the seller say?": "বিক্রেতা কী বলেছেন?",
-  "PC Inspect compares it with what is really inside.": "ভেতরে আসলে যা আছে, PC Inspect তার সাথে মিলিয়ে দেখবে।",
   "Graphics card": "গ্রাফিক্স কার্ড",
   "Memory (RAM) in GB": "মেমরি (RAM), GB",
   "SSD in GB": "SSD, GB",
@@ -27,18 +31,14 @@ export const bn = {
   "One drive shows its health to administrators only. Allow this to see whether the drive is good.":
     "একটি ড্রাইভের হেলথ শুধু অ্যাডমিনিস্ট্রেটর দেখতে পারে। ড্রাইভ ভালো কি না জানতে অনুমতি দিন।",
   "What the seller said": "বিক্রেতার কথা মিলিয়ে দেখা",
-  "Enough for your use?": "আপনার কাজের জন্য যথেষ্ট?",
   "Previous part": "আগের অংশ",
   "Next part": "পরের অংশ",
   Skip: "বাদ দিন",
   "All parts": "সব অংশ",
   "You can stop at any time. What you skip is shown as not checked and never as good.":
     'যেকোনো সময় থামতে পারেন। যা বাদ দেবেন তা "পরীক্ষা হয়নি" দেখাবে, কখনো "ভালো" নয়।',
-  "At a glance": "এক নজরে",
   "Look at these points": "এই বিষয়গুলো দেখুন",
   "Ask the seller": "বিক্রেতাকে জিজ্ঞেস করুন",
-  "Want to know how the score is made?": "স্কোর কীভাবে হিসাব হলো জানতে চান?",
-  "See every detail": "সব বিস্তারিত দেখুন",
   "Save the result on one page, to show it to your family or to a technician. It is also kept under Reports.":
     "ফলাফল এক পাতায় সেভ করুন, পরিবার বা টেকনিশিয়ানকে দেখাতে পারবেন। রিপোর্ট পেজেও এটি থাকবে।",
   "Save one page (PDF)": "এক পাতায় সেভ করুন (PDF)",
@@ -53,7 +53,6 @@ export const bn = {
   SSD: "SSD",
   "Thinking of buying this computer?": "এই কম্পিউটার কেনার কথা ভাবছেন?",
   "Start the easy check": "সহজ যাচাই শুরু করুন",
-  "Continue the easy check": "সহজ যাচাই চালিয়ে যান",
   "Names of parts, benchmark results and error messages stay in English. You choose the language of a report when you export it.":
     "যন্ত্রাংশের নাম, বেঞ্চমার্কের ফলাফল ও এররের বার্তা ইংরেজিতে থাকবে। রিপোর্টের ভাষা এক্সপোর্টের সময় বেছে নেওয়া যায়।",
   Length: "কতটা বড়",
@@ -150,12 +149,6 @@ export const bn = {
   "Update now": "এখনই আপডেট করুন",
   Later: "পরে",
   "Version {version} is available": "নতুন ভার্সন {version} এসেছে",
-  "No internet connection. The button becomes active when there is a newer version.":
-    "ইন্টারনেট সংযোগ নেই। নতুন ভার্সন পাওয়া গেলে বাটনটি চালু হবে।",
-  "No newer version has been found. The button becomes active when there is one.":
-    "নতুন কোনো ভার্সন পাওয়া যায়নি। নতুন ভার্সন এলে বাটনটি চালু হবে।",
-  "Automatic update check is off. You can check in Settings.":
-    "আপডেট নিজে থেকে দেখা বন্ধ আছে। সেটিংস থেকে দেখে নিতে পারেন।",
   "PC Inspect downloads the new version from GitHub and restarts. Your settings and inspections stay.":
     "PC Inspect GitHub থেকে নতুন ভার্সন নামিয়ে নিজে আবার চালু হবে। আপনার সেটিংস ও সেভ করা পরীক্ষা থাকবে।",
   "Downloading: {n}%": "ডাউনলোড হচ্ছে: {n}%",

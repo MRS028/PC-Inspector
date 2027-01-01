@@ -9,8 +9,6 @@ export interface Draft {
   notes: string;
   label: string;
   deal: Deal;
-  /** The open step of the guided check. */
-  step: number;
 }
 
 export const EMPTY_DRAFT: Draft = {
@@ -26,7 +24,6 @@ export const EMPTY_DRAFT: Draft = {
     warranty_months: null,
     claims: { processor: "", memory_gb: null, ssd_gb: null, graphics: "" },
   },
-  step: 0,
 };
 
 export const toInput = (draft: Draft): InspectionInput => ({

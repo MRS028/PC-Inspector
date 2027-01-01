@@ -1,9 +1,21 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api } from "@/ipc/client";
+import type { DriveKind } from "@/ipc/model";
 import { toInput, useDraft } from "./draft";
 import { useLanguage } from "./i18n";
 import { useSettings } from "./settings";
+
+export const DRIVE_KIND: Record<DriveKind, string> = {
+  hdd: "Hard disk (HDD)",
+  sata_ssd: "SATA SSD",
+  nvme_ssd: "NVMe SSD",
+  ssd: "SSD",
+  usb: "USB drive",
+  memory_card: "Memory card",
+  virtual: "Virtual drive",
+  other: "Other",
+};
 
 /** The core writes findings and reasons in the language of the interface, so each language has its own entry. */
 const useCoreLanguage = () => useLanguage((s) => s.language);

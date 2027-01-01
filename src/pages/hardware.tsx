@@ -14,7 +14,7 @@ import {
 import { Meter } from "@/components/meter";
 import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/controls";
-import type { Drive, DriveHealth, DriveKind, Inventory, NetworkKind, Reading } from "@/ipc/model";
+import type { Drive, DriveHealth, Inventory, NetworkKind, Reading } from "@/ipc/model";
 import {
   bytes,
   celsius,
@@ -28,7 +28,7 @@ import {
   percent,
 } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import { useInventory, useLive } from "@/lib/inventory";
+import { DRIVE_KIND, useInventory, useLive } from "@/lib/inventory";
 import { valueOf } from "@/lib/reading";
 
 const PARTS = ["cpu", "gpu", "memory", "board", "storage", "display", "battery", "network", "os"] as const;
@@ -321,17 +321,6 @@ function Board({ inventory }: { inventory: Inventory }) {
     </When>
   );
 }
-
-export const DRIVE_KIND: Record<DriveKind, string> = {
-  hdd: "Hard disk (HDD)",
-  sata_ssd: "SATA SSD",
-  nvme_ssd: "NVMe SSD",
-  ssd: "SSD",
-  usb: "USB drive",
-  memory_card: "Memory card",
-  virtual: "Virtual drive",
-  other: "Other",
-};
 
 function Storage({ inventory }: { inventory: Inventory }) {
   const t = useT();

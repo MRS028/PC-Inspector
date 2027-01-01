@@ -46,7 +46,12 @@ interface State {
   /** The benchmark in progress. Lives outside the page, so leaving the page does not lose it. */
   running?: BenchmarkKind;
   progress?: BenchmarkProgress;
-  start: (kinds: BenchmarkKind[], config: BenchmarkConfig, onResult: () => void) => Promise<void>;
+  /** A test that cannot run is reported and does not stop the others. Cancelling stops all of them. */
+  start: (
+    kinds: BenchmarkKind[],
+    config: (kind: BenchmarkKind) => BenchmarkConfig,
+    onResult: () => void,
+  ) => Promise<void>;
 }
 
 export const useBenchmarks = create<State>((set, get) => ({
@@ -59,11 +64,14 @@ export const useBenchmarks = create<State>((set, get) => ({
           if (get().running === kind) set({ progress });
         };
         set({ running: kind, progress: undefined });
-        await api.runBenchmark(kind, config, channel);
-        onResult();
+        try {
+          await api.runBenchmark(kind, config(kind), channel);
+          onResult();
+        } catch (error) {
+          if (toAppError(error).code === "cancelled") return;
+          notifyError(error);
+        }
       }
-    } catch (error) {
-      if (toAppError(error).code !== "cancelled") notifyError(error);
     } finally {
       set({ running: undefined, progress: undefined });
     }
