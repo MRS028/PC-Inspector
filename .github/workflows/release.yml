@@ -36,7 +36,7 @@ jobs:
           New-Item -ItemType Directory release, portable | Out-Null
           Copy-Item src-tauri/target/release/bundle/nsis/*-setup.exe "release/PC-Inspect-$version-x64-setup.exe"
           Copy-Item src-tauri/target/release/pc-inspect.exe "portable/PC Inspect.exe"
-          Copy-Item LICENSE, src-tauri/resources/THIRD-PARTY-LICENSES.txt, docs/PORTABLE.txt portable
+          Copy-Item LICENSE, NOTICE, src-tauri/resources/THIRD-PARTY-LICENSES.txt, docs/PORTABLE.txt portable
           Compress-Archive portable/* "release/PC-Inspect-$version-x64-portable.zip"
           Get-ChildItem release -File | ForEach-Object {
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"

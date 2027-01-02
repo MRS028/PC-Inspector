@@ -348,6 +348,13 @@ describe("updates", () => {
 });
 
 describe("settings", () => {
+  it("names the author and shows the whole licence", async () => {
+    start("/settings", inventory("laptop"), inspection());
+    await userEvent.click(await screen.findByRole("tab", { name: "About" }));
+    expect(await screen.findByText("© 2026-2027 Md. Rifat Sheikh")).toBeTruthy();
+    expect(screen.getByText(/GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/)).toBeTruthy();
+    expect(screen.getByText(/Additional terms under section 7/)).toBeTruthy();
+  });
   it("changes the language from every page and asks for the texts again", async () => {
     start("/", inventory("laptop"), inspection(), { save_settings: { ...settings, language: "bn" } });
     await userEvent.click(await screen.findByRole("button", { name: "বাংলা" }));

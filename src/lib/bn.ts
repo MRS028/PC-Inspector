@@ -142,6 +142,12 @@ export const bn = {
   "Stored on this computer": "এই কম্পিউটারে যেখানে আছে",
   Version: "ভার্সন",
   Licence: "লাইসেন্স",
+  Author: "নির্মাতা",
+  Copyright: "কপিরাইট",
+  "Source code": "সোর্স কোড",
+  "Free software without any warranty. You may share and change it under the GNU GPL 3.0, if you keep the author's name and give the source code. The name and logo may not be used for another program.":
+    "ফ্রি সফটওয়্যার, কোনো ওয়ারেন্টি নেই। GNU GPL 3.0 অনুযায়ী এটি শেয়ার বা পরিবর্তন করা যাবে, তবে নির্মাতার নাম রাখতে হবে এবং সোর্স কোড দিতে হবে। নাম ও লোগো অন্য কোনো প্রোগ্রামে ব্যবহার করা যাবে না।",
+  "Show the full licence": "সম্পূর্ণ লাইসেন্স দেখুন",
   "PC Inspect works without internet access. It uses a connection only for updates, and never sends your data.":
     "PC Inspect ইন্টারনেট ছাড়াই চলে। শুধু আপডেটের জন্য ইন্টারনেট ব্যবহার করে, আপনার কোনো ডেটা পাঠায় না।",
   Update: "আপডেট",

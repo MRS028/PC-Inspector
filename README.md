@@ -67,4 +67,13 @@ Tools and details: [docs/BUILDING.md](docs/BUILDING.md).
 
 ## Licence
 
-[MIT](LICENSE). Licences of the included software are in `THIRD-PARTY-LICENSES.txt` beside the program.
+Copyright (C) 2026-2027 Md. Rifat Sheikh. [GNU General Public License, version 3](LICENSE), with the additional terms in
+[NOTICE](NOTICE).
+
+- You may use, study, share and change the program.
+- Who publishes a copy or a changed version must keep the author's name and the licence, and give the complete source code
+  under the same licence.
+- The name "PC Inspect" and the logo are not included. A changed version needs its own: [name and logo policy](TRADEMARKS.md).
+
+Versions up to 0.4.0 were released under the MIT License. Licences of the included software are in
+`THIRD-PARTY-LICENSES.txt` beside the program.

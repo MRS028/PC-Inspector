@@ -15,7 +15,7 @@ a requirement unless marked otherwise.
 4. **Private.** Serial numbers, MAC addresses, IP addresses and hostnames are excluded from shared reports by
    default and never logged. No passwords, cookies, documents or unrelated data are ever read.
 5. **Least privilege.** Ordinary information needs no administrator rights. Elevation is explicit and by consent.
-6. **Open source.** MIT licence, buildable from a clean clone.
+6. **Open source.** GPL-3.0 licence, buildable from a clean clone.
 
 ## Target
 

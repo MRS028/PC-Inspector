@@ -3,6 +3,15 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2027-01-02
+
+### Changed
+
+- New licence: GNU General Public License, version 3, instead of MIT. Who publishes a copy must keep the author's name and
+  give the source code. Versions up to 0.4.0 stay under MIT.
+- The name and the logo have their own [policy](https://github.com/MRS028/PC-Inspector/blob/main/TRADEMARKS.md).
+- The author, the licence and its full text are shown under Settings, About.
+
 ## [0.4.0] - 2027-01-01
 
 ### Added

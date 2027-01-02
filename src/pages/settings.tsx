@@ -14,6 +14,8 @@ import licences from "@/lib/licences.json";
 import { notify, notifyError } from "@/lib/notifications";
 import { useSettings } from "@/lib/settings";
 import { useUpdateCheck } from "@/lib/updates";
+import license from "../../LICENSE?raw";
+import notice from "../../NOTICE?raw";
 
 type Update = (change: Partial<Settings>) => void;
 
@@ -254,7 +256,10 @@ function About({ settings, update }: { settings: Settings; update: Update }) {
         <SpecList
           rows={[
             [t("Version"), info.data?.version ?? ""],
-            [t("Licence"), "MIT"],
+            [t("Author"), "Md. Rifat Sheikh"],
+            [t("Copyright"), "© 2026-2027 Md. Rifat Sheikh"],
+            [t("Licence"), "GNU GPL 3.0"],
+            [t("Source code"), "github.com/MRS028/PC-Inspector"],
           ]}
         />
         <p className="mt-3 max-w-[62ch] text-muted">
@@ -263,6 +268,17 @@ function About({ settings, update }: { settings: Settings; update: Update }) {
           )}{" "}
           {t("Software inspection cannot replace a complete physical inspection or professional hardware testing.")}
         </p>
+        <p className="mt-3 max-w-[62ch] text-muted">
+          {t(
+            "Free software without any warranty. You may share and change it under the GNU GPL 3.0, if you keep the author's name and give the source code. The name and logo may not be used for another program.",
+          )}
+        </p>
+        <details className="mt-3">
+          <summary className="cursor-pointer">{t("Show the full licence")}</summary>
+          <pre className="selectable mt-2 max-h-96 overflow-auto whitespace-pre-wrap text-[13px] text-muted">
+            {`${notice}\n\n${license}`}
+          </pre>
+        </details>
       </Panel>
       <Updates settings={settings} update={update} />
       <Panel title={t("Open-source licences")}>
