@@ -8,4 +8,5 @@ Start "PC Inspect.exe". Nothing is installed.
   program runs, not beside the program. Delete that folder to remove all traces.
 - The Update button replaces "PC Inspect.exe" in this folder when a newer version is available.
 - Export a report before you leave the computer.
+- Licence: GNU General Public License, version 3. See LICENSE and NOTICE.
 - The program is not digitally signed. Compare the SHA-256 checksum of the zip file with SHA256SUMS.txt.
