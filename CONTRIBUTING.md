@@ -12,7 +12,12 @@ Thank you for helping. Bug reports from unusual hardware are especially useful.
    purchase is safe.
 4. **No identifiers in logs**, tests, issues or pull requests.
 5. **No kernel driver and no destructive disk access.** Raw devices are opened for queries only.
-6. New dependencies need a reason, a compatible licence and an entry in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+6. New dependencies need a reason, a licence compatible with GPL-3.0 and an entry in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+
+## Licence of contributions
+
+PC Inspect is under the [GNU General Public License, version 3](LICENSE), with the additional terms in [NOTICE](NOTICE).
+By sending a contribution you agree that it is published under the same terms, and confirm that you have the right to do so.
 
 ## Workflow
 

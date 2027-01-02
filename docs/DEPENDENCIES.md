@@ -38,7 +38,7 @@ TypeScript is held at 6.0 because typescript-eslint 8.79 supports `<6.1`.
 
 ## Licence implications
 
-- All of the above are compatible with distributing PC Inspect under MIT. Apache-2.0 and OFL notices must be kept;
+- All of the above are compatible with distributing PC Inspect under GPL-3.0. Apache-2.0 and OFL notices must be kept;
   the application lists them under Settings, Open-source licences.
 - `npm run licences` collects the full licence texts of all shipped packages in
   `src-tauri/resources/THIRD-PARTY-LICENSES.txt`, which is part of the installer and the portable package.
@@ -46,5 +46,6 @@ TypeScript is held at 6.0 because typescript-eslint 8.79 supports `<6.1`.
   unmodified, and their source is on crates.io.
 - Fonts embedded in PDF files are Noto Sans and Noto Sans Bengali (OFL-1.1), which permits embedding.
 - **LibreHardwareMonitor** (MPL-2.0) is not used, bundled or linked. See ADR-4.
+- Apache-2.0 is compatible with version 3 of the GPL, not with version 2.
 - **WebView2 Runtime** is a proprietary Microsoft component, part of Windows 11 and current Windows 10. The offline
-  installer variant redistributes Microsoft's installer under its licence.
+  installer variant redistributes Microsoft's installer under its licence. [NOTICE](../NOTICE) permits the combination.

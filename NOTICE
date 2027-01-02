@@ -1,0 +1,38 @@
+PC Inspect
+Copyright (C) 2026-2027 Md. Rifat Sheikh
+https://github.com/MRS028/PC-Inspector
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of version 3 of the GNU General Public License as published by the
+Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details. Its text
+is in the file LICENSE and at <https://www.gnu.org/licenses/>.
+
+
+Additional terms under section 7 of the GNU General Public License, version 3
+
+1. Author attribution (section 7b). Copies and modified versions must keep this
+   notice and the line "Copyright (C) 2026-2027 Md. Rifat Sheikh", in the source
+   code and in the legal notices that the program displays (Settings, About).
+
+2. Origin (section 7c). The origin of this program must not be misrepresented: you
+   must not claim that you wrote the original. Modified versions must be marked
+   clearly as different from the original version.
+
+3. Names and logos (section 7e). No right is granted to use the name "PC Inspect",
+   its logo or its icon as the name or mark of another product, except as
+   described in TRADEMARKS.md.
+
+Additional permission under section 7 of the GNU General Public License, version 3
+
+   You may combine this program with the Microsoft Edge WebView2 Runtime and the
+   Microsoft WebView2 loader, and convey the result. The source code of those
+   Microsoft components is not part of the Corresponding Source.
+
+
+Parts made by others keep their own licences, listed in THIRD-PARTY-LICENSES.txt.
+Versions up to and including 0.4.0 were released under the MIT License, which
+continues to apply to those versions.
